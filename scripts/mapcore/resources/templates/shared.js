@@ -41,12 +41,33 @@
     recordError(event.reason || "Unhandled map promise rejection");
   });
 
+  var hookTarget = new EventTarget();
+  var hooks = {
+    on: function (name, callback) {
+      hookTarget.addEventListener(name, function (event) { callback(event.detail); });
+    },
+    emit: function (name, detail) {
+      hookTarget.dispatchEvent(new CustomEvent(name, { detail: detail }));
+    }
+  };
+
+  function debounceSearch(callback) {
+    var timer;
+    return function () {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(callback, 140);
+    };
+  }
+
+  var parsedPayload;
   function parsePayload() {
+    if (parsedPayload) { return parsedPayload; }
     var node = document.getElementById("imb-data");
     if (!node) {
       throw new Error("Map payload is missing.");
     }
-    return JSON.parse(node.textContent);
+    parsedPayload = JSON.parse(node.textContent);
+    return parsedPayload;
   }
 
   function text(value) {
@@ -152,9 +173,9 @@
       : [];
     var sourceRecords = layer && Array.isArray(layer.records) && layer.records.length
       ? layer.records
-      : features.map(function (feature) { return feature.properties || {}; });
+      : features;
     return sourceRecords.map(function (record, index) {
-      var props = recordProperties(record);
+      var props = sourceRecords === features ? (record.properties || {}) : recordProperties(record);
       var feature = features[index] || null;
       var fallback = layerId(layer, 0) + "-" + (index + 1);
       var identifier = text(firstDefined(
@@ -282,6 +303,38 @@
     }).join("").toUpperCase();
   }
 
+  function populatedFamilies(visual) {
+    var counts = visual && visual.geometry_counts && typeof visual.geometry_counts === "object"
+      ? visual.geometry_counts
+      : {};
+    return ["point", "line", "polygon"].filter(function (family) {
+      return Number(counts[family] || 0) > 0;
+    });
+  }
+
+  function representativeFamily(visual) {
+    var configured = text(
+      visual && (visual.representative_family || visual.legend_family)
+    ).toLocaleLowerCase();
+    if (["point", "line", "polygon"].indexOf(configured) !== -1) {
+      return configured;
+    }
+    var populated = populatedFamilies(visual || {});
+    if (populated.length === 1) {
+      return populated[0];
+    }
+    if (populated.length > 1) {
+      var counts = visual.geometry_counts || {};
+      return populated.slice().sort(function (left, right) {
+        return Number(counts[right] || 0) - Number(counts[left] || 0);
+      })[0];
+    }
+    var declared = text(visual && visual.geometry_family).toLocaleLowerCase();
+    return ["point", "line", "polygon"].indexOf(declared) !== -1
+      ? declared
+      : "polygon";
+  }
+
   function familyVisual(visual, family) {
     var families = visual && visual.families && typeof visual.families === "object"
       ? visual.families
@@ -300,7 +353,10 @@
         return entries[index].color;
       }
     }
-    var base = familyVisual(visual || {}, family || "polygon");
+    if (["point", "line", "polygon"].indexOf(family) === -1) {
+      family = representativeFamily(visual);
+    }
+    var base = familyVisual(visual || {}, family);
     return text(firstDefined(
       base.fill_color,
       base.color,
@@ -489,12 +545,14 @@
       ? mapOptions.controls
       : {};
 
-    function setAttribution(value) {
+    function setAttribution(value, basemap) {
       if (!attribution) {
         return;
       }
       attribution.textContent = text(value);
-      if (text(value).indexOf("OpenFreeMap") === 0) {
+      if (basemap && basemap.kind === "vector" &&
+          ["https://tiles.openfreemap.org/styles/positron", "https://tiles.openfreemap.org/styles/liberty"].includes(basemap.url) &&
+          value === "OpenFreeMap © OpenMapTiles · Data from © OpenStreetMap contributors") {
         attribution.replaceChildren();
         [["OpenFreeMap", "https://openfreemap.org/"],
           ["© OpenMapTiles", "https://www.openmaptiles.org/"],
@@ -546,7 +604,7 @@
           basemap.attribution,
           spec.static && spec.static.source_note,
           ""
-        ));
+        ), basemap);
       } else {
         setAttribution(firstDefined(spec.static && spec.static.source_note, ""));
       }
@@ -645,7 +703,6 @@
         function toggleFallback(target) {
           var active = target.classList.toggle("is-imb-fullscreen");
           button.setAttribute("aria-pressed", active ? "true" : "false");
-          window.setTimeout(function () { map.invalidateSize(); }, 50);
         }
         button.addEventListener("click", function () {
           var target = document.querySelector(".imb-map-wrap");
@@ -670,7 +727,6 @@
           if (fullscreenButtonNode) {
             fullscreenButtonNode.setAttribute("aria-pressed", "false");
           }
-          window.setTimeout(function () { map.invalidateSize(); }, 50);
         }
       });
     }
@@ -705,10 +761,11 @@
     });
     var bounds = combined.getBounds();
     if (bounds && bounds.isValid && bounds.isValid()) {
-      map.fitBounds(bounds, { padding: [22, 22], maxZoom: 16 });
+      map.fitBounds(bounds, { padding: [22, 22], maxZoom: 16, animate: false });
     } else {
-      map.setView([20, 0], 2);
+      map.setView([20, 0], 2, { animate: false });
     }
+    hooks.emit("boundsFitted", map);
   }
 
   function markFeature(registry, identifier, state) {
@@ -833,10 +890,16 @@
       "imb-supporting-point",
       "imb-primary-point"
     ];
+    // Leaflet only observes window resizes; side panels also change its container.
+    var observer = new ResizeObserver(function () { map.invalidateSize(); });
+    observer.observe(map.getContainer());
+    map.once("unload", function () { observer.disconnect(); });
+    hooks.emit("mapCreated", map);
     return map;
   }
 
   function finish(template, details) {
+    hooks.emit("beforeFinish", {template: template, details: details});
     qa.template = template;
     Object.keys(details || {}).forEach(function (key) {
       qa[key] = details[key];
@@ -845,9 +908,14 @@
     document.documentElement.dataset.imbReady = "true";
   }
 
+  var readyStarted = false;
   function onReady(callback) {
     function run() {
       try {
+        if (!readyStarted) {
+          readyStarted = true;
+          hooks.emit("beforeReady");
+        }
         callback();
       } catch (error) {
         recordError(error);
@@ -861,6 +929,9 @@
   }
 
   window.InteractiveMapBuilder = {
+    hooks: hooks,
+    debounceSearch: debounceSearch,
+    representativeFamily: representativeFamily,
     addBasemap: addBasemap,
     adjustColor: adjustColor,
     applyEntryState: applyEntryState,

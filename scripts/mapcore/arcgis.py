@@ -7,10 +7,11 @@ import json
 import os
 import tempfile
 import time
+from contextlib import nullcontext
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Dict, Mapping, Optional, Sequence, Tuple, Union
 from urllib.parse import urlsplit, urlunsplit
 
 import requests
@@ -72,12 +73,16 @@ def _request_json(
     timeout: float,
     max_retries: int,
     sleep_fn: Callable[[float], None],
+    post: bool = False,
 ) -> Dict[str, Any]:
     last_error: Optional[BaseException] = None
     for attempt in range(max_retries + 1):
         response = None
         try:
-            response = session.get(url, params=dict(params), timeout=timeout)
+            if post:
+                response = session.post(url, data=dict(params), timeout=timeout)
+            else:
+                response = session.get(url, params=dict(params), timeout=timeout)
             status = int(getattr(response, "status_code", 200))
             if status >= 400:
                 raise requests.HTTPError("HTTP {}".format(status), response=response)
@@ -102,6 +107,7 @@ def _request_json(
                 except (TypeError, ValueError):
                     retryable = False
                 if retryable:
+                    status = int(code)
                     raise requests.HTTPError(full_message, response=response)
                 raise ArcGISError(full_message)
             return payload
@@ -109,13 +115,12 @@ def _request_json(
             raise
         except (requests.RequestException, ValueError) as exc:
             last_error = exc
-            status = int(getattr(response, "status_code", 0)) if response is not None else 0
             retryable = response is None or status == 429 or status >= 500
             if not retryable or attempt >= max_retries:
                 break
             sleep_fn(_retry_delay(response, attempt))
     raise ArcGISError(
-        "ArcGIS request failed after {} attempt(s): {}".format(max_retries + 1, last_error)
+        "ArcGIS request failed after {} attempt(s): {}".format(attempt + 1, last_error)
     ) from last_error
 
 
@@ -193,7 +198,7 @@ def download_feature_service(
 ) -> ArcGISDownloadResult:
     """Download every FeatureServer record through a stable object-ID plan.
 
-    The service is queried for count and object IDs first. Features are then
+    The layer metadata, object IDs and count are read first. Features are then
     requested in deterministic object-ID chunks and checked for missing,
     duplicate, or unexpected records before either output file is written.
     """
@@ -206,95 +211,107 @@ def download_feature_service(
         raise ValueError("where must be a non-empty SQL expression")
 
     query_url = _query_url(service_url)
-    client = session or requests.Session()
-
-    ids_payload = _request_json(
-        client,
-        query_url,
-        {"f": "json", "where": where, "returnIdsOnly": "true"},
-        timeout=timeout,
-        max_retries=max_retries,
-        sleep_fn=sleep_fn,
-    )
-    object_id_field = ids_payload.get("objectIdFieldName") or ids_payload.get("objectIdField")
-    if not object_id_field or not isinstance(object_id_field, str):
-        raise ArcGISError("returnIdsOnly response did not declare objectIdFieldName.")
-    raw_ids = ids_payload.get("objectIds")
-    if raw_ids is None:
-        raise ArcGISError("returnIdsOnly response did not contain objectIds.")
-    if not isinstance(raw_ids, list):
-        raise ArcGISError("returnIdsOnly objectIds must be a list.")
-
-    canonical_ids = [_canonical_id(value) for value in raw_ids]
-    if any(not value for value in canonical_ids):
-        raise ArcGISError("returnIdsOnly response contained a null object ID.")
-    if len(set(canonical_ids)) != len(canonical_ids):
-        raise ArcGISError("returnIdsOnly response contained duplicate object IDs.")
-    object_ids = sorted(raw_ids, key=_id_key)
-
-    count_payload = _request_json(
-        client,
-        query_url,
-        {"f": "json", "where": where, "returnCountOnly": "true"},
-        timeout=timeout,
-        max_retries=max_retries,
-        sleep_fn=sleep_fn,
-    )
-    count = count_payload.get("count")
-    if not isinstance(count, int) or isinstance(count, bool) or count < 0:
-        raise ArcGISError("returnCountOnly response did not contain a valid count.")
-    if count != len(object_ids):
-        raise ArcGISError(
-            "ArcGIS count mismatch before download: count={}, objectIds={}.".format(
-                count, len(object_ids)
-            )
+    with nullcontext(session) if session is not None else requests.Session() as client:
+        parts = urlsplit(query_url)
+        layer_url = urlunsplit((parts.scheme, parts.netloc, parts.path.rsplit("/", 1)[0], parts.query, ""))
+        metadata = _request_json(
+            client, layer_url, {"f": "json"},
+            timeout=timeout, max_retries=max_retries, sleep_fn=sleep_fn,
         )
+        limit = metadata.get("maxRecordCount")
+        if isinstance(limit, int) and not isinstance(limit, bool) and limit > 0:
+            batch_size = min(batch_size, limit)
 
-    if isinstance(out_fields, str):
-        fields_value = out_fields
-        provenance_fields: Union[str, List[str]] = out_fields
-    else:
-        field_list = [str(field) for field in out_fields]
-        if not field_list:
-            raise ValueError("out_fields cannot be empty")
-        fields_value = ",".join(field_list)
-        provenance_fields = field_list
-
-    features_by_id: Dict[str, Dict[str, Any]] = {}
-    for start in range(0, len(object_ids), batch_size):
-        batch = object_ids[start : start + batch_size]
-        payload = _request_json(
+        ids_payload = _request_json(
             client,
             query_url,
-            {
-                "f": "geojson",
-                "objectIds": ",".join(str(value) for value in batch),
-                "outFields": fields_value,
-                "returnGeometry": "true",
-                "outSR": "4326",
-            },
+            {"f": "json", "where": where, "returnIdsOnly": "true"},
             timeout=timeout,
             max_retries=max_retries,
             sleep_fn=sleep_fn,
         )
-        if payload.get("type") != "FeatureCollection" or not isinstance(payload.get("features"), list):
-            raise ArcGISError("Feature query did not return a GeoJSON FeatureCollection.")
-        if payload.get("exceededTransferLimit"):
-            raise ArcGISError("Feature query exceeded the service transfer limit.")
-        expected_batch = {_canonical_id(value) for value in batch}
-        for feature in payload["features"]:
-            if not isinstance(feature, dict) or feature.get("type") != "Feature":
-                raise ArcGISError("Feature query returned a malformed GeoJSON feature.")
-            object_id = _canonical_id(_feature_object_id(feature, object_id_field))
-            if not object_id:
-                raise ArcGISError(
-                    "Downloaded feature is missing object ID field {!r}.".format(object_id_field)
+        object_id_field = (
+            ids_payload.get("objectIdFieldName") or ids_payload.get("objectIdField")
+            or metadata.get("objectIdField") or metadata.get("objectIdFieldName")
+        )
+        if not object_id_field or not isinstance(object_id_field, str):
+            raise ArcGISError("returnIdsOnly response did not declare objectIdFieldName.")
+        raw_ids = ids_payload.get("objectIds")
+        if raw_ids is None:
+            raise ArcGISError("returnIdsOnly response did not contain objectIds.")
+        if not isinstance(raw_ids, list):
+            raise ArcGISError("returnIdsOnly objectIds must be a list.")
+
+        canonical_ids = [_canonical_id(value) for value in raw_ids]
+        if any(not value for value in canonical_ids):
+            raise ArcGISError("returnIdsOnly response contained a null object ID.")
+        if len(set(canonical_ids)) != len(canonical_ids):
+            raise ArcGISError("returnIdsOnly response contained duplicate object IDs.")
+        object_ids = sorted(raw_ids, key=_id_key)
+
+        count_payload = _request_json(
+            client,
+            query_url,
+            {"f": "json", "where": where, "returnCountOnly": "true"},
+            timeout=timeout,
+            max_retries=max_retries,
+            sleep_fn=sleep_fn,
+        )
+        count = count_payload.get("count")
+        if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+            raise ArcGISError("returnCountOnly response did not contain a valid count.")
+        if count != len(object_ids):
+            raise ArcGISError(
+                "ArcGIS count mismatch before download: count={}, objectIds={}.".format(
+                    count, len(object_ids)
                 )
-            if object_id not in expected_batch:
-                raise ArcGISError("Downloaded unexpected object ID: {}.".format(object_id))
-            if object_id in features_by_id:
-                raise ArcGISError("Downloaded duplicate object ID: {}.".format(object_id))
-            features_by_id[object_id] = feature
+            )
+
+        fields = out_fields.split(",") if isinstance(out_fields, str) else out_fields
+        field_list = [str(field).strip() for field in fields if str(field).strip()]
+        if not field_list:
+            raise ValueError("out_fields cannot be empty")
+        if "*" not in field_list and object_id_field.casefold() not in {field.casefold() for field in field_list}:
+            field_list.append(object_id_field)
+        fields_value = ",".join(field_list)
+        provenance_fields = fields_value if isinstance(out_fields, str) else field_list
+
+        features_by_id: Dict[str, Dict[str, Any]] = {}
+        for start in range(0, len(object_ids), batch_size):
+            batch = object_ids[start : start + batch_size]
+            payload = _request_json(
+                client,
+                query_url,
+                {
+                    "f": "geojson",
+                    "objectIds": ",".join(str(value) for value in batch),
+                    "outFields": fields_value,
+                    "returnGeometry": "true",
+                    "outSR": "4326",
+                },
+                timeout=timeout,
+                max_retries=max_retries,
+                sleep_fn=sleep_fn,
+                post=True,
+            )
+            if payload.get("type") != "FeatureCollection" or not isinstance(payload.get("features"), list):
+                raise ArcGISError("Feature query did not return a GeoJSON FeatureCollection.")
+            if payload.get("exceededTransferLimit"):
+                raise ArcGISError("Feature query exceeded the service transfer limit.")
+            expected_batch = {_canonical_id(value) for value in batch}
+            for feature in payload["features"]:
+                if not isinstance(feature, dict) or feature.get("type") != "Feature":
+                    raise ArcGISError("Feature query returned a malformed GeoJSON feature.")
+                object_id = _canonical_id(_feature_object_id(feature, object_id_field))
+                if not object_id:
+                    raise ArcGISError(
+                        "Downloaded feature is missing object ID field {!r}.".format(object_id_field)
+                    )
+                if object_id not in expected_batch:
+                    raise ArcGISError("Downloaded unexpected object ID: {}.".format(object_id))
+                if object_id in features_by_id:
+                    raise ArcGISError("Downloaded duplicate object ID: {}.".format(object_id))
+                features_by_id[object_id] = feature
 
     expected_ids = {_canonical_id(value) for value in object_ids}
     downloaded_ids = set(features_by_id)

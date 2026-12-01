@@ -15,6 +15,10 @@
       "编码",
       "代码"
     ],
+    "code_tokens": [
+      "邮编",
+      "邮政编码"
+    ],
     "label_tokens": [
       "名称",
       "项目",
@@ -75,6 +79,8 @@
     "limit": "最多保存 8 个视角。",
     "saveHint": "保存当前地图中心和缩放级别。",
     "invalidName": "请输入唯一且非空的视角名称。",
+    "saveAction": "保存",
+    "cancel": "取消",
     "savePrompt": "将当前视角保存为"
   },
   "map_list": {

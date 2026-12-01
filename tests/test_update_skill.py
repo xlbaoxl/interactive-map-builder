@@ -373,17 +373,18 @@ def test_managed_release_update_rolls_back_when_doctor_fails(monkeypatch, tmp_pa
         "0.3.2",
         {"SKILL.md": b"new\n", "scripts/new.py": b"new\n"},
     )
-    monkeypatch.setattr(update_skill, "_install_engine", lambda _root: None)
     monkeypatch.setattr(
         update_skill,
         "_doctor_after_update",
         lambda _root: (_ for _ in ()).throw(UpdateError("doctor failed")),
     )
-    monkeypatch.setattr(
-        update_skill,
-        "_run",
-        lambda *args, **kwargs: subprocess.CompletedProcess(args[0], 0, "", ""),
-    )
+    commands = []
+
+    def fake_run(command, **kwargs):
+        commands.append(command)
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(update_skill, "_run", fake_run)
 
     with pytest.raises(UpdateError, match="restored"):
         _update_managed_install(
@@ -392,6 +393,9 @@ def test_managed_release_update_rolls_back_when_doctor_fails(monkeypatch, tmp_pa
             {"skill_zip": "skill", "checksums": "checksums"},
             FakeDownloadSession(payloads),
         )
+    assert len(commands) == 2
+    for command in commands:
+        assert "--no-deps" in command and "--no-build-isolation" in command
     assert (root / "SKILL.md").read_bytes() == old_files["SKILL.md"]
     assert (root / "scripts" / "tool.py").read_bytes() == old_files["scripts/tool.py"]
     assert not (root / "scripts" / "new.py").exists()
@@ -399,3 +403,38 @@ def test_managed_release_update_rolls_back_when_doctor_fails(monkeypatch, tmp_pa
         (root / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8")
     )
     assert restored["version"] == "0.3.1"
+
+
+def test_discover_claude_skill_but_preserve_ambiguous_install(monkeypatch, tmp_path):
+    monkeypatch.delenv(update_skill.SKILL_DIR_ENV, raising=False)
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path / ".codex"))
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "claude"))
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(update_skill, "__file__", str(tmp_path / "python/site-packages/mapcore/update_skill.py"))
+    monkeypatch.chdir(tmp_path)
+
+    root = tmp_path / "claude/skills/interactive-map-builder"
+    root.mkdir(parents=True)
+    (root / "SKILL.md").write_text("name: interactive-map-builder", encoding="utf-8")
+    assert update_skill.resolve_skill_root() == root
+    second = tmp_path / ".agents/skills/interactive-map-builder"
+    second.mkdir(parents=True)
+    (second / "SKILL.md").write_bytes((root / "SKILL.md").read_bytes())
+    assert update_skill.resolve_skill_root() is None
+
+
+def test_check_releases_owned_session(monkeypatch, tmp_path):
+    class OwnedSession(FakeSession):
+        closed = False
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            self.closed = True
+
+    session = OwnedSession(_release(update_skill.__version__))
+    monkeypatch.delenv(update_skill.DISABLE_ENV, raising=False)
+    monkeypatch.setattr(requests, "Session", lambda: session)
+    assert check_for_update(force=True, state_path=tmp_path / "state.json")["status"] == "current"
+    assert session.closed

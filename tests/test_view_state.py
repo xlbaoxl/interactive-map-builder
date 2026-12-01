@@ -131,6 +131,7 @@ def test_downloaded_view_opens_in_fresh_context_and_can_be_reshared(
         page.locator('#imb-feature-type-select').select_option('places')
         page.locator('input[data-layer-id="context"]').uncheck()
         page.locator('#imb-search').fill('Place 04')
+        page.wait_for_function('window.__interactiveMapBuilderQA.visibleRecordCount === 1')
         page.locator('#imb-list [data-feature-id="places::p04"]').click()
         page.locator('#imb-controls-collapse').click()
         assert page.evaluate('window.__interactiveMapBuilderQA.visibleRecordCount') == 1
@@ -338,3 +339,75 @@ def test_basemap_index_restores_without_new_urls(tmp_path: Path, browser) -> Non
     other = _open(browser, target)
     assert _capture(other)['map']['basemap'] == 1
     assert other.locator('.imb-map-tool-select').input_value() == '1'
+
+@pytest.mark.browser
+@pytest.mark.parametrize('locale', ['en-US', 'zh-CN'])
+def test_filter_overrides_and_display_fields_survive_compact_delivery(tmp_path: Path, browser, locale) -> None:
+    spec_file = _project(tmp_path / 'project', locale=locale)
+    source = spec_file.parent / 'places.geojson'
+    data = json.loads(source.read_text())
+    for index, feature in enumerate(data['features']):
+        feature['properties'].update({'postal_code': str(10000 + index),
+                                      'region': str(index).zfill(4), '居民邮编': 12310 + index,
+                                      'notes': 'Inspection note'})
+    source.write_text(json.dumps(data))
+    spec = json.loads(spec_file.read_text())
+    layer = spec['layers'][0]
+    layer['style'] = {'mode': 'graduated', 'field': 'score', 'classes': 3}
+    layer['filter_fields'] = ['postal_code', 'region', '居民邮编']
+    spec['list'] = {
+        'detail_fields': ['notes'], 'initial_search': 'Place 04',
+        'filter_types': {'kind': 'select', 'group': 'chips'},
+        'numeric_filters': [{'field': 'score', 'label': 'Score', 'min': 0, 'max': 11}],
+        'summary_metrics': [{'type': 'sum', 'field': 'score', 'label': 'Total',
+                             'format': 'compact', 'decimals': 2, 'unit': 'units'}]
+    }
+    spec_file.write_text(json.dumps(spec))
+    build_map(spec_file, tmp_path / 'dist')
+    page = _open(browser, tmp_path / 'dist/map.html')
+    filters = {item['field']: item['type'] for item in _capture(page)['view']['filters']}
+    assert filters == {'score': 'range', 'postal_code': 'select', 'region': 'select',
+                       'kind': 'select', 'group': 'chips', '居民邮编': 'select'}
+    assert page.locator('#imb-list .imb-list-card').count() == 1
+    assert '4 units' in page.locator('#imb-summary').inner_text()
+    page.locator('#imb-list .imb-list-card').click()
+    assert 'Inspection note' in page.locator('#imb-detail').inner_text()
+    assert '__imb_class' not in page.locator('body').inner_text()
+    assert page.locator('[aria-label*="__imb_class"]').count() == 0
+    page.context.close()
+
+
+@pytest.mark.browser
+def test_saved_view_dialog_operations_and_multilayer_shortcuts(tmp_path: Path, browser) -> None:
+    spec = _project(tmp_path / 'project', 'multilayer')
+    build_map(spec, tmp_path / 'dist')
+    page = _open(browser, tmp_path / 'dist/map.html')
+    page.locator('#imb-saved-view-add').click()
+    form = page.locator('#imb-saved-view-dialog form')
+    form.locator('input').fill('Site A')
+    form.locator('[type=submit]').click()
+    page.locator('#imb-saved-view-add').click()
+    form.locator('input').fill('Site A')
+    form.locator('[type=submit]').click()
+    assert form.locator('[role=alert]').inner_text()
+    form.locator('input').fill('Site B')
+    form.locator('[type=submit]').click()
+    page.locator('#imb-saved-view-manage').click()
+    row = page.locator('.imb-saved-view-dialog-row').filter(has_text='Site B')
+    row.get_by_role('button', name='Rename').click()
+    form.locator('input').fill('Revised B')
+    form.locator('[type=submit]').click()
+    row = page.locator('.imb-saved-view-dialog-row').filter(has_text='Revised B')
+    row.get_by_role('button', name='Delete').click()
+    form.get_by_role('button', name='Cancel').click()
+    row.get_by_role('button', name='Delete').click()
+    form.get_by_role('button', name='Delete').click()
+    page.keyboard.press('Escape')
+    assert page.locator('#imb-saved-view-list button').all_text_contents() == ['Site A']
+    page.locator('#imb-feature-type-select').select_option('places')
+    page.locator('#imb-title').click()
+    page.keyboard.press('/')
+    assert page.locator('#imb-search').evaluate('el => el === document.activeElement')
+    page.keyboard.press('Escape')
+    assert page.locator('#imb-collapse').get_attribute('aria-expanded') == 'false'
+    page.context.close()

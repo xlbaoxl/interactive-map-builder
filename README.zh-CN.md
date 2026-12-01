@@ -389,11 +389,7 @@ Interactive Map Builder 专注于**已有空间数据 → 可交付地图成品*
 
 ## 项目状态
 
-当前稳定版本为 **v0.7.0**。本地 HTML 的默认底图改为 OpenFreeMap Positron／Liberty，
-保留已有视觉系统、本地保存视角和分享功能。MapSpec 1.2 兼容读取 1.1；两种既有模板不变。
-旧地图需要显式迁移原有匿名底图预设，再重新构建。
-已有地图需重新构建才能获得分享入口；全新安装需要读取 Excel 时安装 `.[excel]`，已安装的
-读取器继续有效。详见[正式发布说明](https://github.com/xlbaoxl/interactive-map-builder/releases/tag/v0.7.0)。
+当前稳定版本为 **v0.8.0**。分级地图重建时会保留原始数值字段，构建会检查坐标范围和源数据编码。新增 Chromium 验收命令，可检查桌面及窄屏布局并保存截图。从 v0.7.0 升级时，请按迁移说明安装新版命令行工具。[发布说明](https://github.com/xlbaoxl/interactive-map-builder/releases/tag/v0.8.0) · [命令行迁移步骤](references/update-policy.md#migrating-the-070-cli)
 
 已经完成的变化见[更新日志](CHANGELOG.md)。
 

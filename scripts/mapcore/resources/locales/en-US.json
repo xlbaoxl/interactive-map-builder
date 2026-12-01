@@ -23,6 +23,17 @@
       "id",
       "code"
     ],
+    "code_tokens": [
+      "fid",
+      "oid",
+      "geoid",
+      "objectid",
+      "bbl",
+      "zip",
+      "zipcode",
+      "postcode",
+      "postal"
+    ],
     "label_tokens": [
       "name",
       "title"
@@ -85,6 +96,8 @@
     "limit": "You can save up to 8 views.",
     "saveHint": "Save the current map center and zoom.",
     "invalidName": "Use a unique, non-empty view name.",
+    "saveAction": "Save",
+    "cancel": "Cancel",
     "savePrompt": "Save current view as"
   },
   "map_list": {

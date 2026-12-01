@@ -93,6 +93,15 @@ value is `1.2`; the loader accepts and normalizes existing `1.1` inputs. Other v
   unsimplified normalized geometry.
 - Define HTTPS basemaps with attribution. An empty list keeps the business geometry usable.
 
+## List controls and metrics
+
+Use `list.detail_fields` for detail attributes, `list.category_field` for grouping and
+`list.initial_search` for the starting query. Set `list.filter_types` to a field-to-control
+mapping such as `{"postcode":"select","status":"chips","area":"range"}`. Use
+`list.numeric_filters` entries with `field` and optional `min`, `max`, `step` or `label`
+for a configured range. KPI entries in `list.summary_metrics` accept `decimals`, `unit`
+and `format` (`number`, `percent` or `compact`).
+
 ## Atlas Studio Light visual defaults
 
 MapSpec 1.2 is the current contract; the loader also accepts and normalizes 1.1 inputs. Version 0.4 does not add required visual keys. When a
@@ -105,9 +114,12 @@ resolves a lightweight visual plan from:
 - stable polygon-line-point draw order;
 - the existing categorical or graduated style, when present.
 
-Explicit MapSpec values always win. The resolver does not infer planning meaning from a field name,
-does not perform clustering or heatmapping, and does not replace later user/Agent refinement. The
-same plan drives HTML, legends, list accents, PNG, SVG, and PDF. Each layer's resolved plan and
+Explicit MapSpec values always win. The resolver recognizes English and Chinese water,
+green-space, parking, commercial, pedestrian and boundary terms in a layer's ID, name or
+legend title. These hints refine automatic colors. Raw field names do not establish a layer's
+business meaning. Graduated styling retains the original numeric field in the editable spec.
+Resolved classes and colors appear in the build report, including a single class for constant data.
+The same plan drives HTML, legends, list accents, PNG, SVG, and PDF. Each layer's resolved plan and
 reasons are written to `build_report.json` under `layers[].visual`; the root report identifies
 `visual_system: "atlas-studio-light"`.
 

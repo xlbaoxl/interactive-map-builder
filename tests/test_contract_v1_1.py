@@ -145,7 +145,8 @@ def test_canonical_fields_affect_build_and_nulls_are_soft(tmp_path: Path) -> Non
 
     assert (dist / "map_slide_16x9.png").is_file()
     assert not (dist / "map_paper.pdf").exists()
-    assert resolved["layers"][0]["style"]["categories"]["Missing"] == "#9ca3af"
+    assert "Missing" not in resolved["layers"][0]["style"]["categories"]
+    assert result["report"]["layers"][0]["style"]["categories"]["Missing"] == "#9ca3af"
     assert '"__label":"a"' in html
     assert "Review status" in html
     assert "Ready label" in html

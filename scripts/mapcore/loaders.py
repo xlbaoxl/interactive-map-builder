@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 from importlib import import_module
+import re
 import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Mapping, Optional, Union
 
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 from shapely import wkt
 
+from .locales import merged_input_aliases
 from .safe_zip import SafeZipError, extract_members, safe_member_path, validate_archive_resources
 
 PathLike = Union[str, Path]
@@ -19,6 +22,34 @@ PathLike = Union[str, Path]
 
 class DataLoadError(ValueError):
     """Raised when an input cannot be loaded without guessing its meaning."""
+
+
+def csv_options(path: Path, encoding: Optional[str]) -> Dict[str, Any]:
+    """Read identifier-like columns as text until their original spelling is checked."""
+
+    codec = encoding or "utf-8-sig"
+    names = pd.read_csv(path, encoding=codec, nrows=0).columns
+    aliases = merged_input_aliases()
+    tokens = aliases["id_tokens"] + aliases["code_tokens"]
+    protected = {}
+    for name in names:
+        folded = re.sub(r"([a-z])([A-Z])", r"\1_\2", name).casefold()
+        words = re.split(r"[\s_-]+", folded)
+        if any(token in (words if token.isascii() else folded) for token in tokens):
+            protected[name] = str
+    return {"encoding": codec, "dtype": protected}
+
+
+def restore_numeric_codes(table: pd.DataFrame, code_columns) -> pd.DataFrame:
+    for column in code_columns:
+        values = table[column]
+        if values.dropna().str.strip().str.match(r"^[+-]?0\d").any():
+            continue
+        try:
+            table[column] = pd.to_numeric(values)
+        except (ValueError, TypeError):
+            pass  # Nonnumeric codes retain their literal text.
+    return table
 
 
 def excel_engine(path: Path) -> str:
@@ -51,6 +82,7 @@ def _read_shapefile_zip(
     path: Path,
     *,
     encoding: Optional[str] = None,
+    layer: Optional[str] = None,
 ) -> gpd.GeoDataFrame:
     try:
         archive = zipfile.ZipFile(str(path), "r")
@@ -71,10 +103,20 @@ def _read_shapefile_zip(
         )
         if not shapefiles:
             raise DataLoadError("ZIP input contains no .shp file: {}".format(path))
+        names = ", ".join(member.filename for member in shapefiles)
+        if layer is not None:
+            wanted = layer.replace("\\", "/").casefold()
+            exact = [member for member in shapefiles if member.filename.casefold() == wanted]
+            shapefiles = exact or [
+                member for member in shapefiles
+                if wanted in (PurePosixPath(member.filename).name.casefold(),
+                              PurePosixPath(member.filename).stem.casefold())
+            ]
+            if not shapefiles:
+                raise DataLoadError("Unknown Shapefile ZIP layer {!r}; choose from: {}".format(layer, names))
         if len(shapefiles) > 1:
-            names = ", ".join(member.filename for member in shapefiles)
             raise DataLoadError(
-                "ZIP input contains multiple shapefiles; provide one dataset per archive: {}".format(names)
+                "ZIP input contains multiple shapefiles; select a .shp path with --layer: {}".format(names)
             )
 
         with tempfile.TemporaryDirectory(prefix="interactive-map-shp-") as temp_dir:
@@ -105,7 +147,7 @@ def _read_shapefile_zip(
                 raise DataLoadError("Could not read shapefile ZIP: {}".format(path)) from exc
 
 
-def _tabular_geometry(
+def tabular_geometry(
     frame: pd.DataFrame,
     *,
     source: Path,
@@ -156,15 +198,18 @@ def _tabular_geometry(
         geometry = gpd.GeoSeries(geometries, index=frame.index, crs=crs)
     else:
         assert lon_field is not None and lat_field is not None
-        try:
-            longitude = pd.to_numeric(frame[lon_field], errors="raise")
-            latitude = pd.to_numeric(frame[lat_field], errors="raise")
-        except (TypeError, ValueError) as exc:
+        longitude = pd.to_numeric(frame[lon_field], errors="coerce")
+        latitude = pd.to_numeric(frame[lat_field], errors="coerce")
+        invalid = ~(np.isfinite(longitude) & np.isfinite(latitude))
+        if invalid.any():
+            positions = np.flatnonzero(invalid.to_numpy())
+            rows = ", ".join(str(position + 2) for position in positions[:10])
             raise DataLoadError(
-                "Longitude and latitude fields must contain numeric values: {}, {}".format(
-                    lon_field, lat_field
+                "{}: {} and {} must contain finite numeric coordinates. "
+                "Invalid table row(s), counting the header as row 1: {}".format(
+                    source.name, lon_field, lat_field, rows
                 )
-            ) from exc
+            )
         geometry = gpd.points_from_xy(longitude, latitude, crs=crs)
 
     return gpd.GeoDataFrame(frame.copy(), geometry=geometry, crs=crs)
@@ -204,21 +249,20 @@ def load_geodata(
         except Exception as exc:
             raise DataLoadError("Could not read vector input: {}".format(source)) from exc
     elif suffix == ".zip":
-        if layer is not None:
-            raise DataLoadError("layer is not supported for Shapefile ZIP inputs.")
-        frame = _read_shapefile_zip(source, encoding=encoding)
+        frame = _read_shapefile_zip(source, encoding=encoding, layer=layer)
     elif suffix == ".csv":
         if layer is not None:
             raise DataLoadError("layer is not supported for CSV inputs.")
         try:
-            table = pd.read_csv(str(source), encoding=encoding or "utf-8-sig")
+            options = csv_options(source, encoding)
+            table = restore_numeric_codes(pd.read_csv(source, **options), options["dtype"])
         except UnicodeDecodeError as exc:
             raise DataLoadError(
                 "Could not decode CSV input as UTF-8. Specify an explicit encoding."
             ) from exc
         except Exception as exc:
             raise DataLoadError("Could not read CSV input: {}".format(source)) from exc
-        frame = _tabular_geometry(
+        frame = tabular_geometry(
             table,
             source=source,
             lon_field=lon_field,
@@ -234,7 +278,7 @@ def load_geodata(
             table = pd.read_excel(str(source), sheet_name=sheet_name, engine=engine)
         except Exception as exc:
             raise DataLoadError("Could not read Excel input: {}".format(source)) from exc
-        frame = _tabular_geometry(
+        frame = tabular_geometry(
             table,
             source=source,
             lon_field=lon_field,

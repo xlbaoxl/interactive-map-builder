@@ -135,3 +135,26 @@ def test_semantic_colors_mixed_legend_and_both_panel_toggles(tmp_path: Path) -> 
             "node => node.classList.contains('is-sidebar-collapsed')"
         )
         browser.close()
+
+def test_mixed_primary_uses_feature_colors_and_preserves_custom_attribution(tmp_path: Path) -> None:
+    spec_path = _write_project(tmp_path / "project")
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    spec.update(template="map-list", primary_layer="parking",
+                static={"enabled": False, "source_note": "OpenFreeMap · Local survey credit"})
+    spec_path.write_text(json.dumps(spec), encoding="utf-8")
+    dist = tmp_path / "dist"
+    build_map(spec_path, dist)
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.goto((dist / "map.html").resolve().as_uri())
+        page.wait_for_function("document.documentElement.dataset.imbReady === 'true'")
+        assert page.locator("#imb-map-attribution").inner_text() == "OpenFreeMap · Local survey credit"
+        assert page.locator("#imb-map-attribution a").count() == 0
+        assert page.locator('[data-feature-id="point-1"]').evaluate(
+            "el => el.style.getPropertyValue('--imb-card-category-color')") == "#D8892B"
+        assert page.locator('[data-feature-id="area-1"]').evaluate(
+            "el => el.style.getPropertyValue('--imb-card-category-color')") == "#E2A24D"
+        assert page.locator("#imb-legend .imb-swatch").evaluate(
+            "el => getComputedStyle(el).backgroundColor") == "rgb(216, 137, 43)"
+        browser.close()

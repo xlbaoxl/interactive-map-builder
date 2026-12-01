@@ -8,8 +8,10 @@ from dataclasses import asdict, dataclass
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 import shapely
+from shapely.geometry import MultiLineString, MultiPoint, MultiPolygon
 from shapely.geometry.base import BaseGeometry
 
 
@@ -97,7 +99,25 @@ def stable_feature_id(
 def _repair_geometry(geometry: Optional[BaseGeometry]) -> Optional[BaseGeometry]:
     if geometry is None or geometry.is_empty or geometry.is_valid:
         return geometry
-    return shapely.make_valid(geometry)
+    if not np.isfinite(shapely.get_coordinates(geometry)).all():
+        return geometry  # Preserve invalid coordinates for the validation diagnostic.
+    result = shapely.make_valid(geometry)
+    family = geometry.geom_type.removeprefix("Multi")
+    multi_type = {"Point": MultiPoint, "LineString": MultiLineString, "Polygon": MultiPolygon}.get(family)
+    if multi_type is None or result.geom_type in (family, "Multi" + family):
+        return result
+
+    # make_valid may yield both surviving faces and collapsed edges. Only
+    # components of the source dimension can represent this input feature.
+    parts = []
+    pending = [result]
+    while pending:
+        part = pending.pop()
+        if part.geom_type == family and not part.is_empty:
+            parts.append(part)
+        elif hasattr(part, "geoms"):
+            pending.extend(reversed(part.geoms))
+    return parts[0] if len(parts) == 1 else multi_type(parts)
 
 
 def normalize_geodata(
@@ -138,56 +158,61 @@ def normalize_geodata(
             "Could not transform CRS from {} to {}.".format(source_crs, target_crs)
         ) from exc
 
-    invalid_before: List[Any] = []
     repaired: List[Any] = []
     unrepairable: List[Any] = []
-    if repair_invalid:
-        values = []
-        for index, geometry in normalized.geometry.items():
-            if geometry is not None and not geometry.is_empty and not geometry.is_valid:
-                invalid_before.append(index)
-                try:
-                    result = _repair_geometry(geometry)
-                except Exception:
-                    result = geometry
-                if result is not None and not result.is_empty and result.is_valid:
-                    repaired.append(index)
-                else:
-                    unrepairable.append(index)
-                values.append(result)
+    geometries = normalized.geometry.array
+    invalid_positions = np.flatnonzero(~shapely.is_missing(geometries) & ~shapely.is_valid(geometries))
+    if repair_invalid and invalid_positions.size:
+        values = normalized.geometry.to_numpy().copy()
+        for pos in invalid_positions:
+            try:
+                result = _repair_geometry(values[pos])
+            except Exception:
+                result = values[pos]
+            if result is not None and not result.is_empty and result.is_valid:
+                repaired.append(normalized.index[pos])
             else:
-                values.append(geometry)
+                unrepairable.append(normalized.index[pos])
+            values[pos] = result
         normalized = normalized.set_geometry(
-            gpd.GeoSeries(values, index=normalized.index, crs=normalized.crs)
+            gpd.GeoSeries(values, index=normalized.index, name=normalized.geometry.name, crs=normalized.crs)
         )
-    else:
-        unrepairable = [
-            index
-            for index, geometry in normalized.geometry.items()
-            if geometry is not None and not geometry.is_empty and not geometry.is_valid
-        ]
-
-    empty_indices = tuple(
-        index
-        for index, geometry in normalized.geometry.items()
-        if geometry is None or geometry.is_empty
-    )
+    elif not repair_invalid:
+        unrepairable = normalized.index[invalid_positions].tolist()
+    geometries = normalized.geometry.array
+    empty_indices = tuple(normalized.index[shapely.is_missing(geometries) | shapely.is_empty(geometries)])
 
     if id_field not in normalized.columns:
         normalized[id_field] = None
 
-    generated: List[Any] = []
-    id_values = []
-    for index, row in normalized.iterrows():
-        current = row[id_field]
-        missing_id = pd.isna(current) or not str(current).strip()
-        if missing_id:
-            properties = {field: row[field] for field in attributes}
-            current = stable_feature_id(row.geometry, properties, prefix=id_prefix)
-            generated.append(index)
-        else:
-            current = str(current).strip()
-        id_values.append(current)
+    id_values = ["" if pd.isna(value) else str(value).strip() for value in normalized[id_field]]
+    occupied = set(id_values) - {""}
+    generated = []
+    collisions: Dict[str, List[int]] = {}
+    for position, current in enumerate(id_values):
+        if not current:
+            properties = {field: normalized[field].iat[position] for field in attributes}
+            base = stable_feature_id(normalized.geometry.iat[position], properties, prefix=id_prefix)
+            collisions.setdefault(base, []).append(position)
+            generated.append(normalized.index[position])
+    for base, positions in collisions.items():
+        # Break ties between colocated but distinguishable records independently
+        # of input order. Truly identical records receive the same set of IDs.
+        if len(positions) > 1:
+            fields = normalized.columns.difference([id_field, normalized.geometry.name])
+            positions.sort(key=lambda pos: json.dumps(
+                [_json_value(normalized[field].iat[pos]) for field in fields],
+                ensure_ascii=False, sort_keys=True,
+            ))
+        ordinal = 1
+        for pos in positions:
+            candidate = base if ordinal == 1 else "{}_{}".format(base, ordinal)
+            while candidate in occupied:
+                ordinal += 1
+                candidate = "{}_{}".format(base, ordinal)
+            id_values[pos] = candidate
+            occupied.add(candidate)
+            ordinal += 1
     normalized[id_field] = id_values
 
     report = NormalizationReport(

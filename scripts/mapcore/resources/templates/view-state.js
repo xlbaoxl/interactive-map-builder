@@ -4,18 +4,10 @@
   var IMB = window.InteractiveMapBuilder;
   var MAX_BYTES = 1024 * 1024;
   var pristineRoot = null;
-  var originalReady = IMB.onReady;
-
-  // Capture the parsed source before any ready callback constructs runtime DOM.
-  // Export this clean source, never a running Leaflet tree or browser-local history.
-  IMB.onReady = function (callback) {
-    originalReady(function () {
-      if (!pristineRoot) {
-        pristineRoot = document.documentElement.cloneNode(true);
-      }
-      callback();
-    });
-  };
+  IMB.hooks.on("beforeReady", function () {
+    // Keep the parsed source, before Leaflet or controls mutate the DOM.
+    pristineRoot = document.documentElement.cloneNode(true);
+  });
 
   function plain(value) {
     return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -107,15 +99,15 @@
   function applyView(view, api) {
     api.clearSelection();
     if (api.template === "multilayer") {
-      api.setActiveLayer("");
+      api.setActiveLayer("", true);
       view.layers.forEach(function (layer, index) {
         var checkbox = Array.from(document.querySelectorAll("#imb-layer-options input")).find(function (node) {
           return node.dataset.layerId === layer.id;
         });
         if (checkbox) { checkbox.checked = layer.visible; }
-        api.setLayerEnabled(api.runtimeLayers[index], layer.visible);
+        api.setLayerEnabled(api.runtimeLayers[index], layer.visible, true);
       });
-      api.setActiveLayer(view.active_layer);
+      api.setActiveLayer(view.active_layer, true);
     } else {
       api.sortSelect.value = view.sort_field;
       api.state.ascending = view.ascending;
@@ -134,10 +126,7 @@
           model.node.value = filter.value;
           model.active = Boolean(filter.value);
         } else {
-          model.lowNode.value = String(filter.low);
-          model.highNode.value = String(filter.high);
-          // Reuse the existing range handler for its label and active-state rules.
-          model.lowNode.dispatchEvent(new Event("change"));
+          model.setRange(filter.low, filter.high);
         }
       });
     }

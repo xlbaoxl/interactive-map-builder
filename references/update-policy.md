@@ -111,3 +111,14 @@ At the beginning of a Skill task, run `interactive-map-builder update --prefligh
 root. Keep a current cached result silent. Report an available update or failed check, then continue
 with the map task without modifying the running installation. Apply updates only as a separate
 maintenance action.
+
+
+## Migrating the 0.7.0 CLI
+
+The 0.8.0 wheel places the engine under `mapcore`. The 0.7.0 updater checks for a legacy
+top-level Python module after installation. For this transition, use a verified skill archive
+and install the new CLI from its extracted root with
+`python -m pip install --no-deps --no-build-isolation .` in the existing engine environment.
+Run `interactive-map-builder doctor` afterwards. A fresh environment uses the normal installation
+command to populate the dependencies. The new updater preserves installed dependencies during
+updates and rollback.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from copy import deepcopy
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Dict, Tuple
@@ -59,11 +60,33 @@ def _apply_defaults(instance: Any, schema: Dict[str, Any], root: Dict[str, Any])
                 _apply_defaults(item, item_schema, root)
 
 
+def _restore_graduated_sources(spec: dict) -> None:
+    """Accept resolved styles emitted by 0.7.0, including collapsed single-class palettes."""
+    layers = spec.get("layers")
+    for layer in layers if isinstance(layers, list) else []:
+        style = layer.get("style") if isinstance(layer, dict) else None
+        if not isinstance(style, dict) or style.get("mode") != "graduated":
+            continue
+        if (not style.get("field") or not isinstance(style.get("categories"), dict)
+                or not re.fullmatch(r"__imb_class_*", str(style.get("color_field", "")))):
+            continue
+        # Only generated configs contained both a source field and a derived class column.
+        style.pop("color_field")
+        style.pop("categories")
+        if style.get("method") in {"equal_interval", "quantile"}:
+            style.pop("breaks", None)
+            if style.get("classes") == 1 and isinstance(style.get("colors"), list) and len(style["colors"]) == 1:
+                style["classes"] = 2
+                style["colors"] *= 2
+
+
 def validate_spec(spec: Dict[str, Any]) -> Dict[str, Any]:
     schema = load_schema()
     resolved = deepcopy(spec)
-    if isinstance(resolved, dict) and resolved.get("schema_version") == "1.1":
-        resolved["schema_version"] = "1.2"
+    if isinstance(resolved, dict):
+        _restore_graduated_sources(resolved)
+        if resolved.get("schema_version") == "1.1":
+            resolved["schema_version"] = "1.2"
     _apply_defaults(resolved, schema, schema)
     errors = sorted(Draft202012Validator(schema).iter_errors(resolved), key=lambda e: list(e.path))
     if errors:

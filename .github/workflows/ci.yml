@@ -108,7 +108,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install --upgrade pip build
-      - run: python -m build --wheel
+      - name: Build wheel with a legacy build cache present
+        run: |
+          mkdir -p build/lib
+          cp scripts/{cli,map_builder,update_skill}.py build/lib/
+          python -m build --wheel
       - run: python scripts/build_skill_package.py
       - name: Install wheel in a clean environment and run the offline doctor
         run: |
@@ -134,7 +138,7 @@ jobs:
           test -s /tmp/imb-dist/map.html
           test -s /tmp/imb-dist/build_report.json
           test -s /tmp/imb-dist/DELIVERY_MANIFEST.json
-      - name: Verify the lean Skill archive
+      - name: Verify the lean Skill archive and wheel namespace
         run: |
           ls dist/interactive-map-builder-skill-v*.zip >/dev/null
           python - <<'PY'
@@ -148,10 +152,17 @@ jobs:
               "interactive-map-builder/SKILL.md",
               "interactive-map-builder/agents/openai.yaml",
               "interactive-map-builder/pyproject.toml",
+              "interactive-map-builder/setup.cfg",
               "interactive-map-builder/scripts/cli.py",
               "interactive-map-builder/scripts/map_builder.py",
               "interactive-map-builder/PACKAGE_MANIFEST.json",
           }
+          with zipfile.ZipFile(next(Path("dist").glob("*.whl"))) as wheel:
+              runtime = {p for p in wheel.namelist() if ".dist-info/" not in p}
+          expected = {p.removeprefix("interactive-map-builder/scripts/") for p in names
+                      if p.startswith("interactive-map-builder/scripts/mapcore/")}
+          assert {"mapcore/cli.py", "mapcore/map_builder.py", "mapcore/update_skill.py"} <= expected
+          assert runtime == expected, sorted(runtime ^ expected)
           assert required <= names
           assert not any("/tests/" in name or "/assets/" in name for name in names)
           PY

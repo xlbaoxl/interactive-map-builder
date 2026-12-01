@@ -37,12 +37,26 @@ def _relative_source_path(
     inspection: Mapping[str, Any],
     source: Mapping[str, Any],
     spec_dir: Path,
+    inspection_dir: Optional[Path],
 ) -> str:
-    input_index = int(source.get("input_index", 0))
     inputs = inspection.get("inputs", [])
-    if input_index < 0 or input_index >= len(inputs):
-        raise SpecInitError("Inspection layer refers to an unknown input index.")
-    resolved = Path(str(inputs[input_index]["resolved_path"])).resolve()
+    if "input_index" in source:
+        input_index = int(source["input_index"])
+        if input_index < 0 or input_index >= len(inputs):
+            raise SpecInitError("Inspection layer refers to an unknown input index.")
+        record = inputs[input_index]
+    else:
+        # Older build reports stored only the path, sometimes once per layer.
+        record = next((item for item in inputs if item.get("path") == source.get("path")), {})
+    recorded_path = source.get("path") or record.get("path") or record.get("input")
+    absolute = record.get("resolved_path")
+    if inspection.get("path_base") == "inspection" or not absolute:
+        if not recorded_path:
+            raise SpecInitError("Inspection layer is missing its input path.")
+        local = (inspection_dir or spec_dir) / str(recorded_path)
+        if local.is_file() or not absolute:
+            absolute = local
+    resolved = Path(absolute).resolve()
     try:
         relative = os.path.relpath(str(resolved), str(spec_dir.resolve()))
     except ValueError:
@@ -57,10 +71,11 @@ def _source_spec(
     inspection: Mapping[str, Any],
     layer: Mapping[str, Any],
     spec_dir: Path,
+    inspection_dir: Optional[Path],
 ) -> Dict[str, Any]:
     inspected_source = layer.get("source", {})
     source: Dict[str, Any] = {
-        "path": _relative_source_path(inspection, inspected_source, spec_dir),
+        "path": _relative_source_path(inspection, inspected_source, spec_dir, inspection_dir),
     }
     for key in ("layer", "sheet", "crs", "encoding", "geometry"):
         if inspected_source.get(key) is not None:
@@ -107,6 +122,8 @@ def _source_spec(
 
 
 def _categorical_style(layer: Mapping[str, Any]) -> Dict[str, Any]:
+    if layer.get("sampled_feature_count") is not None:
+        return {}
     field = _first(layer.get("candidates", {}).get("category"))
     if not field:
         return {}
@@ -134,10 +151,18 @@ def _layer_spec(
     inspection: Mapping[str, Any],
     layer: Mapping[str, Any],
     spec_dir: Path,
+    inspection_dir: Optional[Path],
 ) -> Dict[str, Any]:
     candidates = layer.get("candidates", {})
     label = _first(candidates.get("label"))
-    identifier = _first(candidates.get("id"))
+    identifier = None
+    for field in candidates.get("id", []):
+        details = _field_details(layer, field)
+        count = layer.get("feature_count", 0)
+        if (count and details.get("non_null_count") == count and details.get("unique_count") == count
+                and details.get("id_eligible", True)):
+            identifier = field
+            break
     search = [str(value) for value in candidates.get("search", [])[:4]]
     filters = [str(value) for value in candidates.get("filter", [])[:3]]
     cards = [str(value) for value in candidates.get("card", [])[:5]]
@@ -147,7 +172,7 @@ def _layer_spec(
         "name": str(layer.get("name") or layer["layer_id"]),
         "required": True,
         "visible": True,
-        "source": _source_spec(inspection, layer, spec_dir),
+        "source": _source_spec(inspection, layer, spec_dir, inspection_dir),
         "style": _categorical_style(layer),
     }
     if identifier:
@@ -176,6 +201,7 @@ def init_spec_from_inspection(
     title: Optional[str] = None,
     primary_layer: Optional[str] = None,
     locale: str = DEFAULT_LOCALE,
+    inspection_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Convert inspection output into the smallest reusable valid MapSpec."""
 
@@ -217,7 +243,7 @@ def init_spec_from_inspection(
             )
 
     spec_dir = spec_path.resolve().parent
-    spec_layers = [_layer_spec(inspection, layer, spec_dir) for layer in layers]
+    spec_layers = [_layer_spec(inspection, layer, spec_dir, inspection_dir) for layer in layers]
     inferred_title = title
     if not inferred_title:
         raw_name = str(layers[0].get("name") or "Interactive map")

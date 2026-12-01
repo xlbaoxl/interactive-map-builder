@@ -29,15 +29,16 @@ def test_skill_metadata_is_concise_complete_and_intent_driven():
     ):
         assert expected in metadata["description"]
     assert "The user does not need to say GIS" in body
-    assert "one-off Folium" in body
+    assert len(text.encode("utf-8")) <= 5120
     assert "local HTML file, not a public URL" in metadata["description"]
     assert "interactive-map-builder update --preflight" in body
     assert "Plan mode" in body
-    assert "Do not offer, promise, or ask about a public URL" in body
+    assert "public URL only when explicitly asked to deploy" in body
     assert "Atlas Studio Light" in body
-    assert "not as an automatic design service" in body
-    assert "Never expand an HTML-only request into static files" in body
-    assert "python scripts/cli.py doctor" in body
+    assert "update_available" in body and "update --preflight" in body
+    assert "static slide or paper presets only when requested" in body
+    assert "interactive-map-builder doctor" in body
+    assert "--browser --screenshots" in body
 
 
 def test_openai_interface_mentions_skill_and_user_intent():
@@ -178,7 +179,7 @@ def test_resolved_intent_and_readonly_preflight_are_consistent():
     assert "Always confirm the template" not in skill
     assert "Never guess a missing CRS" in skill
     assert "explicitly reserves" in skill
-    assert "scripts/update_skill.py --preflight" in wizard
+    assert "interactive-map-builder update --preflight" in wizard
     assert "scripts/update_skill.py --auto" not in wizard
     assert "reversible presentation defaults" in wizard
     for path in ("README.md", "README.zh-CN.md", "SKILL.md"):

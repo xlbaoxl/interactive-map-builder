@@ -222,6 +222,7 @@
               runtime: runtime,
               matches: true
             };
+            entry.searchText = entryText(entry);
             runtime.entries.push(entry);
             if (!globalRegistry.has(identifier)) {
               globalRegistry.set(identifier, []);
@@ -248,6 +249,7 @@
             });
           }
         });
+        runtime.matchCount = runtime.entries.length;
         totalFeatures += runtime.entries.length;
         if (enabled) {
           runtime.group.addTo(map);
@@ -261,17 +263,6 @@
       }).map(function (runtime) {
         return runtime.group;
       }));
-      window.setTimeout(function () {
-        map.invalidateSize();
-        if (!IMB.qa.viewState || !IMB.qa.viewState.restored) {
-          IMB.fitToGroups(map, runtimeLayers.filter(function (runtime) {
-            return runtime.enabled;
-          }).map(function (runtime) {
-            return runtime.group;
-          }));
-        }
-      }, 220);
-
       var layerOptions = document.getElementById("imb-layer-options");
       runtimeLayers.forEach(function (runtime) {
         var wrapper = IMB.element("label", undefined, "imb-layer-option");
@@ -380,10 +371,9 @@
             if (entry.id === state.selectedId) {
               next = "selected";
             }
-            IMB.applyEntryState(entry, next);
+            if (entry.visualState !== next) { IMB.applyEntryState(entry, next); }
           });
         });
-        IMB.orderGroups(runtimeLayers);
         IMB.qa.layerVisualStates = visualStates;
       }
 
@@ -473,35 +463,33 @@
         IMB.qa.renderedListCount = visibleMatches.length;
       }
 
+      var lastSearchLayer = "";
       function applySearch() {
         state.query = isOverview() ? "" : search.value.trim().toLocaleLowerCase();
         state.matches = [];
+        var added = false;
         runtimeLayers.forEach(function (runtime) {
-          var isActiveLayer = !isOverview() && runtime.id === state.activeLayerId;
-          if (searchBehavior === "filter") {
-            runtime.group.clearLayers();
-          }
+          var isActiveLayer = runtime.id === state.activeLayerId;
+          if (!isActiveLayer && runtime.id !== lastSearchLayer) { return; }
+          runtime.matchCount = 0;
           runtime.entries.forEach(function (entry) {
-            entry.matches =
-              !isActiveLayer
-              || !state.query
-              || entryText(entry).indexOf(state.query) !== -1;
-            if (searchBehavior === "highlight") {
-              if (!runtime.group.hasLayer(entry.leaflet)) {
-                runtime.group.addLayer(entry.leaflet);
-              }
-            } else if (!isActiveLayer || entry.matches) {
-              runtime.group.addLayer(entry.leaflet);
+            var matches = !isActiveLayer || !state.query || entry.searchText.includes(state.query);
+            if (matches) {
+              runtime.matchCount += 1;
+              if (isActiveLayer) { state.matches.push(entry); }
             }
-            if (isActiveLayer && entry.matches) {
-              state.matches.push(entry);
+            if (searchBehavior === "filter" && entry.matches !== matches) {
+              if (matches) { runtime.group.addLayer(entry.leaflet); added = true; }
+              else { runtime.group.removeLayer(entry.leaflet); }
             }
+            entry.matches = matches;
           });
         });
+        lastSearchLayer = state.activeLayerId;
+        if (added) { IMB.orderGroups(runtimeLayers); }
         refreshVisualStates();
-        IMB.qa.mapFeatureCount = runtimeLayers.reduce(function (count, runtime) {
-          return count + runtime.group.getLayers().length;
-        }, 0);
+        IMB.qa.mapFeatureCount = searchBehavior === "filter" ?
+          runtimeLayers.reduce(function (count, runtime) { return count + runtime.matchCount; }, 0) : totalFeatures;
         renderSearchResults();
       }
 
@@ -514,7 +502,7 @@
         }
       }
 
-      function setActiveLayer(layerIdentifier) {
+      function setActiveLayer(layerIdentifier, silent) {
         var requested = IMB.text(layerIdentifier);
         var runtime = requested
           ? searchableLayers.find(function (candidate) { return candidate.id === requested; })
@@ -539,12 +527,11 @@
         search.value = "";
         clearSelection();
         updateTypeControls();
-        applySearch();
-        updateSummary();
+        if (!silent) { applySearch(); updateSummary(); }
         return true;
       }
 
-      function setLayerEnabled(runtime, enabled) {
+      function setLayerEnabled(runtime, enabled, silent) {
         runtime.enabled = Boolean(enabled);
         if (runtime.enabled) {
           if (!map.hasLayer(runtime.group)) {
@@ -554,11 +541,10 @@
           map.removeLayer(runtime.group);
         }
         if (!runtime.enabled && state.activeLayerId === runtime.id) {
-          setActiveLayer("");
+          setActiveLayer("", silent);
           return;
         }
-        refreshVisualStates();
-        updateSummary();
+        if (!silent) { refreshVisualStates(); updateSummary(); }
       }
 
       function updateSummary() {
@@ -643,7 +629,22 @@
         selectFeature(event.id, event.source);
       });
 
-      search.addEventListener("input", applySearch);
+      search.addEventListener("input", IMB.debounceSearch(applySearch));
+      document.addEventListener("keydown", function (event) {
+        if (document.querySelector("dialog[open]") || event.ctrlKey || event.metaKey || event.altKey) { return; }
+        if (event.key === "/" && !(event.target.closest && event.target.closest("input, select, textarea, [contenteditable=true]"))) {
+          event.preventDefault();
+          if (collapse.getAttribute("aria-expanded") === "false") { collapse.click(); }
+          (isOverview() ? layerSelect : search).focus();
+        } else if (event.key === "Escape") {
+          if (document.querySelector(".leaflet-popup")) { event.preventDefault(); map.closePopup(); }
+          else if (collapse.getAttribute("aria-expanded") !== "false") {
+            event.preventDefault();
+            collapse.click();
+            collapse.focus();
+          }
+        }
+      });
       overviewButton.addEventListener("click", function () {
         setActiveLayer("");
       });
@@ -655,7 +656,6 @@
         var collapsed = app.classList.toggle("is-sidebar-collapsed");
         collapse.setAttribute("aria-expanded", collapsed ? "false" : "true");
         collapse.textContent = collapsed ? label("expand") : label("collapse");
-        window.setTimeout(function () { map.invalidateSize(); }, 220);
       });
 
       updateSummary();

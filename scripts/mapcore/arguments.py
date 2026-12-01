@@ -69,6 +69,10 @@ def build_parser(*, prog: str = "python scripts/map_builder.py") -> argparse.Arg
 
     verify_parser = subparsers.add_parser("verify", help="Verify a built output directory.")
     verify_parser.add_argument("--dist", default="dist")
+    verify_parser.add_argument("--browser", action="store_true",
+                               help="Exercise the local HTML in desktop and narrow Chromium viewports.")
+    verify_parser.add_argument("--screenshots", nargs="?", const="screenshots", metavar="DIR",
+                               help="Save desktop and narrow PNGs in DIR and enable browser verification.")
 
     run_parser = subparsers.add_parser(
         "run", help="Inspect, initialize, and build when choices are unambiguous."

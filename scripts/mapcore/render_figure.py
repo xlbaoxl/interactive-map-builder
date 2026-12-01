@@ -14,6 +14,8 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import geopandas as gpd
 import matplotlib
+import pandas as pd
+from pyproj import CRS
 
 matplotlib.use("Agg")
 
@@ -24,6 +26,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from .locales import DEFAULT_LOCALE, catalog_value, load_catalog
+from .semantic_styles import category_key
 from .visual_defaults import adjust_hex, resolve_visual_plan
 
 
@@ -46,6 +49,11 @@ class StaticFigureOutputs(dict):
 _CJK_FONTS = (
     "Noto Sans CJK SC",
     "Noto Sans SC",
+    "Source Han Sans SC",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "STHeiti",
+    "Songti SC",
     "Microsoft YaHei",
     "SimHei",
     "Arial Unicode MS",
@@ -56,7 +64,10 @@ def _contains_cjk(value: Any) -> bool:
     return bool(re.search(r"[\u3400-\u9fff\uf900-\ufaff]", str(value)))
 
 
-def _configure_fonts(spec: Mapping[str, Any]) -> Dict[str, Any]:
+def _configure_fonts(
+    spec: Mapping[str, Any],
+    layers: Sequence[Tuple[str, gpd.GeoDataFrame, Mapping[str, Any]]],
+) -> Dict[str, Any]:
     """Select an installed CJK font and report portable fallback state."""
 
     installed = {item.name for item in font_manager.fontManager.ttflist}
@@ -64,7 +75,14 @@ def _configure_fonts(spec: Mapping[str, Any]) -> Dict[str, Any]:
     rcParams["font.family"] = "sans-serif"
     rcParams["font.sans-serif"] = ([selected] if selected else []) + ["DejaVu Sans"]
     rcParams["axes.unicode_minus"] = False
-    cjk_requested = _contains_cjk(spec)
+    localized = catalog_value(load_catalog(str(spec.get("locale", DEFAULT_LOCALE))), "static")
+    cjk_requested = _contains_cjk(spec) or _contains_cjk(localized) or any(
+        _contains_cjk(value)
+        for _, frame, layer_spec in layers
+        for field in [_style_mapping(layer_spec).get("color_field")]
+        if field and field in frame.columns
+        for value in frame[field].dropna().unique()
+    )
     warning = None
     if cjk_requested and selected is None:
         warning = (
@@ -316,22 +334,18 @@ def _plot_layers(
         plan = visual_plans.get(name, {})
         field, categories = _category_config(layer_spec)
         groups: List[Tuple[Any, gpd.GeoDataFrame, Any]]
-        if field and field in frame.columns and categories:
+        if field and field in frame.columns:
             groups = []
-            normalized_values = frame[field].map(lambda value: str(value))
-            declared = set()
-            for value, rule in categories.items():
-                key = str(value)
-                subset = frame.loc[normalized_values == key]
-                if subset.empty:
-                    continue
-                groups.append((value, subset, rule))
-                declared.add(key)
-            for value, subset in frame.loc[~normalized_values.isin(declared)].groupby(
-                field, dropna=False, sort=False
-            ):
-                rule = categories.get(str(value), categories.get(value, {}))
-                groups.append((value, subset, rule))
+            style = _style_mapping(layer_spec)
+            missing_label = str(style.get("missing_label", "Missing"))
+            keys = frame[field].astype(object).map(
+                lambda value: missing_label if pd.isna(value) else category_key(value, categories)
+            )
+            grouped = frame.groupby(keys, sort=False)
+            for key in dict.fromkeys([*categories, *grouped.indices]):
+                if key in grouped.indices:
+                    default = style.get("missing_color", "#9ca3af") if key == missing_label else {}
+                    groups.append((key, grouped.get_group(key), categories.get(key, default)))
         else:
             groups = [(None, frame, {})]
 
@@ -364,16 +378,22 @@ def _nice_distance(target: float) -> float:
     return factor * power
 
 
-def _add_scale_bar(axis: Any) -> None:
+def _add_scale_bar(axis: Any, destination_crs: Any) -> None:
     x_min, x_max = axis.get_xlim()
     y_min, y_max = axis.get_ylim()
     width = x_max - x_min
     height = y_max - y_min
-    distance = _nice_distance(width * 0.18)
+    metres_per_map_unit = 1.0
+    if CRS.from_user_input(destination_crs).to_epsg() == 3857:
+        # In spherical Mercator, cos(latitude) = 1 / cosh(northing / radius).
+        centre_y = (y_min + y_max) / 2.0
+        metres_per_map_unit = 1.0 / math.cosh(centre_y / 6378137.0)
+    distance = _nice_distance(width * 0.18 * metres_per_map_unit)
+    bar_width = distance / metres_per_map_unit
     start_x = x_min + width * 0.055
     y = y_min + height * 0.065
     axis.plot(
-        [start_x, start_x + distance],
+        [start_x, start_x + bar_width],
         [y, y],
         color="#17202a",
         linewidth=3,
@@ -388,7 +408,7 @@ def _add_scale_bar(axis: Any) -> None:
         zorder=100,
     )
     axis.plot(
-        [start_x + distance, start_x + distance],
+        [start_x + bar_width, start_x + bar_width],
         [y - height * 0.008, y + height * 0.008],
         color="#17202a",
         linewidth=1.2,
@@ -398,7 +418,7 @@ def _add_scale_bar(axis: Any) -> None:
     if distance < 1000:
         label = "≈ %d m" % round(distance)
     axis.text(
-        start_x + distance / 2.0,
+        start_x + bar_width / 2.0,
         y + height * 0.018,
         label,
         ha="center",
@@ -462,9 +482,17 @@ def _render_canvas(
     axis.set_axis_off()
 
     if static.get("legend", True) and handles:
-        axis.legend(
+        outside = len(handles) > 6
+        position: Dict[str, Any] = {"loc": "lower right"}
+        if outside:
+            rows = max(1, int(figsize[1] * 72 * 0.72 / 14))
+            position = {
+                "loc": "center right", "bbox_to_anchor": (0.98, 0.5),
+                "bbox_transform": figure.transFigure, "ncol": math.ceil(len(handles) / rows),
+            }
+        legend = axis.legend(
             handles=handles,
-            loc="lower right",
+            **position,
             frameon=True,
             framealpha=0.94,
             facecolor="#FBFCF9",
@@ -473,10 +501,15 @@ def _render_canvas(
             title=static.get("legend_title"),
             title_fontsize=9,
         )
+        if outside:
+            renderer = figure.canvas.get_renderer()
+            left = legend.get_window_extent(renderer).transformed(figure.transFigure.inverted()).x0
+            figure.subplots_adjust(right=max(0.15, left - 0.02))
     if static.get("north_arrow", True):
         _add_north_arrow(axis)
     if static.get("scale_bar", True):
-        _add_scale_bar(axis)
+        axis.apply_aspect()
+        _add_scale_bar(axis, destination_crs)
 
     messages = catalog_value(
         load_catalog(str(spec.get("locale", DEFAULT_LOCALE))),
@@ -529,9 +562,9 @@ def render_static_figures(
     """
     if not isinstance(spec, Mapping):
         raise TypeError("spec must be a mapping")
-    font_report = _configure_fonts(spec)
     normalised = _normalise_layers(layers)
     ordered = _ordered_layers(normalised, spec)
+    font_report = _configure_fonts(spec, ordered)
     if visual_plans is None:
         resolved_plans: Dict[str, Mapping[str, Any]] = {}
         for index, (name, frame, layer_spec) in enumerate(ordered):

@@ -197,6 +197,22 @@
   font-size: 0.7rem;
 }
 
+.imb-saved-view-form {
+  display: grid;
+  gap: 10px;
+  padding: 8px;
+}
+
+.imb-saved-view-form input {
+  min-width: 0;
+  padding: 8px;
+  font: inherit;
+}
+
+.imb-saved-view-form [role="alert"] {
+  color: var(--imb-danger);
+}
+
 .imb-saved-view-delete {
   color: var(--imb-danger);
   border-color: rgba(180, 35, 24, 0.18);

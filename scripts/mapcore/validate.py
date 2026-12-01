@@ -6,7 +6,11 @@ from dataclasses import asdict, dataclass
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import geopandas as gpd
+import numpy as np
 import pandas as pd
+import shapely
+
+from .semantic_styles import category_key
 
 
 class ValidationError(ValueError):
@@ -88,6 +92,33 @@ def validate_geodata(
         empty_geometry = []
         invalid_geometry = []
     else:
+        wgs84 = _is_epsg_4326(frame)
+        bad_coordinates = []
+        for start in range(0, len(frame), 4096):
+            geometries = frame.geometry.iloc[start:start + 4096]
+            coordinates, indices = shapely.get_coordinates(geometries.array, return_index=True)
+            invalid = ~np.isfinite(coordinates).all(axis=1)
+            if wgs84:
+                invalid |= (np.abs(coordinates[:, 0]) > 180) | (np.abs(coordinates[:, 1]) > 90)
+            invalid_positions = indices[invalid]
+            # Older GEOS reports has_z=False when the first Z is infinite even
+            # though the coordinate sequence still contains three dimensions.
+            if (shapely.get_coordinate_dimension(geometries.array) >= 3).any():
+                parts, owners = shapely.get_parts(geometries.array, return_index=True)
+                dimensions = shapely.get_coordinate_dimension(parts)
+                if hasattr(shapely, "has_m"):
+                    dimensions = dimensions - shapely.has_m(parts)
+                spatial_3d = dimensions >= 3
+                xyz, part_indices = shapely.get_coordinates(parts[spatial_3d], include_z=True, return_index=True)
+                bad_z = owners[spatial_3d][part_indices[~np.isfinite(xyz[:, 2])]]
+                invalid_positions = np.concatenate((invalid_positions, bad_z))
+            bad_coordinates.extend(geometries.index[np.unique(invalid_positions)].tolist())
+        if bad_coordinates:
+            errors.append(
+                "{} has non-finite or out-of-range coordinates at index(es): {}. "
+                "Check source CRS and x_field/y_field order (EPSG:4326 longitude [-180, 180], "
+                "latitude [-90, 90]).".format(layer_name, _display_indices(bad_coordinates))
+            )
         missing_geometry = frame.index[frame.geometry.isna()].tolist()
         empty_geometry = [
             index
@@ -99,6 +130,12 @@ def validate_geodata(
             for index, geometry in frame.geometry.items()
             if geometry is not None and not geometry.is_empty and not geometry.is_valid
         ]
+        collections = frame.index[frame.geometry.geom_type == "GeometryCollection"]
+        if len(collections):
+            errors.append(
+                "{} contains unsupported GeometryCollection at index(es): {}. "
+                "Use point, line or polygon features.".format(layer_name, _display_indices(collections))
+            )
         if missing_geometry:
             errors.append(
                 "{} has null geometry at index(es): {}".format(
@@ -167,11 +204,11 @@ def validate_geodata(
             category_missing_count = int(frame[category_field].isna().sum())
             if allowed_categories is not None:
                 if isinstance(allowed_categories, Mapping):
-                    allowed_text = {str(value) for value in allowed_categories.keys()}
-                    unknown = [value for value in category_values if str(value) not in allowed_text]
+                    allowed = {str(key) for key in allowed_categories}
+                    unknown = [value for value in category_values if category_key(value, allowed_categories) not in allowed]
                 else:
-                    allowed = set(allowed_categories)
-                    unknown = [value for value in category_values if value not in allowed]
+                    allowed = {category_key(key) for key in allowed_categories}
+                    unknown = [value for value in category_values if category_key(value) not in allowed]
                 if unknown:
                     errors.append(
                         "{} has unknown categor{} in {!r}: {}".format(

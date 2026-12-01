@@ -134,7 +134,7 @@ jobs:
           Path(os.environ["RUNNER_TEMP"], "release-notes.md").write_text(section.group(1).strip() + "\n", encoding="utf-8")
           PYNOTES
           cat > "$RUNNER_TEMP/verify-release.py" <<'PYVERIFY'
-          import ast, hashlib, json, sys, tarfile, zipfile
+          import ast, hashlib, json, sys, tarfile, tomllib, zipfile
           from pathlib import Path
           root, version = Path(sys.argv[1]), sys.argv[2]
           skill_name = f"interactive-map-builder-skill-v{version}.zip"
@@ -159,11 +159,16 @@ jobs:
               names = skill.namelist()
               assert len(names) == len(set(names))
               assert set(names) == {prefix + p for p in paths} | {prefix + "PACKAGE_MANIFEST.json"}
+              config = tomllib.loads(skill.read(prefix + "pyproject.toml").decode("utf-8"))
+              top_modules = {f"{name}.py" for name in config["tool"]["setuptools"]["py-modules"]}
+              wheel_runtime = {p for p in wheel.namelist() if ".dist-info/" not in p}
+              expected_runtime = {p[8:] for p in paths if p.startswith("scripts/mapcore/")} | top_modules
+              assert wheel_runtime == expected_runtime, sorted(wheel_runtime ^ expected_runtime)
               for entry in manifest["files"]:
                   data = skill.read(prefix + entry["path"])
                   assert len(data) == entry["bytes"]
                   assert hashlib.sha256(data).hexdigest() == entry["sha256"], entry["path"]
-                  if entry["path"].startswith("scripts/"):
+                  if entry["path"].startswith("scripts/") and entry["path"][8:] in expected_runtime:
                       assert data == wheel.read(entry["path"][8:]), entry["path"]
               code = ast.parse(skill.read(prefix + "scripts/mapcore/version.py"))
               engine = next(ast.literal_eval(n.value) for n in code.body if isinstance(n, ast.Assign)

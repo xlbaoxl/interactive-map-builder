@@ -418,13 +418,7 @@ but does not silently switch rendering engines.
 
 ## Project status
 
-The current stable release is **v0.7.0**. OpenFreeMap Positron/Liberty replace the old
-anonymous basemap defaults for local HTML. Existing visual styles, local Saved Views and
-portable Share view remain available. MapSpec 1.2 accepts existing 1.1 inputs; both template
-families are unchanged. Migrate old factory basemaps explicitly before rebuilding.
-Rebuild existing maps to add the sharing control. For fresh installations that read Excel,
-install `.[excel]`; existing readers remain usable.
-See [release notes](https://github.com/xlbaoxl/interactive-map-builder/releases/tag/v0.7.0).
+The current stable release is **v0.8.0**. It preserves original fields when rebuilding graduated maps, checks coordinate bounds and source encodings, and verifies desktop and narrow layouts with Chromium. If you use the v0.7.0 CLI, follow the migration steps when installing the new engine. [Release notes](https://github.com/xlbaoxl/interactive-map-builder/releases/tag/v0.8.0) · [CLI migration](references/update-policy.md#migrating-the-070-cli)
 
 See the [changelog](CHANGELOG.md) for completed work.
 

@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import json
+import math
 import struct
 from pathlib import Path
 
 import geopandas as gpd
+import matplotlib.pyplot as plt
 import pytest
+from shapely.geometry import Point
 
+from mapcore import render_figure
 from mapcore.render_figure import OUTPUT_NAMES, render_static_figures
 
 
@@ -99,3 +103,41 @@ def test_static_presets_control_generated_files(tmp_path: Path) -> None:
     outputs = render_static_figures(_example_layers(), spec, tmp_path)
     assert set(outputs) == {"paper_png", "paper_svg", "paper_pdf"}
     assert not (tmp_path / "map_slide_16x9.png").exists()
+
+
+def test_category_labels_in_data_and_outside_legend(monkeypatch) -> None:
+    values = ["公园", "B", "C", "D", "E", "F", None]
+    frame = gpd.GeoDataFrame(
+        {"kind": values}, geometry=[Point(i, 0) for i in range(len(values))], crs=4326
+    )
+    layer = {"name": "Places", "style": {"color_field": "kind", "missing_label": "No data"}}
+    ordered = [("places", frame, layer)]
+    spec = {"locale": "en-US", "static": {"north_arrow": False}}
+    monkeypatch.setattr(render_figure, "_CJK_FONTS", ("Unavailable test font",))
+    report = render_figure._configure_fonts(spec, ordered)
+    assert report["cjk_text_detected"] and report["warning"]
+    # The layout check can run on machines without a CJK font.
+    frame.loc[0, "kind"] = "A"
+    figure = render_figure._render_canvas(ordered, spec, "EPSG:3857", (7.2, 5.4), {})
+    try:
+        axis = figure.axes[0]
+        legend = axis.get_legend()
+        assert [entry.get_text() for entry in legend.get_texts()] == ["A", *values[1:-1], "No data"]
+        renderer = figure.canvas.get_renderer()
+        assert legend.get_window_extent(renderer).x0 > axis.get_window_extent(renderer).x1
+    finally:
+        plt.close(figure)
+
+
+def test_web_mercator_scale_bar_matches_ground_distance_at_sixty_degrees() -> None:
+    figure, axis = plt.subplots()
+    try:
+        centre = 6378137.0 * math.asinh(math.tan(math.radians(60)))
+        axis.set_xlim(0, 10000)
+        axis.set_ylim(centre - 5000, centre + 5000)
+        render_figure._add_scale_bar(axis, "EPSG:3857")
+        left, right = axis.lines[0].get_xdata()
+        assert (right - left) * 0.5 == pytest.approx(500)
+        assert axis.texts[0].get_text() == "≈ 500 m"
+    finally:
+        plt.close(figure)

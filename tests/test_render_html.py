@@ -116,6 +116,7 @@ def test_map_list_renders_single_safe_html(tmp_path):
         LEAFLET_CSS,
     )
 
+    assert result.pop("layer_geojson_bytes")["homes"] > 0
     assert result == {
         "path": "map.html",
         "template": "map-list",

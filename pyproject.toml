@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "interactive-map-builder"
-version = "0.7.0"
+version = "0.8.0"
 description = "Turn existing spatial data into verified interactive maps and report-ready figures with AI agents."
 requires-python = ">=3.9"
 license = "MIT"
@@ -30,6 +30,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+browser = ["playwright>=1.45,<2"]
 excel = ["openpyxl>=3.0,<4", "xlrd>=2.0,<3"]
 all = ["openpyxl>=3.0,<4", "xlrd>=2.0,<3"]
 
@@ -41,11 +42,11 @@ Changelog = "https://github.com/xlbaoxl/interactive-map-builder/blob/main/CHANGE
 Issues = "https://github.com/xlbaoxl/interactive-map-builder/issues"
 
 [project.scripts]
-interactive-map-builder = "cli:main"
+interactive-map-builder = "mapcore.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "scripts"}
-py-modules = ["cli", "map_builder", "update_skill"]
+py-modules = []
 
 [tool.setuptools.packages.find]
 where = ["scripts"]

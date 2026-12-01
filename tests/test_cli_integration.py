@@ -229,6 +229,8 @@ def test_graduated_style_is_resolved_once_for_html_and_static_outputs(tmp_path: 
     style = resolved["layers"][0]["style"]
 
     assert style["mode"] == "graduated"
-    assert len(style["categories"]) == 3
-    assert result["report"]["layers"][0]["style"]["categories"] == style["categories"]
+    assert style["field"] == "score"
+    assert "color_field" not in style
+    assert len(result["report"]["layers"][0]["style"]["categories"]) == 3
+    assert build_map(dist / "map_spec.json", tmp_path / "rebuilt")["report"]["status"] == "pass"
     assert all((dist / name).is_file() for name in ("map.html", "map_paper.svg", "map_paper.pdf"))

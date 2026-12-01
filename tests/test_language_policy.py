@@ -10,6 +10,8 @@ ALLOWED_FILES = {
     ROOT / "README.md",
     ROOT / "README.zh-CN.md",
     ROOT / "CHANGELOG.md",
+    ROOT / "MAPFORM_1.0.md",
+    ROOT / "benchmarks" / "M0_BASELINE.md",
     ROOT / "scripts" / "mapcore" / "resources" / "locales" / "zh-CN.json",
 }
 ALLOWED_DIRECTORIES = {

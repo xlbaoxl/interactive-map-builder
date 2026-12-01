@@ -2,7 +2,7 @@
 
 ## Preflight
 
-Run `python scripts/update_skill.py --preflight` from the Skill root before inspection. The check
+Run `interactive-map-builder update --preflight` before inspection. The check
 is cached for 24 hours and remains non-blocking when offline, modified, read-only, or installed
 from an unsupported source. It never modifies the installation. Applying updates is a separate,
 explicit maintenance action; follow [update-policy.md](update-policy.md).

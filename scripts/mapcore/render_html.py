@@ -14,7 +14,7 @@ from typing import Any, Dict, Iterable, List, Union
 
 from jinja2 import DictLoader, Environment, StrictUndefined, select_autoescape
 
-from .locales import DEFAULT_LOCALE, load_catalog, require_locale
+from .locales import DEFAULT_LOCALE, load_catalog, merged_input_aliases, require_locale
 from .resource_files import read_resource_text
 from .spec import current_schema_version
 
@@ -110,7 +110,8 @@ def _coerce_layers(prepared_layers: Any) -> List[Dict[str, Any]]:
         feature_collection = _get_layer_value(raw_layer, "feature_collection")
         if feature_collection is None:
             raise ValueError(f"Prepared layer {index + 1} has no feature_collection")
-        feature_collection = _jsonable(feature_collection)
+        if not isinstance(feature_collection, Mapping):
+            feature_collection = _jsonable(feature_collection)
         if not isinstance(feature_collection, Mapping):
             raise TypeError(f"Prepared layer {index + 1} feature_collection must be an object")
         features = feature_collection.get("features")
@@ -119,18 +120,14 @@ def _coerce_layers(prepared_layers: Any) -> List[Dict[str, Any]]:
                 f"Prepared layer {index + 1} feature_collection must contain a features array"
             )
         records = _get_layer_value(raw_layer, "records")
-        if records is None:
-            records = [
-                feature.get("properties", {})
-                for feature in features
-                if isinstance(feature, Mapping)
-            ]
         count = _get_layer_value(raw_layer, "count", len(features))
         normalized.append(
             {
                 "spec": _jsonable(layer_spec or {}),
                 "feature_collection": feature_collection,
-                "records": _jsonable(records),
+                # Source callers may provide separate records with additional list attributes.
+                **({"records": _jsonable(records)} if records is not None and
+                   records != [f.get("properties", {}) for f in features] else {}),
                 "count": int(count),
                 "bounds": _jsonable(_get_layer_value(raw_layer, "bounds")),
                 "visual": _jsonable(_get_layer_value(raw_layer, "visual", {})),
@@ -179,16 +176,11 @@ def _validate_required_layers(
             raise ValueError(f"Required multilayer input at position {index + 1} is missing")
 
 
-def _safe_json_script(value: Any) -> str:
-    """Serialize JSON without allowing data to close its script element."""
+def _compact_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"), sort_keys=True)
 
-    serialized = json.dumps(
-        _jsonable(value),
-        ensure_ascii=False,
-        allow_nan=False,
-        separators=(",", ":"),
-        sort_keys=True,
-    )
+
+def _script_text(serialized: str) -> str:
     return (
         serialized.replace("&", "\\u0026")
         .replace("<", "\\u003c")
@@ -196,6 +188,15 @@ def _safe_json_script(value: Any) -> str:
         .replace("\u2028", "\\u2028")
         .replace("\u2029", "\\u2029")
     )
+
+
+def _safe_json_script(value: Any) -> str:
+    return _script_text(_compact_json(_jsonable(value)))
+
+
+def _encoded_object(fields: Dict[str, str]) -> str:
+    """Assemble already-encoded JSON values in the same canonical order as sort_keys."""
+    return "{" + ",".join(_compact_json(key) + ":" + fields[key] for key in sorted(fields)) + "}"
 
 
 def _safe_script_source(source: str) -> str:
@@ -239,7 +240,7 @@ def render_html(
     """Render one of the bundled Leaflet templates to a single UTF-8 HTML file.
 
     ``prepared_layers`` may be a sequence or a name-to-layer mapping. Each layer
-    must expose ``spec``, ``feature_collection``, ``records``, ``count``, and
+    must expose ``spec``, ``feature_collection``, ``count``, and
     ``bounds`` either as mapping keys or attributes.
     """
 
@@ -262,17 +263,35 @@ def render_html(
         keep_trailing_newline=True,
     )
     template = environment.get_template(_TEMPLATE_FILES[selected_template])
-    payload = {
+    catalog_keys = ("locale", "shared", "view_state", "saved_views", selected_template.replace("-", "_"))
+    envelope = {
         "version": str(spec.get("schema_version") or current_schema_version()),
         "template": selected_template,
         "spec": _jsonable(spec),
-        "layers": layers,
-        "catalog": catalog,
+        "catalog": {key: catalog[key] for key in catalog_keys},
     }
-    # Bind view files to this exact data/configuration, independently of the HTML file's location.
-    payload["view_state_key"] = hashlib.sha256(
-        _safe_json_script(payload).encode("utf-8")
-    ).hexdigest()
+    if selected_template == "map-list":
+        aliases = merged_input_aliases()
+        envelope["code_tokens"] = aliases["id_tokens"] + aliases["code_tokens"]
+    # Serialize each feature collection once for both its measured size and its HTML payload.
+    layer_json = []
+    layer_sizes = {}
+    for index, layer in enumerate(layers):
+        try:
+            collection = _compact_json(layer["feature_collection"])
+        except (TypeError, ValueError):
+            # External prepared layers may contain datetimes, NumPy scalars or missing values.
+            collection = _compact_json(_jsonable(layer["feature_collection"]))
+        identifier = layer["spec"].get("id", f"layer-{index + 1}")
+        layer_sizes[identifier] = len(collection.encode("utf-8"))
+        encoded = {k: _compact_json(v) for k, v in layer.items() if k != "feature_collection"}
+        encoded["feature_collection"] = collection
+        layer_json.append(_encoded_object(encoded))
+    fields = {key: _compact_json(value) for key, value in envelope.items()}
+    fields["layers"] = "[" + ",".join(layer_json) + "]"
+    body = _script_text(_encoded_object(fields))
+    key = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    payload_json = body[:-1] + ',"view_state_key":' + _compact_json(key) + '}'
     assets = _template_assets(selected_template)
     vector = any(item.get("kind") == "vector" for item in spec.get("basemaps", []))
     basemap_js = read_resource_text("templates", "basemap-layer.js")
@@ -291,7 +310,7 @@ def render_html(
         language=locale,
         catalog=catalog,
         page_title=str(spec.get("title") or "Interactive map"),
-        payload_json=_safe_json_script(payload),
+        payload_json=payload_json,
         leaflet_js=_safe_script_source(_read_inline_asset(leaflet_js, "Leaflet JavaScript")),
         leaflet_css=_safe_style_source(_read_inline_asset(leaflet_css, "Leaflet CSS")),
         shared_js=_safe_script_source(assets["javascript"]),
@@ -320,6 +339,7 @@ def render_html(
         "qa_interface": "__interactiveMapBuilderQA",
         "feature_count": sum(layer_counts.values()),
         "layer_counts": layer_counts,
+        "layer_geojson_bytes": layer_sizes,
     }
 
 

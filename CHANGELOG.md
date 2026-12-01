@@ -27,6 +27,28 @@ first release with an automated tag, distribution assets, and GitHub Release wor
 
 ## [Unreleased] / 未发布
 
+## [0.8.0] - 2026-12-02
+
+### Added / 新增
+
+- 列表模板支持显式筛选器和指标格式。新增 `verify --browser --screenshots`，可在 Chromium 中检查桌面与窄屏布局。
+  Configure list filters and metric formats, and verify desktop and narrow layouts with Chromium screenshots.
+
+### Fixed / 修复
+
+- 保留分级地图的原始数值字段与源文件编码。便携包移动后可从配置或检查报告重建，快速构建失败时保留原交付目录。
+  Graduated maps retain their source fields and encodings. Moved bundles rebuild from the spec or inspection, and a failed quick build preserves the previous delivery.
+- 校验坐标范围、主键及退化几何。ArcGIS 分批查询遵循服务记录数上限。
+  Validate coordinate bounds, identifiers and repaired geometry. ArcGIS downloads honor service record limits.
+- 修复嵌入式浏览器中的保存视角、混合图层配色与静态图例，并移除 HTML 中重复嵌入的属性数据。
+  Saved views work in embedded browsers. Mixed geometry colors and static legends render consistently, and HTML omits duplicate feature attributes.
+
+### Migration / 升级
+
+View JSON is tied to the HTML payload that produced it. Keep the original v0.7.0 HTML to reopen its exported views.
+
+The CLI engine now uses the `mapcore` namespace. 从 v0.7.0 升级时请按说明重新安装命令行工具。[CLI migration guide](https://github.com/xlbaoxl/interactive-map-builder/blob/v0.8.0/references/update-policy.md#migrating-the-070-cli)
+
 ## [0.7.0] - 2026-09-16
 
 ### Fixed / 修复

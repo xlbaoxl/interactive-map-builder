@@ -191,13 +191,17 @@ def copy_unmanaged_files(
     if not existing_root.is_dir():
         return 0
     new_managed = {safe_relative_path(value) for value in new_managed_paths}
-    old_managed: Set[str] = set()
     try:
-        _manifest, old_managed, errors = verify_delivery_manifest(existing_root)
-        if errors:
-            old_managed = set()
+        entries = load_delivery_manifest(existing_root)["files"]
     except DeliveryError:
-        old_managed = set()
+        entries = []
+    old_managed: Set[str] = set()
+    for entry in entries:
+        if isinstance(entry, Mapping):
+            try:
+                old_managed.add(safe_relative_path(entry.get("path")))
+            except DeliveryError:
+                continue
 
     copied = 0
     for source in sorted(existing_root.rglob("*")):

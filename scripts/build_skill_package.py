@@ -20,6 +20,7 @@ ROOT_FILES = (
     "LICENSE",
     "CHANGELOG.md",
     "pyproject.toml",
+    "setup.cfg",
     "requirements.txt",
 )
 DIRECTORIES = (

@@ -314,11 +314,12 @@
         cardFields.map(function (definition) { return definition.field; }),
         primarySpec
       );
-      var categoryField = IMB.text(IMB.firstDefined(
-        listConfig.category_field,
-        IMB.categoryField(primarySpec),
-        ""
-      ));
+      var style = primarySpec.style || {};
+      var colorField = IMB.categoryField(primarySpec);
+      var categoryField = IMB.text(listConfig.category_field ||
+        (style.mode === "graduated" ? style.field : colorField) || "");
+      var badgeField = listConfig.category_field || colorField;
+      var filterTypes = listConfig.filter_types || {};
       var configuredNumericFilters = Array.isArray(listConfig.numeric_filters)
         ? listConfig.numeric_filters.filter(function (item) {
           return item && typeof item === "object" && item.field;
@@ -326,7 +327,7 @@
         : [];
       var configuredFilterFields = Array.from(new Set(
         (primarySpec.filter_fields || [])
-          .concat(categoryField ? [categoryField] : [])
+          .concat(categoryField ? [categoryField] : [], Object.keys(filterTypes))
           .concat(configuredNumericFilters.map(function (item) { return IMB.text(item.field); }))
       ));
       var filterFields = IMB.fieldDefinitions(
@@ -353,19 +354,28 @@
         sortSelect.value = listConfig.default_sort;
       }
 
-      function numericProfile(field) {
+      function numericProfile(field, explicitRange) {
         var raw = records.map(function (record) { return record.properties[field]; }).filter(function (value) {
           return value !== null && value !== undefined && IMB.text(value).trim();
         });
         var numeric = raw.map(Number).filter(Number.isFinite);
         var unique = Array.from(new Set(numeric));
         var categoryThreshold = Math.min(8, Math.max(3, Math.floor(records.length * 0.1)));
-        if (!raw.length || numeric.length / raw.length < 0.9 || unique.length <= categoryThreshold) {
+        var fieldName = field.replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase();
+        var tokens = fieldName.split(/[^a-z0-9]+/);
+        var codeField = field === primarySpec.id_field || payload.code_tokens.some(function (token) {
+          return /^[a-z0-9]+$/.test(token) ? tokens.includes(token) : fieldName.includes(token);
+        });
+        var leadingZeros = raw.some(function (value) {
+          return typeof value === "string" && /^0\d/.test(value.trim());
+        });
+        if (!numeric.length || (!explicitRange &&
+            (codeField || leadingZeros || numeric.length / raw.length < 0.9 || unique.length <= categoryThreshold))) {
           return null;
         }
         return {
-          min: Math.min.apply(null, numeric),
-          max: Math.max.apply(null, numeric),
+          min: numeric.reduce(function (lowest, value) { return Math.min(lowest, value); }, Infinity),
+          max: numeric.reduce(function (highest, value) { return Math.max(highest, value); }, -Infinity),
           step: unique.every(Number.isInteger) ? 1 : 0.1
         };
       }
@@ -546,9 +556,9 @@
         lowField.appendChild(low);
         highField.appendChild(IMB.element("span", t("to")));
         highField.appendChild(high);
-        function update() {
-          var nextLow = Number(low.value);
-          var nextHigh = Number(high.value);
+        model.setRange = function (lowValue, highValue) {
+          var nextLow = lowValue === "" ? NaN : Number(lowValue);
+          var nextHigh = highValue === "" ? NaN : Number(highValue);
           model.low = Number.isFinite(nextLow) ? nextLow : model.minimum;
           model.high = Number.isFinite(nextHigh) ? nextHigh : model.maximum;
           if (model.low > model.high) {
@@ -560,6 +570,11 @@
           summaryNode.textContent = model.active
             ? definition.label + " · " + model.low + "–" + model.high
             : definition.label;
+          low.value = String(model.low);
+          high.value = String(model.high);
+        };
+        function update() {
+          model.setRange(low.value, high.value);
           applyFilters();
         }
         low.addEventListener("change", update);
@@ -593,7 +608,10 @@
         var configured = configuredNumericFilters.find(function (item) {
           return IMB.text(item.field) === definition.field;
         });
-        var inferredProfile = numericProfile(definition.field);
+        var choice = Object.prototype.hasOwnProperty.call(filterTypes, definition.field)
+          ? filterTypes[definition.field] : undefined;
+        var inferredProfile = choice === "chips" || choice === "select" ? null :
+          numericProfile(definition.field, Boolean(configured) || choice === "range");
         var profile = configured ? {
           min: Number.isFinite(Number(configured.min))
             ? Number(configured.min)
@@ -608,12 +626,12 @@
         if (profile && (!Number.isFinite(profile.min) || !Number.isFinite(profile.max))) {
           profile = null;
         }
-        if (profile) {
+        if (profile && choice !== "chips" && choice !== "select") {
           addRangeFilter({
             field: definition.field,
             label: IMB.text(configured && configured.label || definition.label)
           }, profile);
-        } else if (values.length > 0 && values.length <= 8) {
+        } else if (values.length && (choice === "chips" || (!choice && values.length <= 8))) {
           addChipFilter(definition, values);
         } else if (values.length) {
           addSelectFilter(definition, values);
@@ -631,11 +649,11 @@
         ? listConfig.summary_metrics
         : [{ type: "count", label: t("features") }];
 
-      function searchableText(record) {
-        return searchFields.map(function (definition) {
+      records.forEach(function (record) {
+        record.searchText = searchFields.map(function (definition) {
           return IMB.text(record.properties[definition.field]);
         }).join(" ").toLocaleLowerCase();
-      }
+      });
 
       function compareRecords(left, right) {
         var field = sortSelect.value || IMB.labelField(primarySpec);
@@ -711,13 +729,18 @@
       }
 
       function categoryAppearance(record) {
-        if (!categoryField) {
-          return null;
+        if (!badgeField) {
+          return primaryVisual.geometry_family === "mixed" ? {
+            color: IMB.colorFor(primarySpec, record.properties, primaryVisual, IMB.geometryFamily(record.feature)),
+            label: ""
+          } : null;
         }
-        var value = IMB.text(record.properties[categoryField]);
-        var entry = legendEntries.find(function (candidate) { return candidate.value === value; });
+        var value = IMB.text(record.properties[badgeField]);
+        var entry = badgeField === colorField && legendEntries.find(function (candidate) {
+          return candidate.value === value;
+        });
         return {
-          color: entry && entry.color ? entry.color : IMB.colorFor(primarySpec, record.properties, primaryVisual, primaryVisual.geometry_family || "polygon"),
+          color: entry && entry.color ? entry.color : IMB.colorFor(primarySpec, record.properties, primaryVisual, IMB.geometryFamily(record.feature)),
           label: entry ? entry.label : IMB.displayValue(value)
         };
       }
@@ -759,7 +782,7 @@
         if (appearance && appearance.color) {
           card.classList.add("has-category-color");
           card.style.setProperty("--imb-card-category-color", appearance.color);
-          card.setAttribute("aria-label", titleText + " · " + appearance.label);
+          card.setAttribute("aria-label", appearance.label ? titleText + " · " + appearance.label : titleText);
         } else {
           card.setAttribute("aria-label", titleText);
         }
@@ -831,7 +854,6 @@
         detail.hidden = true;
         app.classList.remove("is-detail-open");
         IMB.qa.detailOpen = false;
-        window.setTimeout(function () { map.invalidateSize(); }, 180);
       }
 
       function updateCounts() {
@@ -935,7 +957,7 @@
       function applyFilters() {
         var query = search.value.trim().toLocaleLowerCase();
         state.filtered = records.filter(function (record) {
-          if (query && searchableText(record).indexOf(query) === -1) {
+          if (query && record.searchText.indexOf(query) === -1) {
             return false;
           }
           return passesFilters(record);
@@ -995,7 +1017,6 @@
             map.panTo(leafletLayer.getLatLng());
           }
         }
-        window.setTimeout(function () { map.invalidateSize(); }, 180);
         return true;
       }
 
@@ -1015,11 +1036,7 @@
             model.value = "";
             model.node.value = "";
           } else {
-            model.low = model.minimum;
-            model.high = model.maximum;
-            model.lowNode.value = String(model.minimum);
-            model.highNode.value = String(model.maximum);
-            model.summaryNode.textContent = model.label;
+            model.setRange(model.minimum, model.maximum);
           }
         });
         applyFilters();
@@ -1094,7 +1111,7 @@
       });
       IMB.link_by_id.on("select", function (event) { selectFeature(event.id, event.source); });
 
-      search.addEventListener("input", applyFilters);
+      search.addEventListener("input", IMB.debounceSearch(applyFilters));
       document.addEventListener("click", function (event) {
         if (
           openRangeFilter &&
@@ -1111,7 +1128,8 @@
         positionRangePanel(openRangeFilter);
       }, true);
       document.addEventListener("keydown", function (event) {
-        if (event.key === "/" && document.activeElement !== search) {
+        if (document.querySelector("dialog[open]") || event.ctrlKey || event.metaKey || event.altKey) { return; }
+        if (event.key === "/" && !(event.target.closest && event.target.closest("input, select, textarea, [contenteditable=true]"))) {
           event.preventDefault();
           search.focus();
         }
@@ -1152,7 +1170,6 @@
         var collapsed = app.classList.toggle("is-sidebar-collapsed");
         collapse.setAttribute("aria-expanded", collapsed ? "false" : "true");
         collapseLabel.textContent = collapsed ? t("expand") : t("collapse");
-        window.setTimeout(function () { map.invalidateSize(); }, 220);
       });
 
       search.value = IMB.text(listConfig.initial_search || "");
@@ -1199,12 +1216,7 @@
           return candidate.field === IMB.text(field) && candidate.type === "range";
         });
         if (!model) { return false; }
-        model.lowNode.value = String(low);
-        model.highNode.value = String(high);
-        model.low = Number(low);
-        model.high = Number(high);
-        model.active = true;
-        model.summaryNode.textContent = model.label + " · " + model.low + "–" + model.high;
+        model.setRange(low, high);
         applyFilters();
         return true;
       };

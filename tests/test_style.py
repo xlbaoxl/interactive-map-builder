@@ -52,3 +52,11 @@ def test_custom_breaks_must_cover_observed_values() -> None:
                 },
             },
         )
+
+def test_close_graduated_boundaries_remain_distinct():
+    frame = _frame()
+    frame["score"] = [1000.02, 1000.03, 1000.04, 1000.05, 1000.06]
+    _, _, report = resolve_layer_style(frame, {"id": "scores", "style": {
+        "mode": "graduated", "field": "score", "method": "equal_interval", "classes": 3
+    }})
+    assert len(report["categories"]) == report["resolved_classes"] == 3

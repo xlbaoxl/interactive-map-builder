@@ -17,24 +17,33 @@ class FakeResponse:
 
 
 class RoutingSession:
-    def __init__(self, *, ids=(3, 1, 2), count=None, fail_once=False):
+    def __init__(self, *, ids=(3, 1, 2), count=None, fail_once=False, limit=1000):
         self.ids = list(ids)
         self.count = len(ids) if count is None else count
         self.fail_once = fail_once
         self.calls = []
+        self.limit = limit
 
     def get(self, url, params, timeout):
         self.calls.append((url, dict(params), timeout))
         if self.fail_once:
             self.fail_once = False
             raise requests.ConnectionError("temporary")
+        if params == {"f": "json"}:
+            assert "/query" not in url
+            return FakeResponse({"objectIdField": "OBJECTID", "maxRecordCount": self.limit})
         if params.get("returnIdsOnly") == "true":
             return FakeResponse(
                 {"objectIdFieldName": "OBJECTID", "objectIds": self.ids}
             )
         if params.get("returnCountOnly") == "true":
             return FakeResponse({"count": self.count})
-        requested = [int(value) for value in params["objectIds"].split(",")]
+        raise AssertionError("Unexpected GET: {}".format(params))
+
+    def post(self, url, data, timeout):
+        self.calls.append((url, dict(data), timeout))
+        requested = [int(value) for value in data["objectIds"].split(",")]
+        assert len(requested) <= self.limit
         # Reverse server order: the downloader must restore object-ID order.
         features = [
             {
@@ -48,12 +57,12 @@ class RoutingSession:
 
 
 def test_arcgis_download_is_paged_sorted_and_audited(tmp_path):
-    session = RoutingSession()
+    session = RoutingSession(limit=2)
     output = tmp_path / "features.geojson"
     result = download_feature_service(
         "https://example.test/FeatureServer/0",
         output,
-        batch_size=2,
+        out_fields="名称",
         session=session,
         sleep_fn=lambda _: None,
     )
@@ -76,6 +85,9 @@ def test_arcgis_download_is_paged_sorted_and_audited(tmp_path):
     ]
     assert [params["objectIds"] for params in feature_calls] == ["1,2", "3"]
     assert all(params["outSR"] == "4326" for params in feature_calls)
+    assert all(params["outFields"] == "名称,OBJECTID" for params in feature_calls)
+    assert provenance["batch_size"] == 2
+    assert provenance["out_fields"] == "名称,OBJECTID"
 
 
 def test_arcgis_retries_transient_connection_error(tmp_path):
@@ -122,11 +134,27 @@ def test_arcgis_rejects_duplicate_ids_before_downloading(tmp_path):
 
 
 class MissingFeatureSession(RoutingSession):
-    def get(self, url, params, timeout):
-        response = super().get(url, params, timeout)
-        if params.get("f") == "geojson":
-            response._payload["features"] = []
+    def post(self, url, data, timeout):
+        response = super().post(url, data, timeout)
+        response._payload["features"] = []
         return response
+
+
+def test_arcgis_closes_owned_session_on_error(monkeypatch, tmp_path):
+    class OwnedSession(MissingFeatureSession):
+        closed = False
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            self.closed = True
+
+    client = OwnedSession()
+    monkeypatch.setattr(requests, "Session", lambda: client)
+    with pytest.raises(ArcGISError, match="feature mismatch"):
+        download_feature_service("https://example.test/FeatureServer/0/query", tmp_path / "bad.geojson")
+    assert client.closed
 
 
 def test_arcgis_rejects_missing_downloaded_features(tmp_path):

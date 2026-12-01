@@ -2,13 +2,11 @@
   "use strict";
 
   var IMB = window.InteractiveMapBuilder;
-  if (!IMB || typeof IMB.setupMap !== "function" || typeof IMB.fitToGroups !== "function") {
+  if (!IMB) {
     return;
   }
 
   var MAX_VIEWS = 8;
-  var originalSetupMap = IMB.setupMap;
-  var originalFitToGroups = IMB.fitToGroups;
 
   function numberOrNull(value) {
     var parsed = Number(value);
@@ -41,6 +39,8 @@
       limit: "You can save up to 8 views.",
       saveHint: "Save the current map center and zoom.",
       invalidName: "Use a unique, non-empty view name.",
+      saveAction: "Save",
+      cancel: "Cancel",
       savePrompt: "Save current view as"
     };
     var configured = payload.catalog && payload.catalog.saved_views
@@ -172,7 +172,10 @@
     dialog.className = "imb-saved-view-dialog";
     var dialogCard = IMB.element("div", undefined, "imb-saved-view-dialog-card");
     var dialogHeader = IMB.element("div", undefined, "imb-saved-view-dialog-header");
-    dialogHeader.appendChild(IMB.element("h2", text.manage));
+    var dialogTitle = IMB.element("h2", text.manage);
+    dialogTitle.id = "imb-saved-view-dialog-title";
+    dialogHeader.appendChild(dialogTitle);
+    dialog.setAttribute("aria-labelledby", dialogTitle.id);
     var closeButton = IMB.element("button", "×", "imb-saved-view-dialog-close");
     closeButton.type = "button";
     closeButton.setAttribute("aria-label", text.close);
@@ -238,7 +241,64 @@
       return text.defaultName + " " + index;
     }
 
+    function showDialog() {
+      if (!dialog.open) { dialog.showModal(); }
+    }
+
+    function openEditor(mode, view) {
+      var isSave = mode === "save";
+      var isDelete = mode === "delete";
+      dialogTitle.textContent = isSave ? text.savePrompt : (isDelete ? text.remove : text.renamePrompt);
+      var form = IMB.element("form", undefined, "imb-saved-view-form");
+      var input;
+      if (isDelete) {
+        form.appendChild(IMB.element("p", text.deleteConfirm.replace("{name}", view.name)));
+      } else {
+        input = document.createElement("input");
+        input.id = "imb-saved-view-name";
+        input.type = "text";
+        input.setAttribute("aria-labelledby", dialogTitle.id);
+        input.value = isSave ? nextName() : view.name;
+        form.appendChild(input);
+      }
+      var error = IMB.element("span");
+      error.id = "imb-saved-view-error";
+      error.setAttribute("role", "alert");
+      if (input) { input.setAttribute("aria-describedby", error.id); }
+      var actions = IMB.element("div", undefined, "imb-saved-view-dialog-actions");
+      var confirm = IMB.element("button", isDelete ? text.remove : text.saveAction, "imb-button");
+      confirm.type = "submit";
+      var cancel = IMB.element("button", text.cancel, "imb-button imb-button-quiet");
+      cancel.type = "button";
+      function finishEditor() {
+        if (isSave || !views.length) { dialog.close(); }
+        else {
+          renderManager();
+          var firstButton = dialogList.querySelector("button");
+          if (firstButton) { firstButton.focus(); }
+        }
+      }
+      cancel.addEventListener("click", finishEditor);
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var valid = isDelete ? deleteView(view.id) :
+          (isSave ? saveView(input.value) : renameView(view.id, input.value));
+        if (valid) { finishEditor(); }
+        else {
+          error.textContent = isSave && views.length >= MAX_VIEWS ? text.limit : text.invalidName;
+          if (input) { input.setAttribute("aria-invalid", "true"); input.focus(); }
+        }
+      });
+      actions.append(cancel, confirm);
+      form.append(error, actions);
+      dialogList.replaceChildren(form);
+      showDialog();
+      if (input) { input.focus(); input.select(); }
+      else { cancel.focus(); }
+    }
+
     function renderManager() {
+      dialogTitle.textContent = text.manage;
       dialogList.replaceChildren();
       if (!views.length) {
         dialogList.appendChild(IMB.element("p", text.empty, "imb-saved-view-empty"));
@@ -251,17 +311,12 @@
         var rename = IMB.element("button", text.rename, "imb-button imb-button-quiet");
         rename.type = "button";
         rename.addEventListener("click", function () {
-          var proposed = window.prompt(text.renamePrompt, view.name);
-          if (proposed !== null) {
-            renameView(view.id, proposed, true);
-          }
+          openEditor("rename", view);
         });
         var remove = IMB.element("button", text.remove, "imb-button imb-saved-view-delete");
         remove.type = "button";
         remove.addEventListener("click", function () {
-          if (window.confirm(text.deleteConfirm.replace("{name}", view.name))) {
-            deleteView(view.id);
-          }
+          openEditor("delete", view);
         });
         actions.appendChild(rename);
         actions.appendChild(remove);
@@ -304,13 +359,15 @@
       if (!view) {
         return false;
       }
-      navigating = true;
+      map.stop();
       setActive(identifier);
-      map.flyTo(view.center, view.zoom, { animate: true, duration: 0.55 });
-      window.setTimeout(function () {
+      if (map.getCenter().equals(view.center) && map.getZoom() === view.zoom) { return true; }
+      navigating = true;
+      map.once("moveend", function () {
         navigating = false;
-        setActive(identifier);
-      }, 620);
+        syncQA();
+      });
+      map.flyTo(view.center, view.zoom, { animate: true, duration: 0.55 });
       return true;
     }
 
@@ -325,14 +382,12 @@
       return view ? navigate(view, view.id) : false;
     }
 
-    function saveView(name, center, zoom, alertOnError) {
+    function saveView(name, center, zoom) {
       if (views.length >= MAX_VIEWS) {
-        if (alertOnError) { window.alert(text.limit); }
         return false;
       }
       var resolvedName = IMB.text(name).trim();
       if (!uniqueName(resolvedName, "")) {
-        if (alertOnError) { window.alert(text.invalidName); }
         return false;
       }
       var current = readMapView(map);
@@ -357,12 +412,11 @@
       return view.id;
     }
 
-    function renameView(identifier, name, alertOnError) {
+    function renameView(identifier, name) {
       var requested = IMB.text(identifier);
       var view = views.find(function (candidate) { return candidate.id === requested; });
       var resolvedName = IMB.text(name).trim();
       if (!view || !uniqueName(resolvedName, requested)) {
-        if (alertOnError) { window.alert(text.invalidName); }
         return false;
       }
       view.name = resolvedName;
@@ -399,26 +453,13 @@
       if (views.length >= MAX_VIEWS) {
         return;
       }
-      var proposed = window.prompt(text.savePrompt, nextName());
-      if (proposed !== null) {
-        saveView(proposed, null, undefined, true);
-      }
+      openEditor("save");
     });
     manageButton.addEventListener("click", function () {
       renderManager();
-      if (typeof dialog.showModal === "function") {
-        if (!dialog.open) { dialog.showModal(); }
-      } else {
-        dialog.setAttribute("open", "open");
-      }
+      showDialog();
     });
-    closeButton.addEventListener("click", function () {
-      if (typeof dialog.close === "function") {
-        dialog.close();
-      } else {
-        dialog.removeAttribute("open");
-      }
-    });
+    closeButton.addEventListener("click", function () { dialog.close(); });
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog && typeof dialog.close === "function") {
         dialog.close();
@@ -431,11 +472,11 @@
     });
 
     IMB.qa.actions.saveView = function (name, center, zoom) {
-      return saveView(name, center, zoom, false);
+      return saveView(name, center, zoom);
     };
     IMB.qa.actions.goToView = goToView;
     IMB.qa.actions.renameView = function (identifier, name) {
-      return renameView(identifier, name, false);
+      return renameView(identifier, name);
     };
     IMB.qa.actions.deleteView = deleteView;
     IMB.qa.actions.clearSavedViews = clearViews;
@@ -457,20 +498,11 @@
     };
   }
 
-  IMB.setupMap = function () {
-    var map = originalSetupMap.apply(IMB, arguments);
+  IMB.hooks.on("mapCreated", function (map) {
     map.__imbSavedViews = createController(map);
-    return map;
-  };
+  });
 
-  IMB.fitToGroups = function (map, groups) {
-    var result = originalFitToGroups.apply(IMB, arguments);
-    if (map && map.__imbSavedViews) {
-      window.clearTimeout(map.__imbSavedViewsOverviewTimer);
-      map.__imbSavedViewsOverviewTimer = window.setTimeout(function () {
-        map.__imbSavedViews.captureOverview();
-      }, 260);
-    }
-    return result;
-  };
+  IMB.hooks.on("boundsFitted", function (map) {
+    if (map.__imbSavedViews) { map.__imbSavedViews.captureOverview(); }
+  });
 }());

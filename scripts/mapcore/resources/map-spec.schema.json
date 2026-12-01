@@ -478,6 +478,65 @@
           "items": {
             "$ref": "#/$defs/summaryMetric"
           }
+        },
+        "detail_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "category_field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial_search": {
+          "type": "string"
+        },
+        "numeric_filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "step": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "filter_types": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "enum": [
+              "chips",
+              "select",
+              "range"
+            ]
+          }
         }
       }
     },
@@ -508,8 +567,17 @@
         "format": {
           "enum": [
             "number",
-            "percent"
+            "percent",
+            "compact"
           ]
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "unit": {
+          "type": "string"
         }
       }
     },

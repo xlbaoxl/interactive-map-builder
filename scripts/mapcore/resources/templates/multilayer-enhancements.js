@@ -6,47 +6,6 @@
     return;
   }
 
-  function populatedFamilies(visual) {
-    var counts = visual && visual.geometry_counts && typeof visual.geometry_counts === "object"
-      ? visual.geometry_counts
-      : {};
-    return ["point", "line", "polygon"].filter(function (family) {
-      return Number(counts[family] || 0) > 0;
-    });
-  }
-
-  function representativeFamily(visual) {
-    var configured = IMB.text(
-      visual && (visual.representative_family || visual.legend_family)
-    ).toLocaleLowerCase();
-    if (["point", "line", "polygon"].indexOf(configured) !== -1) {
-      return configured;
-    }
-    var populated = populatedFamilies(visual || {});
-    if (populated.length === 1) {
-      return populated[0];
-    }
-    if (populated.length > 1) {
-      var counts = visual.geometry_counts || {};
-      return populated.slice().sort(function (left, right) {
-        return Number(counts[right] || 0) - Number(counts[left] || 0);
-      })[0];
-    }
-    var declared = IMB.text(visual && visual.geometry_family).toLocaleLowerCase();
-    return ["point", "line", "polygon"].indexOf(declared) !== -1
-      ? declared
-      : "polygon";
-  }
-
-  var originalColorFor = IMB.colorFor;
-  IMB.colorFor = function (spec, properties, visual, family) {
-    var requested = IMB.text(family).toLocaleLowerCase();
-    if (["point", "line", "polygon"].indexOf(requested) === -1) {
-      requested = representativeFamily(visual || {});
-    }
-    return originalColorFor(spec, properties || {}, visual || {}, requested);
-  };
-
   function primaryStyleColor(style) {
     var source = style && typeof style === "object" ? style : {};
     return IMB.text(IMB.firstDefined(source.fillColor, source.color, ""));
@@ -85,7 +44,7 @@
     if (entries.length) {
       return entries.map(function (entry) { return entry.color; });
     }
-    return [IMB.colorFor(spec, {}, visual, representativeFamily(visual))];
+    return [IMB.colorFor(spec, {}, visual, IMB.representativeFamily(visual))];
   }
 
   function collectVisualQA(details) {
@@ -113,7 +72,7 @@
       var features = collection && Array.isArray(collection.features)
         ? collection.features
         : [];
-      var representative = representativeFamily(visual);
+      var representative = IMB.representativeFamily(visual);
       representativeFamilies[identifier] = representative;
       fillColors[identifier] = unique(features.map(function (feature) {
         return IMB.geometryStyle(spec, feature, visual).fillColor;
@@ -166,11 +125,11 @@
     });
   }
 
-  var originalFinish = IMB.finish;
-  IMB.finish = function (template, details) {
-    var next = template === "multilayer" ? collectVisualQA(details) : details;
-    return originalFinish(template, next);
-  };
+  IMB.hooks.on("beforeFinish", function (event) {
+    if (event.template === "multilayer") {
+      Object.assign(event.details, collectVisualQA(event.details));
+    }
+  });
 
   IMB.onReady(function () {
     var app = document.getElementById("imb-app");

@@ -9,7 +9,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from .semantic_styles import infer_semantic_role, semantic_categories
+from .semantic_styles import category_key, infer_semantic_role, semantic_categories
 from .visual_defaults import SEQUENTIAL_PALETTE
 
 
@@ -93,10 +93,21 @@ def resolve_layer_style(
         missing_count = 0
         if field and field in frame.columns:
             missing_count = int(frame[field].isna().sum())
+            # JavaScript stringifies 1.0 as "1". Preserve legacy specs that
+            # explicitly assign the string key "1.0" to a numeric category.
+            if isinstance(categories, Mapping):
+                legacy = {
+                    val: category_key(val, categories) for val in frame[field].dropna().unique()
+                    if category_key(val) != category_key(val, categories)
+                }
+                if legacy:
+                    resolved_frame = frame.copy()
+                    resolved_frame[field] = frame[field].astype(object).map(lambda val: legacy.get(val, val))
             if missing_count:
                 missing_label = str(style.get("missing_label", "Missing"))
-                resolved_frame = frame.copy()
-                resolved_frame[field] = resolved_frame[field].where(
+                if resolved_frame is frame:
+                    resolved_frame = frame.copy()
+                resolved_frame[field] = resolved_frame[field].astype(object).where(
                     resolved_frame[field].notna(), missing_label
                 )
                 categories_with_missing = dict(style.get("categories", {}))
@@ -138,6 +149,9 @@ def resolve_layer_style(
     if valid.empty:
         raise StyleError("Graduated field {!r} contains no numeric values.".format(field))
 
+    if not np.isfinite(valid.to_numpy(dtype=float)).all():
+        raise StyleError(f"Graduated field {field!r} contains infinite values.")
+
     method = str(style.get("method", "quantile"))
     requested_classes = int(style.get("classes", 5))
     if method == "custom_breaks":
@@ -148,10 +162,11 @@ def resolve_layer_style(
         breaks = _computed_breaks(valid, method, requested_classes)
 
     class_count = len(breaks) - 1
-    labels = [
-        "{} – {}".format(_format_number(breaks[index]), _format_number(breaks[index + 1]))
-        for index in range(class_count)
-    ]
+    boundaries = [_format_number(value) for value in breaks]
+    if len(set(boundaries)) != len(boundaries):
+        # Close or high-magnitude breaks can share a rounded display label.
+        boundaries = [str(float(value)) for value in breaks]
+    labels = [f"{low} – {high}" for low, high in zip(boundaries, boundaries[1:])]
     palette = list(_colors(style.get("colors", []), class_count))
     missing_label = str(style.get("missing_label", "Missing"))
     derived_field = "__imb_class"
