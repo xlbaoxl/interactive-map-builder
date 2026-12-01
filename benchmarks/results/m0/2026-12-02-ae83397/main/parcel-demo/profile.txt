@@ -1,0 +1,88 @@
+build.prof
+
+         1644890 function calls (1620784 primitive calls) in 2.830 seconds
+
+   Ordered by: cumulative time
+   List reduced from 5136 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       76    0.007    0.000    3.393    0.045 __init__.py:1(<module>)
+        2    0.000    0.000    2.860    1.430 cli.py:2(<module>)
+   1099/1    0.008    0.000    2.831    2.831 {built-in method builtins.exec}
+        1    0.000    0.000    2.800    2.800 cli.py:149(main)
+   906/19    0.008    0.000    1.665    0.088 <frozen importlib._bootstrap>:1002(_find_and_load)
+    882/5    0.004    0.000    1.665    0.333 <frozen importlib._bootstrap>:967(_find_and_load_unlocked)
+    830/5    0.004    0.000    1.661    0.332 <frozen importlib._bootstrap>:659(_load_unlocked)
+    709/5    0.003    0.000    1.661    0.332 <frozen importlib._bootstrap_external>:844(exec_module)
+   1072/5    0.001    0.000    1.658    0.332 <frozen importlib._bootstrap>:220(_call_with_frames_removed)
+   798/37    0.001    0.000    1.543    0.042 <frozen importlib._bootstrap>:1033(_handle_fromlist)
+    436/3    0.001    0.000    1.543    0.514 {built-in method builtins.__import__}
+        1    0.000    0.000    1.502    1.502 map_builder.py:2(<module>)
+        1    0.000    0.000    1.287    1.287 map_builder.py:875(main)
+        1    0.002    0.002    1.276    1.276 map_builder.py:670(build_map)
+        1    0.001    0.001    1.170    1.170 map_builder.py:382(_build_map_in_place)
+        1    0.000    0.000    1.118    1.118 _config.py:1(<module>)
+        1    0.000    0.000    1.118    1.118 _config.py:94(_default_use_pygeos)
+        2    0.000    0.000    1.117    0.559 _compat.py:1(<module>)
+        5    0.000    0.000    0.757    0.151 __init__.py:3(<module>)
+      709    0.011    0.000    0.745    0.001 <frozen importlib._bootstrap_external>:916(get_code)
+      709    0.004    0.000    0.566    0.001 <frozen importlib._bootstrap_external>:1036(get_data)
+      719    0.504    0.001    0.504    0.001 {built-in method io.open_code}
+        1    0.005    0.005    0.474    0.474 map_builder.py:182(_prepare_layer)
+        3    0.000    0.000    0.360    0.120 api.py:3(<module>)
+  871/870    0.010    0.000    0.348    0.000 <frozen importlib._bootstrap>:901(_find_spec)
+      851    0.001    0.000    0.329    0.000 <frozen importlib._bootstrap_external>:1415(find_spec)
+      851    0.005    0.000    0.328    0.000 <frozen importlib._bootstrap_external>:1383(_get_spec)
+     3837    0.297    0.000    0.297    0.000 {built-in method nt.stat}
+     1681    0.017    0.000    0.296    0.000 <frozen importlib._bootstrap_external>:1514(find_spec)
+     3545    0.002    0.000    0.279    0.000 <frozen importlib._bootstrap_external>:135(_path_stat)
+     1700    0.006    0.000    0.267    0.000 geodataframe.py:819(iterfeatures)
+       79    0.004    0.000    0.254    0.003 {built-in method io.open}
+       66    0.000    0.000    0.253    0.004 pathlib.py:1246(open)
+       66    0.000    0.000    0.250    0.004 pathlib.py:1118(_opener)
+       68    0.250    0.004    0.250    0.004 {built-in method nt.open}
+
+
+build.prof
+
+         1644890 function calls (1620784 primitive calls) in 2.830 seconds
+
+   Ordered by: internal time
+   List reduced from 5136 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      719    0.504    0.001    0.504    0.001 {built-in method io.open_code}
+     3837    0.297    0.000    0.297    0.000 {built-in method nt.stat}
+       68    0.250    0.004    0.250    0.004 {built-in method nt.open}
+    92/91    0.103    0.001    0.105    0.001 {built-in method _imp.create_dynamic}
+        1    0.092    0.092    0.093    0.093 raw.py:39(read)
+      709    0.085    0.000    0.085    0.000 {built-in method marshal.loads}
+    27210    0.082    0.000    0.228    0.000 decorators.py:62(wrapped)
+      777    0.066    0.000    0.066    0.000 {method 'read' of '_io.BufferedReader' objects}
+      565    0.040    0.000    0.040    0.000 {built-in method builtins.compile}
+     8143    0.040    0.000    0.061    0.000 <frozen importlib._bootstrap_external>:91(_path_join)
+    10199    0.038    0.000    0.038    0.000 predicates.py:137(is_empty)
+       44    0.035    0.001    0.037    0.001 {method 'read' of '_io.TextIOWrapper' objects}
+        2    0.030    0.015    0.030    0.015 {built-in method _winapi.CreateProcess}
+254610/254536    0.027    0.000    0.037    0.000 {built-in method builtins.isinstance}
+       15    0.024    0.002    0.024    0.002 encoder.py:204(iterencode)
+    26899    0.024    0.000    0.054    0.000 inspect_data.py:40(_json_value)
+    23786    0.022    0.000    0.052    0.000 map_builder.py:74(_json_value)
+1630/1610    0.022    0.000    0.095    0.000 {built-in method builtins.__build_class__}
+    92/52    0.022    0.000    0.203    0.004 {built-in method _imp.exec_dynamic}
+     1697    0.019    0.000    0.023    0.000 io.py:253(from_wkt)
+     5095    0.019    0.000    0.019    0.000 predicates.py:41(has_z)
+9026/8991    0.019    0.000    0.019    0.000 {built-in method numpy.array}
+53785/53783    0.017    0.000    0.039    0.000 missing.py:150(_isna)
+      138    0.017    0.000    0.017    0.000 {built-in method nt.listdir}
+     1681    0.017    0.000    0.296    0.000 <frozen importlib._bootstrap_external>:1514(find_spec)
+      790    0.016    0.000    0.016    0.000 {method '__exit__' of '_io._IOBase' objects}
+     3398    0.015    0.000    0.015    0.000 _geometry.py:403(get_exterior_ring)
+     1700    0.015    0.000    0.028    0.000 predicates.py:361(is_valid)
+      767    0.014    0.000    0.014    0.000 {method 'sub' of 're.Pattern' objects}
+        4    0.013    0.003    0.040    0.010 core.py:1(<module>)
+  826/162    0.013    0.000    0.034    0.000 sre_parse.py:494(_parse)
+        1    0.013    0.013    0.016    0.016 __init__.py:5(_delvewheel_patch_1_11_0)
+       82    0.013    0.000    0.013    0.000 {built-in method nt._getfinalpathname}
+53785/53783    0.012    0.000    0.051    0.000 missing.py:67(isna)
+     1697    0.011    0.000    0.230    0.000 polygon.py:289(__geo_interface__)

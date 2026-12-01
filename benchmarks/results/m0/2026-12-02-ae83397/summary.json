@@ -1,0 +1,919 @@
+{
+  "environment": "environment.json",
+  "versions": {
+    "main": {
+      "cases": [
+        {
+          "case": "csv-demo",
+          "inputs": [
+            {
+              "layer": "places",
+              "file": "places.csv",
+              "bytes": 379,
+              "sha256": "4761009637de2cae76762c37f4562ca675df2987eb91559051c0158a9a88058a",
+              "features": 6
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.968059
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.033031
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.68705
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.880901
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.631529
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/csv-demo/results.json",
+          "group": "standard",
+          "html_bytes": 338644,
+          "build_peak_sampled_rss_median_bytes": 98910208
+        },
+        {
+          "case": "multilayer-demo",
+          "inputs": [
+            {
+              "layer": "neighborhoods",
+              "file": "neighborhoods.geojson",
+              "bytes": 30508,
+              "sha256": "aa12e883f1cd7624e16098abd241e0fca3167df0aa7b56c68552f67d0743a236",
+              "features": 4
+            },
+            {
+              "layer": "bike_routes",
+              "file": "bike_routes.geojson",
+              "bytes": 56460,
+              "sha256": "26be1bfd38c1039bd2155b41a434fccf7e7257dfd7fffdf8d22b4302d84f9342",
+              "features": 36
+            },
+            {
+              "layer": "subway_stations",
+              "file": "subway_stations.geojson",
+              "bytes": 4241,
+              "sha256": "f7acab640a7e20579bae334751150aeb662e590c830052d0b1a5f4150b7bd9a8",
+              "features": 16
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.927833
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.713187
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.880391
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.512989
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.846426
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/multilayer-demo/results.json",
+          "group": "standard",
+          "html_bytes": 411824,
+          "build_peak_sampled_rss_median_bytes": 110501888
+        },
+        {
+          "case": "parcel-demo",
+          "inputs": [
+            {
+              "layer": "parcels",
+              "file": "parcels.geojson",
+              "bytes": 1215321,
+              "sha256": "9fce0af6f7f8abc53702532f6482423d040b35807c056f993bc44e5439047b0f",
+              "features": 1699
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.974264
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.534511
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.544002
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.847926
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.612643
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/parcel-demo/results.json",
+          "group": "standard",
+          "html_bytes": 1506453,
+          "build_peak_sampled_rss_median_bytes": 135200768
+        },
+        {
+          "case": "poi-1000",
+          "inputs": [
+            {
+              "layer": "points",
+              "file": "facilities.csv",
+              "bytes": 59952,
+              "sha256": "5f9c1e5fd24f512bd747d771bdc832eff94de688580fc0a7e912be6542ab480e",
+              "features": 1000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.40093
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.145122
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.645885
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.918204
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.525644
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/poi-1000/results.json",
+          "group": "standard",
+          "html_bytes": 569449,
+          "build_peak_sampled_rss_median_bytes": 98246656
+        },
+        {
+          "case": "poi-10000",
+          "inputs": [
+            {
+              "layer": "points",
+              "file": "facilities.csv",
+              "bytes": 599151,
+              "sha256": "c23923599efbe77005c6add06d0eab13fccbadf25c4a9558f5ccc08ff10786b8",
+              "features": 10000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.65139
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 3.057835
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.531658
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.457312
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.502823
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/poi-10000/results.json",
+          "group": "standard",
+          "html_bytes": 2664673,
+          "build_peak_sampled_rss_median_bytes": 118136832
+        },
+        {
+          "case": "buildings-1000",
+          "inputs": [
+            {
+              "layer": "buildings",
+              "file": "buildings.geojson",
+              "bytes": 248343,
+              "sha256": "507830d98189ec23b868413bcc7cd3522f5a4d3206e1a4db20f796907ed0b47f",
+              "features": 1000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.603694
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.193348
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.466037
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.126471
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.491648
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/buildings-1000/results.json",
+          "group": "standard",
+          "html_bytes": 650910,
+          "build_peak_sampled_rss_median_bytes": 110903296
+        },
+        {
+          "case": "poi-50000",
+          "inputs": [
+            {
+              "layer": "points",
+              "file": "facilities.csv",
+              "bytes": 2995583,
+              "sha256": "46aa75559f816876b1372009a751d8f8ad639f1e4a2e483fa810fd4f920e46e8",
+              "features": 50000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.593832
+            },
+            "build": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 9.743837
+            },
+            "verify": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.514776
+            },
+            "title_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 8.257691
+            },
+            "verify_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.952134
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/poi-50000/results.json",
+          "group": "stress",
+          "html_bytes": 11975955,
+          "build_peak_sampled_rss_median_bytes": 296198144
+        },
+        {
+          "case": "poi-100000",
+          "inputs": [
+            {
+              "layer": "points",
+              "file": "facilities.csv",
+              "bytes": 5991123,
+              "sha256": "a371f9e54f4de9441a64a99c8f4b051758c34bab9a1f31f020601b7429324d3b",
+              "features": 100000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.681189
+            },
+            "build": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 18.420573
+            },
+            "verify": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.769479
+            },
+            "title_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 17.992579
+            },
+            "verify_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.551969
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/poi-100000/results.json",
+          "group": "stress",
+          "html_bytes": 23616222,
+          "build_peak_sampled_rss_median_bytes": 509648896
+        },
+        {
+          "case": "buildings-10000",
+          "inputs": [
+            {
+              "layer": "buildings",
+              "file": "buildings.geojson",
+              "bytes": 2485551,
+              "sha256": "0270a2d9e084636d325728b06b49594d03f1f49a999fa0b2dda5f09016d63ab2",
+              "features": 10000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.686642
+            },
+            "build": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 4.409504
+            },
+            "verify": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.321928
+            },
+            "title_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 4.158923
+            },
+            "verify_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.45661
+            }
+          },
+          "all_pass": true,
+          "result_file": "main/buildings-10000/results.json",
+          "group": "stress",
+          "html_bytes": 3482125,
+          "build_peak_sampled_rss_median_bytes": 148111360
+        }
+      ],
+      "smoke": {
+        "case": "csv-demo",
+        "inputs": [
+          {
+            "layer": "places",
+            "file": "places.csv",
+            "bytes": 379,
+            "sha256": "4761009637de2cae76762c37f4562ca675df2987eb91559051c0158a9a88058a",
+            "features": 6
+          }
+        ],
+        "medians": {
+          "inspect": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 1.958378
+          },
+          "build": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 2.128869
+          },
+          "verify": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 1.769834
+          },
+          "title_edit": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 2.201627
+          },
+          "verify_edit": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 1.96878
+          }
+        },
+        "all_pass": true
+      },
+      "actual_commit": "ae833970216b53ae7b63b622155f9beda6722938",
+      "browser": "main/browser/browser.json",
+      "cli_paths": "main/paths.json"
+    },
+    "v0.7.0": {
+      "cases": [
+        {
+          "case": "csv-demo",
+          "inputs": [
+            {
+              "layer": "places",
+              "file": "places.csv",
+              "bytes": 386,
+              "sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+              "features": 6
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.543068
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.85428
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.506328
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.155254
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.709038
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/csv-demo/results.json",
+          "group": "standard",
+          "html_bytes": 343208,
+          "build_peak_sampled_rss_median_bytes": 96514048
+        },
+        {
+          "case": "multilayer-demo",
+          "inputs": [
+            {
+              "layer": "neighborhoods",
+              "file": "neighborhoods.geojson",
+              "bytes": 30519,
+              "sha256": "cc86be00d04febd05e45187d64bbd8c269fd606109fc0333f6cc4b1bca1c270f",
+              "features": 4
+            },
+            {
+              "layer": "bike_routes",
+              "file": "bike_routes.geojson",
+              "bytes": 56503,
+              "sha256": "76fe7a96e6d1b7550434c1c811a39d431505cecd9394200f1166596587779c85",
+              "features": 36
+            },
+            {
+              "layer": "subway_stations",
+              "file": "subway_stations.geojson",
+              "bytes": 4264,
+              "sha256": "b33e880e00572f10ce848c56f535284dac0b844f6da433dbfbee4b6694c7e0ce",
+              "features": 16
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.914634
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.474296
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.737338
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.441751
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.752978
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/multilayer-demo/results.json",
+          "group": "standard",
+          "html_bytes": 426020,
+          "build_peak_sampled_rss_median_bytes": 110563328
+        },
+        {
+          "case": "parcel-demo",
+          "inputs": [
+            {
+              "layer": "parcels",
+              "file": "parcels.geojson",
+              "bytes": 1215321,
+              "sha256": "9fce0af6f7f8abc53702532f6482423d040b35807c056f993bc44e5439047b0f",
+              "features": 1699
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.064566
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 3.720106
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.677383
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 3.722936
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.703698
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/parcel-demo/results.json",
+          "group": "standard",
+          "html_bytes": 2168274,
+          "build_peak_sampled_rss_median_bytes": 128892928
+        },
+        {
+          "case": "poi-1000",
+          "inputs": [
+            {
+              "layer": "points",
+              "file": "facilities.csv",
+              "bytes": 59952,
+              "sha256": "5f9c1e5fd24f512bd747d771bdc832eff94de688580fc0a7e912be6542ab480e",
+              "features": 1000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.573966
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.271858
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.724815
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.234768
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.68142
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/poi-1000/results.json",
+          "group": "standard",
+          "html_bytes": 698070,
+          "build_peak_sampled_rss_median_bytes": 104628224
+        },
+        {
+          "case": "poi-10000",
+          "inputs": [
+            {
+              "layer": "points",
+              "file": "facilities.csv",
+              "bytes": 599151,
+              "sha256": "c23923599efbe77005c6add06d0eab13fccbadf25c4a9558f5ccc08ff10786b8",
+              "features": 10000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.830939
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 5.029098
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.590393
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 4.667663
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.741508
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/poi-10000/results.json",
+          "group": "standard",
+          "html_bytes": 3917493,
+          "build_peak_sampled_rss_median_bytes": 145375232
+        },
+        {
+          "case": "buildings-1000",
+          "inputs": [
+            {
+              "layer": "buildings",
+              "file": "buildings.geojson",
+              "bytes": 248343,
+              "sha256": "507830d98189ec23b868413bcc7cd3522f5a4d3206e1a4db20f796907ed0b47f",
+              "features": 1000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.751793
+            },
+            "build": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.757076
+            },
+            "verify": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.737224
+            },
+            "title_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 2.724411
+            },
+            "verify_edit": {
+              "successful": 3,
+              "attempted": 3,
+              "median_seconds": 1.66353
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/buildings-1000/results.json",
+          "group": "standard",
+          "html_bytes": 779531,
+          "build_peak_sampled_rss_median_bytes": 115707904
+        },
+        {
+          "case": "poi-50000",
+          "inputs": [
+            {
+              "layer": "points",
+              "file": "facilities.csv",
+              "bytes": 2995583,
+              "sha256": "46aa75559f816876b1372009a751d8f8ad639f1e4a2e483fa810fd4f920e46e8",
+              "features": 50000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 3.845274
+            },
+            "build": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 29.500137
+            },
+            "verify": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.701622
+            },
+            "title_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 27.701866
+            },
+            "verify_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.764868
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/poi-50000/results.json",
+          "group": "stress",
+          "html_bytes": 18225207,
+          "build_peak_sampled_rss_median_bytes": 328990720
+        },
+        {
+          "case": "poi-100000",
+          "inputs": [
+            {
+              "layer": "points",
+              "file": "facilities.csv",
+              "bytes": 5991123,
+              "sha256": "a371f9e54f4de9441a64a99c8f4b051758c34bab9a1f31f020601b7429324d3b",
+              "features": 100000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 4.228641
+            },
+            "build": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 50.966432
+            },
+            "verify": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.89369
+            },
+            "title_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 27.268881
+            },
+            "verify_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 1.988879
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/poi-100000/results.json",
+          "group": "stress",
+          "html_bytes": 36111014,
+          "build_peak_sampled_rss_median_bytes": 658337792
+        },
+        {
+          "case": "buildings-10000",
+          "inputs": [
+            {
+              "layer": "buildings",
+              "file": "buildings.geojson",
+              "bytes": 2485551,
+              "sha256": "0270a2d9e084636d325728b06b49594d03f1f49a999fa0b2dda5f09016d63ab2",
+              "features": 10000
+            }
+          ],
+          "medians": {
+            "inspect": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 2.527059
+            },
+            "build": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 12.971311
+            },
+            "verify": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 4.701711
+            },
+            "title_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 11.570467
+            },
+            "verify_edit": {
+              "successful": 1,
+              "attempted": 1,
+              "median_seconds": 4.565052
+            }
+          },
+          "all_pass": true,
+          "result_file": "v0.7.0/buildings-10000/results.json",
+          "group": "stress",
+          "html_bytes": 4734945,
+          "build_peak_sampled_rss_median_bytes": 176721920
+        }
+      ],
+      "smoke": {
+        "case": "csv-demo",
+        "inputs": [
+          {
+            "layer": "places",
+            "file": "places.csv",
+            "bytes": 386,
+            "sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "features": 6
+          }
+        ],
+        "medians": {
+          "inspect": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 1.793932
+          },
+          "build": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 2.318342
+          },
+          "verify": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 2.732976
+          },
+          "title_edit": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 2.420342
+          },
+          "verify_edit": {
+            "successful": 1,
+            "attempted": 1,
+            "median_seconds": 1.976107
+          }
+        },
+        "all_pass": true
+      },
+      "actual_commit": "dfad6449485a8f2bb02386e37d6085029ceb303d",
+      "browser": "v0.7.0/browser/browser.json",
+      "cli_paths": "v0.7.0/paths.json"
+    }
+  }
+}

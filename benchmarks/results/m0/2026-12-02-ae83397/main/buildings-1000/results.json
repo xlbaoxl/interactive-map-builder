@@ -1,0 +1,296 @@
+{
+  "case": "buildings-1000",
+  "inputs": [
+    {
+      "layer": "buildings",
+      "file": "buildings.geojson",
+      "bytes": 248343,
+      "sha256": "507830d98189ec23b868413bcc7cd3522f5a4d3206e1a4db20f796907ed0b47f",
+      "features": 1000
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "inspect": {
+        "seconds": 1.439817,
+        "exit": 0,
+        "log": "r01-inspect.log",
+        "log_bytes": 4007,
+        "peak_sampled_rss_bytes": 103321600,
+        "inspection_file_bytes": 3405,
+        "normalized_summary_utf8_bytes": 442,
+        "normalized_json_stdout_utf8_bytes": 3405,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 2.220046,
+        "exit": 0,
+        "log": "r01-build.log",
+        "log_bytes": 326,
+        "peak_sampled_rss_bytes": 118607872
+      },
+      "delivery": {
+        "expected_features": 1000,
+        "observed_features": 1000,
+        "expected_by_layer": {
+          "buildings": 1000
+        },
+        "observed_by_layer": {
+          "buildings": 1000
+        },
+        "count_matches": true,
+        "html_bytes": 650910,
+        "warnings": [],
+        "performance": {
+          "feature_count": 1000,
+          "vertex_count": 5000,
+          "geojson_bytes": 314341,
+          "html_bytes": 650910,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 1.714052,
+        "exit": 0,
+        "log": "r01-verify.log",
+        "log_bytes": 329,
+        "peak_sampled_rss_bytes": 90521600
+      },
+      "title_edit": {
+        "seconds": 2.997856,
+        "exit": 0,
+        "log": "r01-title-edit.log",
+        "log_bytes": 326,
+        "peak_sampled_rss_bytes": 111005696
+      },
+      "edited_delivery": {
+        "expected_features": 1000,
+        "observed_features": 1000,
+        "expected_by_layer": {
+          "buildings": 1000
+        },
+        "observed_by_layer": {
+          "buildings": 1000
+        },
+        "count_matches": true,
+        "html_bytes": 650946,
+        "warnings": [],
+        "performance": {
+          "feature_count": 1000,
+          "vertex_count": 5000,
+          "geojson_bytes": 314341,
+          "html_bytes": 650946,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.951322,
+        "exit": 0,
+        "log": "r01-verify-edit.log",
+        "log_bytes": 329,
+        "peak_sampled_rss_bytes": 90644480
+      },
+      "pass": true
+    },
+    {
+      "repeat": 2,
+      "inspect": {
+        "seconds": 1.603694,
+        "exit": 0,
+        "log": "r02-inspect.log",
+        "log_bytes": 4007,
+        "peak_sampled_rss_bytes": 103092224,
+        "inspection_file_bytes": 3405,
+        "normalized_summary_utf8_bytes": 442,
+        "normalized_json_stdout_utf8_bytes": 3405,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 2.022028,
+        "exit": 0,
+        "log": "r02-build.log",
+        "log_bytes": 326,
+        "peak_sampled_rss_bytes": 110465024
+      },
+      "delivery": {
+        "expected_features": 1000,
+        "observed_features": 1000,
+        "expected_by_layer": {
+          "buildings": 1000
+        },
+        "observed_by_layer": {
+          "buildings": 1000
+        },
+        "count_matches": true,
+        "html_bytes": 650910,
+        "warnings": [],
+        "performance": {
+          "feature_count": 1000,
+          "vertex_count": 5000,
+          "geojson_bytes": 314341,
+          "html_bytes": 650910,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 1.324243,
+        "exit": 0,
+        "log": "r02-verify.log",
+        "log_bytes": 329,
+        "peak_sampled_rss_bytes": 90501120
+      },
+      "title_edit": {
+        "seconds": 2.126471,
+        "exit": 0,
+        "log": "r02-title-edit.log",
+        "log_bytes": 326,
+        "peak_sampled_rss_bytes": 110567424
+      },
+      "edited_delivery": {
+        "expected_features": 1000,
+        "observed_features": 1000,
+        "expected_by_layer": {
+          "buildings": 1000
+        },
+        "observed_by_layer": {
+          "buildings": 1000
+        },
+        "count_matches": true,
+        "html_bytes": 650946,
+        "warnings": [],
+        "performance": {
+          "feature_count": 1000,
+          "vertex_count": 5000,
+          "geojson_bytes": 314341,
+          "html_bytes": 650946,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.491648,
+        "exit": 0,
+        "log": "r02-verify-edit.log",
+        "log_bytes": 329,
+        "peak_sampled_rss_bytes": 90574848
+      },
+      "pass": true
+    },
+    {
+      "repeat": 3,
+      "inspect": {
+        "seconds": 2.264122,
+        "exit": 0,
+        "log": "r03-inspect.log",
+        "log_bytes": 4007,
+        "peak_sampled_rss_bytes": 105111552,
+        "inspection_file_bytes": 3405,
+        "normalized_summary_utf8_bytes": 442,
+        "normalized_json_stdout_utf8_bytes": 3405,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 2.193348,
+        "exit": 0,
+        "log": "r03-build.log",
+        "log_bytes": 326,
+        "peak_sampled_rss_bytes": 110903296
+      },
+      "delivery": {
+        "expected_features": 1000,
+        "observed_features": 1000,
+        "expected_by_layer": {
+          "buildings": 1000
+        },
+        "observed_by_layer": {
+          "buildings": 1000
+        },
+        "count_matches": true,
+        "html_bytes": 650910,
+        "warnings": [],
+        "performance": {
+          "feature_count": 1000,
+          "vertex_count": 5000,
+          "geojson_bytes": 314341,
+          "html_bytes": 650910,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 1.466037,
+        "exit": 0,
+        "log": "r03-verify.log",
+        "log_bytes": 329,
+        "peak_sampled_rss_bytes": 90865664
+      },
+      "title_edit": {
+        "seconds": 1.965981,
+        "exit": 0,
+        "log": "r03-title-edit.log",
+        "log_bytes": 326,
+        "peak_sampled_rss_bytes": 115699712
+      },
+      "edited_delivery": {
+        "expected_features": 1000,
+        "observed_features": 1000,
+        "expected_by_layer": {
+          "buildings": 1000
+        },
+        "observed_by_layer": {
+          "buildings": 1000
+        },
+        "count_matches": true,
+        "html_bytes": 650946,
+        "warnings": [],
+        "performance": {
+          "feature_count": 1000,
+          "vertex_count": 5000,
+          "geojson_bytes": 314341,
+          "html_bytes": 650946,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.309188,
+        "exit": 0,
+        "log": "r03-verify-edit.log",
+        "log_bytes": 329,
+        "peak_sampled_rss_bytes": 90718208
+      },
+      "pass": true
+    }
+  ],
+  "medians": {
+    "inspect": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 1.603694
+    },
+    "build": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 2.193348
+    },
+    "verify": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 1.466037
+    },
+    "title_edit": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 2.126471
+    },
+    "verify_edit": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 1.491648
+    }
+  },
+  "native_artifacts_last_run": {
+    "build_report.json": 7137,
+    "delivery_manifest.json": 972,
+    "inspection.json": 3343,
+    "map_spec.json": 1513
+  }
+}

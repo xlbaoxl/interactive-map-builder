@@ -1,0 +1,88 @@
+build.prof
+
+         12220902 function calls (11359317 primitive calls) in 9.747 seconds
+
+   Ordered by: cumulative time
+   List reduced from 5114 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   1089/1    0.009    0.000    9.749    9.749 {built-in method builtins.exec}
+        1    0.000    0.000    9.749    9.749 cli.py:2(<module>)
+        1    0.000    0.000    9.703    9.703 cli.py:158(main)
+        1    0.000    0.000    8.093    8.093 map_builder.py:893(main)
+        1    0.008    0.008    8.081    8.081 map_builder.py:663(build_map)
+        1    0.007    0.007    7.958    7.958 map_builder.py:402(_build_map_in_place)
+        1    0.105    0.105    4.568    4.568 map_builder.py:172(_prepare_layer)
+       75    0.010    0.000    3.462    0.046 __init__.py:1(<module>)
+   891/23    0.008    0.000    1.728    0.075 <frozen importlib._bootstrap>:1002(_find_and_load)
+    867/9    0.004    0.000    1.726    0.192 <frozen importlib._bootstrap>:967(_find_and_load_unlocked)
+    814/9    0.005    0.000    1.721    0.191 <frozen importlib._bootstrap>:659(_load_unlocked)
+    699/9    0.003    0.000    1.720    0.191 <frozen importlib._bootstrap_external>:844(exec_module)
+   1049/9    0.001    0.000    1.712    0.190 <frozen importlib._bootstrap>:220(_call_with_frames_removed)
+        1    0.004    0.004    1.670    1.670 render_html.py:232(render_html)
+        1    0.000    0.000    1.599    1.599 map_builder.py:2(<module>)
+    20002    0.035    0.000    1.510    0.000 frame.py:1279(iterrows)
+    20038    0.051    0.000    1.472    0.000 geodataframe.py:1518(_geodataframe_constructor_sliced)
+ 661231/8    0.463    0.000    1.377    0.172 render_html.py:49(_jsonable)
+ 30099/40    0.112    0.000    1.376    0.034 render_html.py:67(<listcomp>)
+20162/20161    0.164    0.000    1.342    0.000 series.py:323(__init__)
+120146/10006    0.272    0.000    1.325    0.000 render_html.py:63(<dictcomp>)
+       79    0.004    0.000    1.199    0.015 {built-in method io.open}
+       66    0.000    0.000    1.198    0.018 pathlib.py:1246(open)
+       66    0.000    0.000    1.194    0.018 pathlib.py:1118(_opener)
+       68    1.194    0.018    1.194    0.018 {built-in method nt.open}
+        1    0.000    0.000    1.178    1.178 _config.py:1(<module>)
+        1    0.000    0.000    1.177    1.177 _config.py:94(_default_use_pygeos)
+        1    0.000    0.000    1.176    1.176 _compat.py:1(<module>)
+        9    0.001    0.000    1.170    0.130 report.py:16(sha256_file)
+        1    0.000    0.000    1.160    1.160 map_builder.py:635(<listcomp>)
+        4    0.000    0.000    1.160    0.290 report.py:44(output_entry)
+        2    0.012    0.006    1.092    0.546 render_html.py:182(_safe_json_script)
+        1    0.044    0.044    1.076    1.076 normalize.py:103(normalize_geodata)
+   120009    0.260    0.000    1.007    0.000 decorators.py:62(wrapped)
+   100026    0.206    0.000    0.980    0.000 series.py:943(__getitem__)
+
+
+build.prof
+
+         12220902 function calls (11359317 primitive calls) in 9.747 seconds
+
+   Ordered by: internal time
+   List reduced from 5114 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       68    1.194    0.018    1.194    0.018 {built-in method nt.open}
+      709    0.564    0.001    0.564    0.001 {built-in method io.open_code}
+3409834/3409762    0.475    0.000    0.708    0.000 {built-in method builtins.isinstance}
+ 661231/8    0.463    0.000    1.377    0.172 render_html.py:49(_jsonable)
+     3775    0.298    0.000    0.298    0.000 {built-in method nt.stat}
+120146/10006    0.272    0.000    1.325    0.000 render_html.py:63(<dictcomp>)
+   120009    0.260    0.000    1.007    0.000 decorators.py:62(wrapped)
+        9    0.228    0.025    0.228    0.025 encoder.py:204(iterencode)
+   100026    0.206    0.000    0.980    0.000 series.py:943(__getitem__)
+    60002    0.201    0.000    0.201    0.000 predicates.py:137(is_empty)
+20162/20161    0.164    0.000    1.342    0.000 series.py:323(__init__)
+   100000    0.116    0.000    0.582    0.000 series.py:1052(_get_value)
+    10000    0.114    0.000    0.114    0.000 predicates.py:41(has_z)
+ 30099/40    0.112    0.000    1.376    0.034 render_html.py:67(<listcomp>)
+   349055    0.111    0.000    0.112    0.000 {built-in method builtins.hasattr}
+    20000    0.105    0.000    0.204    0.000 predicates.py:361(is_valid)
+        1    0.105    0.105    4.568    4.568 map_builder.py:172(_prepare_layer)
+    87/86    0.101    0.001    0.103    0.001 {built-in method _imp.create_dynamic}
+    20000    0.095    0.000    0.095    0.000 _geometry.py:150(get_num_coordinates)
+    20282    0.092    0.000    0.221    0.000 generic.py:5577(__setattr__)
+   120048    0.091    0.000    0.206    0.000 inspect_data.py:24(_json_value)
+   100044    0.091    0.000    0.303    0.000 base.py:3585(get_loc)
+   250404    0.087    0.000    0.146    0.000 {built-in method _abc._abc_instancecheck}
+    20074    0.083    0.000    0.389    0.000 construction.py:470(sanitize_array)
+      699    0.083    0.000    0.083    0.000 {built-in method marshal.loads}
+   100000    0.080    0.000    0.163    0.000 base.py:5660(_get_values_for_loc)
+      774    0.077    0.000    0.077    0.000 {method 'read' of '_io.BufferedReader' objects}
+   100044    0.071    0.000    0.155    0.000 base.py:6298(_maybe_cast_indexer)
+    50000    0.070    0.000    0.175    0.000 map_builder.py:77(_json_value)
+   150245    0.069    0.000    0.170    0.000 dataclasses.py:1047(is_dataclass)
+   190097    0.068    0.000    0.134    0.000 missing.py:150(_isna)
+   100138    0.064    0.000    0.104    0.000 indexing.py:2486(check_deprecated_indexers)
+    20014    0.060    0.000    0.124    0.000 cast.py:1466(maybe_infer_to_datetimelike)
+   250404    0.058    0.000    0.204    0.000 abc.py:117(__instancecheck__)
+   100044    0.057    0.000    0.057    0.000 {method 'get_loc' of 'pandas._libs.index.IndexEngine' objects}

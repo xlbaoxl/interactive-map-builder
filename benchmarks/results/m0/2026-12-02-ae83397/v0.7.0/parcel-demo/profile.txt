@@ -1,0 +1,88 @@
+build.prof
+
+         4916169 function calls (4515432 primitive calls) in 5.985 seconds
+
+   Ordered by: cumulative time
+   List reduced from 5065 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       76    0.013    0.000    7.081    0.093 __init__.py:1(<module>)
+   1098/1    0.016    0.000    5.988    5.988 {built-in method builtins.exec}
+        1    0.000    0.000    5.988    5.988 cli.py:2(<module>)
+        1    0.000    0.000    5.910    5.910 cli.py:158(main)
+   905/22    0.016    0.000    3.267    0.149 <frozen importlib._bootstrap>:1002(_find_and_load)
+    881/8    0.009    0.000    3.266    0.408 <frozen importlib._bootstrap>:967(_find_and_load_unlocked)
+    829/9    0.009    0.000    3.259    0.362 <frozen importlib._bootstrap>:659(_load_unlocked)
+    708/9    0.007    0.000    3.258    0.362 <frozen importlib._bootstrap_external>:844(exec_module)
+   1070/9    0.002    0.000    3.242    0.360 <frozen importlib._bootstrap>:220(_call_with_frames_removed)
+        1    0.000    0.000    3.030    3.030 map_builder.py:2(<module>)
+        1    0.000    0.000    2.862    2.862 map_builder.py:893(main)
+        1    0.002    0.002    2.842    2.842 map_builder.py:663(build_map)
+        1    0.002    0.002    2.747    2.747 map_builder.py:402(_build_map_in_place)
+        1    0.000    0.000    2.333    2.333 _config.py:1(<module>)
+        1    0.000    0.000    2.332    2.332 _config.py:94(_default_use_pygeos)
+        2    0.000    0.000    2.330    1.165 _compat.py:1(<module>)
+        5    0.000    0.000    1.621    0.324 __init__.py:3(<module>)
+      708    0.025    0.000    1.513    0.002 <frozen importlib._bootstrap_external>:916(get_code)
+   435/74    0.002    0.000    1.502    0.020 {built-in method builtins.__import__}
+        1    0.016    0.016    1.271    1.271 map_builder.py:172(_prepare_layer)
+      708    0.009    0.000    1.177    0.002 <frozen importlib._bootstrap_external>:1036(get_data)
+      718    1.051    0.001    1.051    0.001 {built-in method io.open_code}
+  793/519    0.003    0.000    1.003    0.002 <frozen importlib._bootstrap>:1033(_handle_fromlist)
+  870/869    0.020    0.000    0.741    0.001 <frozen importlib._bootstrap>:901(_find_spec)
+        3    0.000    0.000    0.716    0.239 api.py:3(<module>)
+      850    0.003    0.000    0.705    0.001 <frozen importlib._bootstrap_external>:1415(find_spec)
+      850    0.009    0.000    0.702    0.001 <frozen importlib._bootstrap_external>:1383(_get_spec)
+     1680    0.031    0.000    0.639    0.000 <frozen importlib._bootstrap_external>:1514(find_spec)
+     3836    0.575    0.000    0.575    0.000 {built-in method nt.stat}
+        1    0.001    0.001    0.573    0.573 render_html.py:232(render_html)
+     3542    0.005    0.000    0.554    0.000 <frozen importlib._bootstrap_external>:135(_path_stat)
+    92/52    0.000    0.000    0.464    0.009 <frozen importlib._bootstrap_external>:1179(exec_module)
+    92/52    0.042    0.000    0.464    0.009 {built-in method _imp.exec_dynamic}
+ 306598/8    0.164    0.000    0.451    0.056 render_html.py:49(_jsonable)
+ 45747/44    0.032    0.000    0.450    0.010 render_html.py:67(<listcomp>)
+
+
+build.prof
+
+         4916169 function calls (4515432 primitive calls) in 5.985 seconds
+
+   Ordered by: internal time
+   List reduced from 5065 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      718    1.051    0.001    1.051    0.001 {built-in method io.open_code}
+     3836    0.575    0.000    0.575    0.000 {built-in method nt.stat}
+       68    0.345    0.005    0.345    0.005 {built-in method nt.open}
+    92/91    0.169    0.002    0.174    0.002 {built-in method _imp.create_dynamic}
+1496288/1496212    0.167    0.000    0.242    0.000 {built-in method builtins.isinstance}
+ 306598/8    0.164    0.000    0.451    0.056 render_html.py:49(_jsonable)
+      708    0.140    0.000    0.140    0.000 {built-in method marshal.loads}
+        1    0.127    0.127    0.128    0.128 raw.py:39(read)
+      780    0.109    0.000    0.109    0.000 {method 'read' of '_io.BufferedReader' objects}
+      138    0.098    0.001    0.098    0.001 {built-in method nt.listdir}
+        9    0.094    0.010    0.094    0.010 encoder.py:204(iterencode)
+    32299    0.078    0.000    0.306    0.000 decorators.py:62(wrapped)
+     8138    0.071    0.000    0.107    0.000 <frozen importlib._bootstrap_external>:91(_path_join)
+      565    0.071    0.000    0.071    0.000 {built-in method builtins.compile}
+    32350    0.060    0.000    0.281    0.000 series.py:943(__getitem__)
+20570/1705    0.059    0.000    0.444    0.000 render_html.py:63(<dictcomp>)
+    53794    0.057    0.000    0.126    0.000 inspect_data.py:24(_json_value)
+    11897    0.052    0.000    0.052    0.000 predicates.py:137(is_empty)
+       44    0.050    0.001    0.052    0.001 {method 'read' of '_io.TextIOWrapper' objects}
+    92/52    0.042    0.000    0.464    0.009 {built-in method _imp.exec_dynamic}
+1630/1610    0.039    0.000    0.184    0.000 {built-in method builtins.__build_class__}
+        2    0.039    0.019    0.039    0.019 {built-in method _winapi.CreateProcess}
+     3398    0.038    0.000    0.059    0.000 predicates.py:361(is_valid)
+   155981    0.037    0.000    0.038    0.000 {built-in method builtins.hasattr}
+      789    0.033    0.000    0.033    0.000 {method '__exit__' of '_io._IOBase' objects}
+    32281    0.032    0.000    0.159    0.000 series.py:1052(_get_value)
+     1697    0.032    0.000    0.039    0.000 io.py:253(from_wkt)
+    81083    0.032    0.000    0.068    0.000 missing.py:150(_isna)
+3671/3670    0.032    0.000    0.274    0.000 series.py:323(__init__)
+ 45747/44    0.032    0.000    0.450    0.010 render_html.py:67(<listcomp>)
+     1680    0.031    0.000    0.639    0.000 <frozen importlib._bootstrap_external>:1514(find_spec)
+    23786    0.030    0.000    0.069    0.000 map_builder.py:77(_json_value)
+   124015    0.028    0.000    0.047    0.000 {built-in method _abc._abc_instancecheck}
+     3398    0.028    0.000    0.028    0.000 _geometry.py:403(get_exterior_ring)
+12539/12496    0.026    0.000    0.027    0.000 {built-in method numpy.array}

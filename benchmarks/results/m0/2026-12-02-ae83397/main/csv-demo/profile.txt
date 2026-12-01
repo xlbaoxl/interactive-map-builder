@@ -1,0 +1,88 @@
+build.prof
+
+         710476 function calls (688449 primitive calls) in 1.849 seconds
+
+   Ordered by: cumulative time
+   List reduced from 5214 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       75    0.007    0.000    2.909    0.039 __init__.py:1(<module>)
+        2    0.000    0.000    1.875    0.938 cli.py:2(<module>)
+   1090/1    0.008    0.000    1.850    1.850 {built-in method builtins.exec}
+        1    0.000    0.000    1.823    1.823 cli.py:149(main)
+   892/20    0.007    0.000    1.403    0.070 <frozen importlib._bootstrap>:1002(_find_and_load)
+    868/6    0.003    0.000    1.402    0.234 <frozen importlib._bootstrap>:967(_find_and_load_unlocked)
+    815/5    0.003    0.000    1.400    0.280 <frozen importlib._bootstrap>:659(_load_unlocked)
+    700/5    0.002    0.000    1.399    0.280 <frozen importlib._bootstrap_external>:844(exec_module)
+   1051/5    0.001    0.000    1.398    0.280 <frozen importlib._bootstrap>:220(_call_with_frames_removed)
+    437/4    0.001    0.000    1.361    0.340 {built-in method builtins.__import__}
+   815/54    0.001    0.000    1.360    0.025 <frozen importlib._bootstrap>:1033(_handle_fromlist)
+        1    0.000    0.000    1.325    1.325 map_builder.py:2(<module>)
+        1    0.000    0.000    0.998    0.998 _config.py:1(<module>)
+        1    0.000    0.000    0.998    0.998 _config.py:94(_default_use_pygeos)
+        1    0.000    0.000    0.997    0.997 _compat.py:1(<module>)
+        5    0.000    0.000    0.664    0.133 __init__.py:3(<module>)
+      700    0.009    0.000    0.626    0.001 <frozen importlib._bootstrap_external>:916(get_code)
+        1    0.000    0.000    0.486    0.486 map_builder.py:875(main)
+        1    0.000    0.000    0.475    0.475 map_builder.py:670(build_map)
+      700    0.004    0.000    0.469    0.001 <frozen importlib._bootstrap_external>:1036(get_data)
+        1    0.000    0.000    0.417    0.417 map_builder.py:382(_build_map_in_place)
+      710    0.415    0.001    0.415    0.001 {built-in method io.open_code}
+        3    0.000    0.000    0.324    0.108 api.py:3(<module>)
+  857/856    0.008    0.000    0.299    0.000 <frozen importlib._bootstrap>:901(_find_spec)
+       80    0.003    0.000    0.287    0.004 {built-in method io.open}
+       66    0.000    0.000    0.286    0.004 pathlib.py:1246(open)
+      838    0.001    0.000    0.284    0.000 <frozen importlib._bootstrap_external>:1415(find_spec)
+       66    0.000    0.000    0.283    0.004 pathlib.py:1118(_opener)
+       68    0.283    0.004    0.283    0.004 {built-in method nt.open}
+      838    0.005    0.000    0.283    0.000 <frozen importlib._bootstrap_external>:1383(_get_spec)
+        9    0.000    0.000    0.259    0.029 report.py:16(sha256_file)
+        1    0.000    0.000    0.256    0.256 map_builder.py:642(<listcomp>)
+        4    0.000    0.000    0.256    0.064 report.py:44(output_entry)
+     1670    0.014    0.000    0.255    0.000 <frozen importlib._bootstrap_external>:1514(find_spec)
+     3776    0.251    0.000    0.251    0.000 {built-in method nt.stat}
+
+
+build.prof
+
+         710476 function calls (688449 primitive calls) in 1.849 seconds
+
+   Ordered by: internal time
+   List reduced from 5214 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      710    0.415    0.001    0.415    0.001 {built-in method io.open_code}
+       68    0.283    0.004    0.283    0.004 {built-in method nt.open}
+     3776    0.251    0.000    0.251    0.000 {built-in method nt.stat}
+    87/86    0.087    0.001    0.089    0.001 {built-in method _imp.create_dynamic}
+      700    0.077    0.000    0.077    0.000 {built-in method marshal.loads}
+      763    0.051    0.000    0.051    0.000 {method 'read' of '_io.BufferedReader' objects}
+     8107    0.036    0.000    0.054    0.000 <frozen importlib._bootstrap_external>:91(_path_join)
+      565    0.035    0.000    0.035    0.000 {built-in method builtins.compile}
+       43    0.029    0.001    0.029    0.001 {method 'read' of '_io.TextIOWrapper' objects}
+        2    0.023    0.012    0.023    0.012 {built-in method _winapi.CreateProcess}
+1627/1607    0.020    0.000    0.087    0.000 {built-in method builtins.__build_class__}
+    87/51    0.019    0.000    0.164    0.003 {built-in method _imp.exec_dynamic}
+      137    0.016    0.000    0.016    0.000 {built-in method nt.listdir}
+     1670    0.014    0.000    0.255    0.000 <frozen importlib._bootstrap_external>:1514(find_spec)
+      774    0.014    0.000    0.014    0.000 {method 'sub' of 're.Pattern' objects}
+      780    0.013    0.000    0.013    0.000 {method '__exit__' of '_io._IOBase' objects}
+  830/164    0.011    0.000    0.030    0.000 sre_parse.py:494(_parse)
+      419    0.010    0.000    0.010    0.000 {method 'findall' of 're.Pattern' objects}
+      700    0.009    0.000    0.626    0.001 <frozen importlib._bootstrap_external>:916(get_code)
+  857/856    0.008    0.000    0.299    0.000 <frozen importlib._bootstrap>:901(_find_spec)
+   1090/1    0.008    0.000    1.850    1.850 {built-in method builtins.exec}
+    52330    0.007    0.000    0.007    0.000 {method 'startswith' of 'str' objects}
+       82    0.007    0.000    0.007    0.000 {built-in method nt._getfinalpathname}
+       75    0.007    0.000    2.909    0.039 __init__.py:1(<module>)
+   892/20    0.007    0.000    1.403    0.070 <frozen importlib._bootstrap>:1002(_find_and_load)
+59985/59909    0.007    0.000    0.008    0.000 {built-in method builtins.isinstance}
+        1    0.006    0.006    0.007    0.007 __init__.py:34(_delvewheel_patch_1_5_1)
+        1    0.006    0.006    0.006    0.006 {built-in method mkl._py_mkl_service.get_version}
+18346/18212    0.006    0.000    0.007    0.000 {built-in method builtins.getattr}
+ 1463/153    0.005    0.000    0.014    0.000 sre_compile.py:87(_compile)
+     1400    0.005    0.000    0.024    0.000 <frozen importlib._bootstrap_external>:361(cache_from_source)
+      838    0.005    0.000    0.283    0.000 <frozen importlib._bootstrap_external>:1383(_get_spec)
+    30081    0.004    0.000    0.004    0.000 {method 'endswith' of 'str' objects}
+46034/43962    0.004    0.000    0.005    0.000 {built-in method builtins.len}
+     1753    0.004    0.000    0.008    0.000 <frozen importlib._bootstrap>:166(_get_module_lock)

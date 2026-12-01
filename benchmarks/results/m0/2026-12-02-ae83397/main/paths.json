@@ -1,0 +1,5650 @@
+{
+  "actual_commit": "ae833970216b53ae7b63b622155f9beda6722938",
+  "cases": {
+    "csv-demo": {
+      "inputs": [
+        {
+          "layer": "places",
+          "file": "places.csv",
+          "bytes": 379,
+          "sha256": "4761009637de2cae76762c37f4562ca675df2987eb91559051c0158a9a88058a",
+          "features": 6
+        }
+      ],
+      "trials": [
+        {
+          "repeat": 0,
+          "steps": {
+            "run": {
+              "seconds": 2.520373,
+              "exit": 0,
+              "log": "run.log",
+              "log_bytes": 344,
+              "peak_sampled_rss_bytes": 96055296
+            },
+            "inspect": {
+              "seconds": 3.558086,
+              "exit": 0,
+              "log": "inspect.log",
+              "log_bytes": 6403,
+              "peak_sampled_rss_bytes": 92864512,
+              "inspection_file_bytes": 5670,
+              "normalized_summary_utf8_bytes": 465,
+              "normalized_json_stdout_utf8_bytes": 5670,
+              "stdout_json_matches_file": true
+            },
+            "init_spec": {
+              "seconds": 2.006999,
+              "exit": 0,
+              "log": "init_spec.log",
+              "log_bytes": 186,
+              "peak_sampled_rss_bytes": 90562560
+            },
+            "build": {
+              "seconds": 2.162803,
+              "exit": 0,
+              "log": "build.log",
+              "log_bytes": 319,
+              "peak_sampled_rss_bytes": 96997376
+            },
+            "build_bundled": {
+              "seconds": 2.725219,
+              "exit": 0,
+              "log": "build_bundled.log",
+              "log_bytes": 327,
+              "peak_sampled_rss_bytes": 97640448
+            }
+          },
+          "deliveries": {
+            "run": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361546,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361546,
+                "simplification_recommendation": "none"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.930236,
+                "exit": 0,
+                "log": "verify-run.log",
+                "log_bytes": 311,
+                "peak_sampled_rss_bytes": 90169344
+              },
+              "report_file_bytes": 7743
+            },
+            "build": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361558,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361558,
+                "simplification_recommendation": "none"
+              },
+              "bundled": false,
+              "expected_bundled": false,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.625956,
+                "exit": 0,
+                "log": "verify-build.log",
+                "log_bytes": 315,
+                "peak_sampled_rss_bytes": 90095616
+              },
+              "report_file_bytes": 7754
+            },
+            "build_bundled": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361546,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361546,
+                "simplification_recommendation": "none"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.613669,
+                "exit": 0,
+                "log": "verify-build_bundled.log",
+                "log_bytes": 331,
+                "peak_sampled_rss_bytes": 90357760
+              },
+              "report_file_bytes": 7743
+            }
+          },
+          "path_seconds": {
+            "run": 2.520373,
+            "explicit": 7.727888,
+            "explicit_bundled": 8.290303999999999
+          },
+          "pass": true
+        },
+        {
+          "repeat": 1,
+          "steps": {
+            "run": {
+              "seconds": 2.266516,
+              "exit": 0,
+              "log": "run.log",
+              "log_bytes": 344,
+              "peak_sampled_rss_bytes": 97263616
+            },
+            "inspect": {
+              "seconds": 1.589682,
+              "exit": 0,
+              "log": "inspect.log",
+              "log_bytes": 6403,
+              "peak_sampled_rss_bytes": 92753920,
+              "inspection_file_bytes": 5670,
+              "normalized_summary_utf8_bytes": 465,
+              "normalized_json_stdout_utf8_bytes": 5670,
+              "stdout_json_matches_file": true
+            },
+            "init_spec": {
+              "seconds": 1.555449,
+              "exit": 0,
+              "log": "init_spec.log",
+              "log_bytes": 186,
+              "peak_sampled_rss_bytes": 90226688
+            },
+            "build": {
+              "seconds": 3.332388,
+              "exit": 0,
+              "log": "build.log",
+              "log_bytes": 319,
+              "peak_sampled_rss_bytes": 97415168
+            },
+            "build_bundled": {
+              "seconds": 3.41357,
+              "exit": 0,
+              "log": "build_bundled.log",
+              "log_bytes": 327,
+              "peak_sampled_rss_bytes": 97140736
+            }
+          },
+          "deliveries": {
+            "run": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361546,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361546,
+                "simplification_recommendation": "none"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 2.238512,
+                "exit": 0,
+                "log": "verify-run.log",
+                "log_bytes": 311,
+                "peak_sampled_rss_bytes": 90386432
+              },
+              "report_file_bytes": 7743
+            },
+            "build": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361558,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361558,
+                "simplification_recommendation": "none"
+              },
+              "bundled": false,
+              "expected_bundled": false,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 2.087129,
+                "exit": 0,
+                "log": "verify-build.log",
+                "log_bytes": 315,
+                "peak_sampled_rss_bytes": 92848128
+              },
+              "report_file_bytes": 7754
+            },
+            "build_bundled": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361546,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361546,
+                "simplification_recommendation": "none"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 3.416977,
+                "exit": 0,
+                "log": "verify-build_bundled.log",
+                "log_bytes": 331,
+                "peak_sampled_rss_bytes": 90722304
+              },
+              "report_file_bytes": 7743
+            }
+          },
+          "path_seconds": {
+            "run": 2.266516,
+            "explicit": 6.477519,
+            "explicit_bundled": 6.558701
+          },
+          "pass": true
+        },
+        {
+          "repeat": 2,
+          "steps": {
+            "run": {
+              "seconds": 4.621186,
+              "exit": 0,
+              "log": "run.log",
+              "log_bytes": 344,
+              "peak_sampled_rss_bytes": 96210944
+            },
+            "inspect": {
+              "seconds": 1.708914,
+              "exit": 0,
+              "log": "inspect.log",
+              "log_bytes": 6403,
+              "peak_sampled_rss_bytes": 92508160,
+              "inspection_file_bytes": 5670,
+              "normalized_summary_utf8_bytes": 465,
+              "normalized_json_stdout_utf8_bytes": 5670,
+              "stdout_json_matches_file": true
+            },
+            "init_spec": {
+              "seconds": 1.518737,
+              "exit": 0,
+              "log": "init_spec.log",
+              "log_bytes": 186,
+              "peak_sampled_rss_bytes": 90562560
+            },
+            "build": {
+              "seconds": 2.241409,
+              "exit": 0,
+              "log": "build.log",
+              "log_bytes": 319,
+              "peak_sampled_rss_bytes": 97267712
+            },
+            "build_bundled": {
+              "seconds": 2.4381,
+              "exit": 0,
+              "log": "build_bundled.log",
+              "log_bytes": 327,
+              "peak_sampled_rss_bytes": 102871040
+            }
+          },
+          "deliveries": {
+            "run": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361546,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361546,
+                "simplification_recommendation": "none"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.534318,
+                "exit": 0,
+                "log": "verify-run.log",
+                "log_bytes": 311,
+                "peak_sampled_rss_bytes": 90599424
+              },
+              "report_file_bytes": 7743
+            },
+            "build": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361558,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361558,
+                "simplification_recommendation": "none"
+              },
+              "bundled": false,
+              "expected_bundled": false,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.529844,
+                "exit": 0,
+                "log": "verify-build.log",
+                "log_bytes": 315,
+                "peak_sampled_rss_bytes": 90562560
+              },
+              "report_file_bytes": 7754
+            },
+            "build_bundled": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361546,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361546,
+                "simplification_recommendation": "none"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.530631,
+                "exit": 0,
+                "log": "verify-build_bundled.log",
+                "log_bytes": 331,
+                "peak_sampled_rss_bytes": 90320896
+              },
+              "report_file_bytes": 7743
+            }
+          },
+          "path_seconds": {
+            "run": 4.621186,
+            "explicit": 5.46906,
+            "explicit_bundled": 5.665751
+          },
+          "pass": true
+        },
+        {
+          "repeat": 3,
+          "steps": {
+            "run": {
+              "seconds": 2.739111,
+              "exit": 0,
+              "log": "run.log",
+              "log_bytes": 344,
+              "peak_sampled_rss_bytes": 107057152
+            },
+            "inspect": {
+              "seconds": 1.533572,
+              "exit": 0,
+              "log": "inspect.log",
+              "log_bytes": 6403,
+              "peak_sampled_rss_bytes": 92835840,
+              "inspection_file_bytes": 5670,
+              "normalized_summary_utf8_bytes": 465,
+              "normalized_json_stdout_utf8_bytes": 5670,
+              "stdout_json_matches_file": true
+            },
+            "init_spec": {
+              "seconds": 1.71687,
+              "exit": 0,
+              "log": "init_spec.log",
+              "log_bytes": 186,
+              "peak_sampled_rss_bytes": 90660864
+            },
+            "build": {
+              "seconds": 2.874632,
+              "exit": 0,
+              "log": "build.log",
+              "log_bytes": 319,
+              "peak_sampled_rss_bytes": 104132608
+            },
+            "build_bundled": {
+              "seconds": 2.137772,
+              "exit": 0,
+              "log": "build_bundled.log",
+              "log_bytes": 327,
+              "peak_sampled_rss_bytes": 97173504
+            }
+          },
+          "deliveries": {
+            "run": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361546,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361546,
+                "simplification_recommendation": "none"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.929484,
+                "exit": 0,
+                "log": "verify-run.log",
+                "log_bytes": 311,
+                "peak_sampled_rss_bytes": 90685440
+              },
+              "report_file_bytes": 7743
+            },
+            "build": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361558,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361558,
+                "simplification_recommendation": "none"
+              },
+              "bundled": false,
+              "expected_bundled": false,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 2.704207,
+                "exit": 0,
+                "log": "verify-build.log",
+                "log_bytes": 315,
+                "peak_sampled_rss_bytes": 91095040
+              },
+              "report_file_bytes": 7754
+            },
+            "build_bundled": {
+              "expected_features": 6,
+              "observed_features": 6,
+              "expected_by_layer": {
+                "places": 6
+              },
+              "observed_by_layer": {
+                "places": 6
+              },
+              "count_matches": true,
+              "html_bytes": 1361546,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "places does not declare source_note.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 6,
+                "vertex_count": 6,
+                "geojson_bytes": 1514,
+                "html_bytes": 1361546,
+                "simplification_recommendation": "none"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.599219,
+                "exit": 0,
+                "log": "verify-build_bundled.log",
+                "log_bytes": 331,
+                "peak_sampled_rss_bytes": 90394624
+              },
+              "report_file_bytes": 7743
+            }
+          },
+          "path_seconds": {
+            "run": 2.739111,
+            "explicit": 6.125074,
+            "explicit_bundled": 5.388214
+          },
+          "pass": true
+        }
+      ],
+      "profiles": {
+        "verify": {
+          "command": {
+            "seconds": 1.749343,
+            "exit": 0,
+            "log": "profile-verify.log",
+            "log_bytes": 315,
+            "peak_sampled_rss_bytes": 100876288
+          },
+          "total_seconds": 1.401797,
+          "functions": [
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 1.1e-05,
+              "cumulative_seconds": 1.402681,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 1.402681
+                }
+              ]
+            },
+            {
+              "file": "cli.py",
+              "line": 149,
+              "function": "main",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 2e-05,
+              "cumulative_seconds": 1.375337,
+              "callers": [
+                {
+                  "file": "cli.py",
+                  "line": 2,
+                  "function": "<module>",
+                  "calls": 1,
+                  "cumulative_seconds": 1.375337
+                }
+              ]
+            },
+            {
+              "file": "<frozen importlib._bootstrap>",
+              "line": 1002,
+              "function": "_find_and_load",
+              "calls": 854,
+              "primitive_calls": 3,
+              "self_seconds": 0.006643,
+              "cumulative_seconds": 1.359885,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.__import__>",
+                  "calls": 2,
+                  "cumulative_seconds": 1.358428
+                },
+                {
+                  "file": "map_builder.py",
+                  "line": 2,
+                  "function": "<module>",
+                  "calls": 12,
+                  "cumulative_seconds": 1.331014
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 9,
+                  "cumulative_seconds": 1.060399
+                },
+                {
+                  "file": "_config.py",
+                  "line": 94,
+                  "function": "_default_use_pygeos",
+                  "calls": 1,
+                  "cumulative_seconds": 1.01359
+                },
+                {
+                  "file": "_compat.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 8,
+                  "cumulative_seconds": 1.012127
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 3,
+                  "function": "<module>",
+                  "calls": 10,
+                  "cumulative_seconds": 0.58261
+                },
+                {
+                  "file": "api.py",
+                  "line": 3,
+                  "function": "<module>",
+                  "calls": 5,
+                  "cumulative_seconds": 0.319322
+                },
+                {
+                  "file": "arcgis.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 1,
+                  "cumulative_seconds": 0.174401
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 9.6e-05,
+              "cumulative_seconds": 1.331129,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 1.331129
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 875,
+              "function": "main",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000153,
+              "cumulative_seconds": 0.033342,
+              "callers": [
+                {
+                  "file": "cli.py",
+                  "line": 149,
+                  "function": "main",
+                  "calls": 1,
+                  "cumulative_seconds": 0.033342
+                }
+              ]
+            },
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 3e-05,
+              "cumulative_seconds": 0.025391,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 0.025391
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.002026,
+              "cumulative_seconds": 0.023603,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 875,
+                  "function": "main",
+                  "calls": 1,
+                  "cumulative_seconds": 0.023603
+                }
+              ]
+            },
+            {
+              "file": "delivery.py",
+              "line": 143,
+              "function": "verify_delivery_manifest",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000131,
+              "cumulative_seconds": 0.00689,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 747,
+                  "function": "verify_dist",
+                  "calls": 1,
+                  "cumulative_seconds": 0.00689
+                }
+              ]
+            },
+            {
+              "file": "delivery.py",
+              "line": 34,
+              "function": "sha256_file",
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_seconds": 8.5e-05,
+              "cumulative_seconds": 0.004146,
+              "callers": [
+                {
+                  "file": "delivery.py",
+                  "line": 143,
+                  "function": "verify_delivery_manifest",
+                  "calls": 5,
+                  "cumulative_seconds": 0.004146
+                }
+              ]
+            },
+            {
+              "file": "report.py",
+              "line": 16,
+              "function": "sha256_file",
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_seconds": 9.2e-05,
+              "cumulative_seconds": 0.003871,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 747,
+                  "function": "verify_dist",
+                  "calls": 4,
+                  "cumulative_seconds": 0.003871
+                }
+              ]
+            },
+            {
+              "file": "encoder.py",
+              "line": 204,
+              "function": "iterencode",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 7e-06,
+              "cumulative_seconds": 1e-05,
+              "callers": [
+                {
+                  "file": "encoder.py",
+                  "line": 182,
+                  "function": "encode",
+                  "calls": 1,
+                  "cumulative_seconds": 1e-05
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "median_seconds": {
+        "run": 2.739111,
+        "explicit": 6.125074,
+        "explicit_bundled": 5.665751
+      }
+    },
+    "poi-10000": {
+      "inputs": [
+        {
+          "layer": "points",
+          "file": "facilities.csv",
+          "bytes": 599151,
+          "sha256": "c23923599efbe77005c6add06d0eab13fccbadf25c4a9558f5ccc08ff10786b8",
+          "features": 10000
+        }
+      ],
+      "trials": [
+        {
+          "repeat": 0,
+          "steps": {
+            "run": {
+              "seconds": 3.232499,
+              "exit": 0,
+              "log": "run.log",
+              "log_bytes": 345,
+              "peak_sampled_rss_bytes": 128352256
+            },
+            "inspect": {
+              "seconds": 2.02829,
+              "exit": 0,
+              "log": "inspect.log",
+              "log_bytes": 4865,
+              "peak_sampled_rss_bytes": 97976320,
+              "inspection_file_bytes": 4224,
+              "normalized_summary_utf8_bytes": 445,
+              "normalized_json_stdout_utf8_bytes": 4224,
+              "stdout_json_matches_file": true
+            },
+            "init_spec": {
+              "seconds": 2.269166,
+              "exit": 0,
+              "log": "init_spec.log",
+              "log_bytes": 187,
+              "peak_sampled_rss_bytes": 90865664
+            },
+            "build": {
+              "seconds": 3.990651,
+              "exit": 0,
+              "log": "build.log",
+              "log_bytes": 320,
+              "peak_sampled_rss_bytes": 116686848
+            },
+            "build_bundled": {
+              "seconds": 4.989972,
+              "exit": 0,
+              "log": "build_bundled.log",
+              "log_bytes": 328,
+              "peak_sampled_rss_bytes": 127713280
+            }
+          },
+          "deliveries": {
+            "run": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687945,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687945,
+                "simplification_recommendation": "light"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.566376,
+                "exit": 0,
+                "log": "verify-run.log",
+                "log_bytes": 313,
+                "peak_sampled_rss_bytes": 90472448
+              },
+              "report_file_bytes": 8014
+            },
+            "build": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687957,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687957,
+                "simplification_recommendation": "light"
+              },
+              "bundled": false,
+              "expected_bundled": false,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.788821,
+                "exit": 0,
+                "log": "verify-build.log",
+                "log_bytes": 317,
+                "peak_sampled_rss_bytes": 90320896
+              },
+              "report_file_bytes": 8025
+            },
+            "build_bundled": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687945,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687945,
+                "simplification_recommendation": "light"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.807447,
+                "exit": 0,
+                "log": "verify-build_bundled.log",
+                "log_bytes": 333,
+                "peak_sampled_rss_bytes": 91099136
+              },
+              "report_file_bytes": 8014
+            }
+          },
+          "path_seconds": {
+            "run": 3.232499,
+            "explicit": 8.288107,
+            "explicit_bundled": 9.287428
+          },
+          "pass": true
+        },
+        {
+          "repeat": 1,
+          "steps": {
+            "run": {
+              "seconds": 3.245017,
+              "exit": 0,
+              "log": "run.log",
+              "log_bytes": 345,
+              "peak_sampled_rss_bytes": 125882368
+            },
+            "inspect": {
+              "seconds": 2.705349,
+              "exit": 0,
+              "log": "inspect.log",
+              "log_bytes": 4865,
+              "peak_sampled_rss_bytes": 97992704,
+              "inspection_file_bytes": 4224,
+              "normalized_summary_utf8_bytes": 445,
+              "normalized_json_stdout_utf8_bytes": 4224,
+              "stdout_json_matches_file": true
+            },
+            "init_spec": {
+              "seconds": 1.719056,
+              "exit": 0,
+              "log": "init_spec.log",
+              "log_bytes": 187,
+              "peak_sampled_rss_bytes": 90501120
+            },
+            "build": {
+              "seconds": 3.219116,
+              "exit": 0,
+              "log": "build.log",
+              "log_bytes": 320,
+              "peak_sampled_rss_bytes": 132067328
+            },
+            "build_bundled": {
+              "seconds": 3.384437,
+              "exit": 0,
+              "log": "build_bundled.log",
+              "log_bytes": 328,
+              "peak_sampled_rss_bytes": 122937344
+            }
+          },
+          "deliveries": {
+            "run": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687945,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687945,
+                "simplification_recommendation": "light"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.609057,
+                "exit": 0,
+                "log": "verify-run.log",
+                "log_bytes": 313,
+                "peak_sampled_rss_bytes": 90783744
+              },
+              "report_file_bytes": 8014
+            },
+            "build": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687957,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687957,
+                "simplification_recommendation": "light"
+              },
+              "bundled": false,
+              "expected_bundled": false,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.678394,
+                "exit": 0,
+                "log": "verify-build.log",
+                "log_bytes": 317,
+                "peak_sampled_rss_bytes": 90931200
+              },
+              "report_file_bytes": 8025
+            },
+            "build_bundled": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687945,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687945,
+                "simplification_recommendation": "light"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.610601,
+                "exit": 0,
+                "log": "verify-build_bundled.log",
+                "log_bytes": 333,
+                "peak_sampled_rss_bytes": 90255360
+              },
+              "report_file_bytes": 8014
+            }
+          },
+          "path_seconds": {
+            "run": 3.245017,
+            "explicit": 7.643521,
+            "explicit_bundled": 7.808842
+          },
+          "pass": true
+        },
+        {
+          "repeat": 2,
+          "steps": {
+            "run": {
+              "seconds": 4.140507,
+              "exit": 0,
+              "log": "run.log",
+              "log_bytes": 345,
+              "peak_sampled_rss_bytes": 123379712
+            },
+            "inspect": {
+              "seconds": 1.662311,
+              "exit": 0,
+              "log": "inspect.log",
+              "log_bytes": 4865,
+              "peak_sampled_rss_bytes": 98197504,
+              "inspection_file_bytes": 4224,
+              "normalized_summary_utf8_bytes": 445,
+              "normalized_json_stdout_utf8_bytes": 4224,
+              "stdout_json_matches_file": true
+            },
+            "init_spec": {
+              "seconds": 1.552205,
+              "exit": 0,
+              "log": "init_spec.log",
+              "log_bytes": 187,
+              "peak_sampled_rss_bytes": 90730496
+            },
+            "build": {
+              "seconds": 3.153495,
+              "exit": 0,
+              "log": "build.log",
+              "log_bytes": 320,
+              "peak_sampled_rss_bytes": 125177856
+            },
+            "build_bundled": {
+              "seconds": 4.183183,
+              "exit": 0,
+              "log": "build_bundled.log",
+              "log_bytes": 328,
+              "peak_sampled_rss_bytes": 118505472
+            }
+          },
+          "deliveries": {
+            "run": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687945,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687945,
+                "simplification_recommendation": "light"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 2.017861,
+                "exit": 0,
+                "log": "verify-run.log",
+                "log_bytes": 313,
+                "peak_sampled_rss_bytes": 90169344
+              },
+              "report_file_bytes": 8014
+            },
+            "build": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687957,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687957,
+                "simplification_recommendation": "light"
+              },
+              "bundled": false,
+              "expected_bundled": false,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 2.256362,
+                "exit": 0,
+                "log": "verify-build.log",
+                "log_bytes": 317,
+                "peak_sampled_rss_bytes": 90193920
+              },
+              "report_file_bytes": 8025
+            },
+            "build_bundled": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687945,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687945,
+                "simplification_recommendation": "light"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.653678,
+                "exit": 0,
+                "log": "verify-build_bundled.log",
+                "log_bytes": 333,
+                "peak_sampled_rss_bytes": 90935296
+              },
+              "report_file_bytes": 8014
+            }
+          },
+          "path_seconds": {
+            "run": 4.140507,
+            "explicit": 6.368011,
+            "explicit_bundled": 7.397698999999999
+          },
+          "pass": true
+        },
+        {
+          "repeat": 3,
+          "steps": {
+            "run": {
+              "seconds": 4.240907,
+              "exit": 0,
+              "log": "run.log",
+              "log_bytes": 345,
+              "peak_sampled_rss_bytes": 114450432
+            },
+            "inspect": {
+              "seconds": 1.68575,
+              "exit": 0,
+              "log": "inspect.log",
+              "log_bytes": 4865,
+              "peak_sampled_rss_bytes": 98144256,
+              "inspection_file_bytes": 4224,
+              "normalized_summary_utf8_bytes": 445,
+              "normalized_json_stdout_utf8_bytes": 4224,
+              "stdout_json_matches_file": true
+            },
+            "init_spec": {
+              "seconds": 1.530363,
+              "exit": 0,
+              "log": "init_spec.log",
+              "log_bytes": 187,
+              "peak_sampled_rss_bytes": 90411008
+            },
+            "build": {
+              "seconds": 3.068071,
+              "exit": 0,
+              "log": "build.log",
+              "log_bytes": 320,
+              "peak_sampled_rss_bytes": 114835456
+            },
+            "build_bundled": {
+              "seconds": 3.33291,
+              "exit": 0,
+              "log": "build_bundled.log",
+              "log_bytes": 328,
+              "peak_sampled_rss_bytes": 119070720
+            }
+          },
+          "deliveries": {
+            "run": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687945,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687945,
+                "simplification_recommendation": "light"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.877542,
+                "exit": 0,
+                "log": "verify-run.log",
+                "log_bytes": 313,
+                "peak_sampled_rss_bytes": 90824704
+              },
+              "report_file_bytes": 8014
+            },
+            "build": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687957,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687957,
+                "simplification_recommendation": "light"
+              },
+              "bundled": false,
+              "expected_bundled": false,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.877682,
+                "exit": 0,
+                "log": "verify-build.log",
+                "log_bytes": 317,
+                "peak_sampled_rss_bytes": 98922496
+              },
+              "report_file_bytes": 8025
+            },
+            "build_bundled": {
+              "expected_features": 10000,
+              "observed_features": 10000,
+              "expected_by_layer": {
+                "facilities": 10000
+              },
+              "observed_by_layer": {
+                "facilities": 10000
+              },
+              "count_matches": true,
+              "html_bytes": 3687945,
+              "warnings": [
+                "Vector basemaps need WebGL and network access to style, tiles, glyphs and sprites. The renderer is embedded; live provider availability is not verified by build/verify.",
+                "facilities does not declare source_note.",
+                "facilities may benefit from 'light' simplification.",
+                "Configured basemap tiles require a network connection."
+              ],
+              "performance": {
+                "feature_count": 10000,
+                "vertex_count": 10000,
+                "geojson_bytes": 2327949,
+                "html_bytes": 3687945,
+                "simplification_recommendation": "light"
+              },
+              "bundled": true,
+              "expected_bundled": true,
+              "source_hash_matches": true,
+              "verify": {
+                "seconds": 1.703717,
+                "exit": 0,
+                "log": "verify-build_bundled.log",
+                "log_bytes": 333,
+                "peak_sampled_rss_bytes": 108896256
+              },
+              "report_file_bytes": 8014
+            }
+          },
+          "path_seconds": {
+            "run": 4.240907,
+            "explicit": 6.284184,
+            "explicit_bundled": 6.549023
+          },
+          "pass": true
+        }
+      ],
+      "profiles": {
+        "verify": {
+          "command": {
+            "seconds": 1.849551,
+            "exit": 0,
+            "log": "profile-verify.log",
+            "log_bytes": 317,
+            "peak_sampled_rss_bytes": 100986880
+          },
+          "total_seconds": 1.493739,
+          "functions": [
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 1e-05,
+              "cumulative_seconds": 1.494493,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 1.494493
+                }
+              ]
+            },
+            {
+              "file": "cli.py",
+              "line": 149,
+              "function": "main",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 2.5e-05,
+              "cumulative_seconds": 1.467269,
+              "callers": [
+                {
+                  "file": "cli.py",
+                  "line": 2,
+                  "function": "<module>",
+                  "calls": 1,
+                  "cumulative_seconds": 1.467269
+                }
+              ]
+            },
+            {
+              "file": "<frozen importlib._bootstrap>",
+              "line": 1002,
+              "function": "_find_and_load",
+              "calls": 854,
+              "primitive_calls": 3,
+              "self_seconds": 0.007147,
+              "cumulative_seconds": 1.432866,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.__import__>",
+                  "calls": 2,
+                  "cumulative_seconds": 1.431397
+                },
+                {
+                  "file": "map_builder.py",
+                  "line": 2,
+                  "function": "<module>",
+                  "calls": 12,
+                  "cumulative_seconds": 1.404166
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 9,
+                  "cumulative_seconds": 1.107568
+                },
+                {
+                  "file": "_config.py",
+                  "line": 94,
+                  "function": "_default_use_pygeos",
+                  "calls": 1,
+                  "cumulative_seconds": 1.054704
+                },
+                {
+                  "file": "_compat.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 8,
+                  "cumulative_seconds": 1.053094
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 3,
+                  "function": "<module>",
+                  "calls": 10,
+                  "cumulative_seconds": 0.603556
+                },
+                {
+                  "file": "api.py",
+                  "line": 3,
+                  "function": "<module>",
+                  "calls": 5,
+                  "cumulative_seconds": 0.326617
+                },
+                {
+                  "file": "arcgis.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 1,
+                  "cumulative_seconds": 0.192774
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000266,
+              "cumulative_seconds": 1.404454,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 1.404454
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 875,
+              "function": "main",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.00037,
+              "cumulative_seconds": 0.051347,
+              "callers": [
+                {
+                  "file": "cli.py",
+                  "line": 149,
+                  "function": "main",
+                  "calls": 1,
+                  "cumulative_seconds": 0.051347
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.003278,
+              "cumulative_seconds": 0.040643,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 875,
+                  "function": "main",
+                  "calls": 1,
+                  "cumulative_seconds": 0.040643
+                }
+              ]
+            },
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 2.9e-05,
+              "cumulative_seconds": 0.025282,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 0.025282
+                }
+              ]
+            },
+            {
+              "file": "delivery.py",
+              "line": 143,
+              "function": "verify_delivery_manifest",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000172,
+              "cumulative_seconds": 0.010511,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 747,
+                  "function": "verify_dist",
+                  "calls": 1,
+                  "cumulative_seconds": 0.010511
+                }
+              ]
+            },
+            {
+              "file": "delivery.py",
+              "line": 34,
+              "function": "sha256_file",
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_seconds": 0.000304,
+              "cumulative_seconds": 0.00757,
+              "callers": [
+                {
+                  "file": "delivery.py",
+                  "line": 143,
+                  "function": "verify_delivery_manifest",
+                  "calls": 5,
+                  "cumulative_seconds": 0.00757
+                }
+              ]
+            },
+            {
+              "file": "report.py",
+              "line": 16,
+              "function": "sha256_file",
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_seconds": 0.000421,
+              "cumulative_seconds": 0.006662,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 747,
+                  "function": "verify_dist",
+                  "calls": 4,
+                  "cumulative_seconds": 0.006662
+                }
+              ]
+            },
+            {
+              "file": "encoder.py",
+              "line": 204,
+              "function": "iterencode",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 8e-06,
+              "cumulative_seconds": 1.1e-05,
+              "callers": [
+                {
+                  "file": "encoder.py",
+                  "line": 182,
+                  "function": "encode",
+                  "calls": 1,
+                  "cumulative_seconds": 1.1e-05
+                }
+              ]
+            }
+          ]
+        },
+        "run": {
+          "command": {
+            "seconds": 4.278129,
+            "exit": 0,
+            "log": "profile-run.log",
+            "log_bytes": 348,
+            "peak_sampled_rss_bytes": 140193792
+          },
+          "total_seconds": 3.819947,
+          "functions": [
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 1.1e-05,
+              "cumulative_seconds": 3.820837,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 3.820837
+                }
+              ]
+            },
+            {
+              "file": "cli.py",
+              "line": 149,
+              "function": "main",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 5.7e-05,
+              "cumulative_seconds": 3.789869,
+              "callers": [
+                {
+                  "file": "cli.py",
+                  "line": 2,
+                  "function": "<module>",
+                  "calls": 1,
+                  "cumulative_seconds": 3.789869
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 875,
+              "function": "main",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000134,
+              "cumulative_seconds": 2.288802,
+              "callers": [
+                {
+                  "file": "cli.py",
+                  "line": 149,
+                  "function": "main",
+                  "calls": 1,
+                  "cumulative_seconds": 2.288802
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.00511,
+              "cumulative_seconds": 1.994937,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 875,
+                  "function": "main",
+                  "calls": 1,
+                  "cumulative_seconds": 1.994937
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.003061,
+              "cumulative_seconds": 1.873017,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 670,
+                  "function": "build_map",
+                  "calls": 1,
+                  "cumulative_seconds": 1.873017
+                }
+              ]
+            },
+            {
+              "file": "<frozen importlib._bootstrap>",
+              "line": 1002,
+              "function": "_find_and_load",
+              "calls": 899,
+              "primitive_calls": 27,
+              "self_seconds": 0.008165,
+              "cumulative_seconds": 1.581771,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.__import__>",
+                  "calls": 4,
+                  "cumulative_seconds": 1.530618
+                },
+                {
+                  "file": "map_builder.py",
+                  "line": 2,
+                  "function": "<module>",
+                  "calls": 12,
+                  "cumulative_seconds": 1.489659
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 9,
+                  "cumulative_seconds": 1.123452
+                },
+                {
+                  "file": "_config.py",
+                  "line": 94,
+                  "function": "_default_use_pygeos",
+                  "calls": 1,
+                  "cumulative_seconds": 1.071887
+                },
+                {
+                  "file": "_compat.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 8,
+                  "cumulative_seconds": 1.070466
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 3,
+                  "function": "<module>",
+                  "calls": 10,
+                  "cumulative_seconds": 0.618186
+                },
+                {
+                  "file": "api.py",
+                  "line": 3,
+                  "function": "<module>",
+                  "calls": 5,
+                  "cumulative_seconds": 0.347274
+                },
+                {
+                  "file": "arcgis.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 1,
+                  "cumulative_seconds": 0.254052
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000114,
+              "cumulative_seconds": 1.489795,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 1.489795
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.022312,
+              "cumulative_seconds": 0.974463,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 382,
+                  "function": "_build_map_in_place",
+                  "calls": 1,
+                  "cumulative_seconds": 0.974463
+                }
+              ]
+            },
+            {
+              "file": "report.py",
+              "line": 16,
+              "function": "sha256_file",
+              "calls": 10,
+              "primitive_calls": 10,
+              "self_seconds": 0.000714,
+              "cumulative_seconds": 0.599354,
+              "callers": [
+                {
+                  "file": "report.py",
+                  "line": 44,
+                  "function": "output_entry",
+                  "calls": 4,
+                  "cumulative_seconds": 0.589099
+                },
+                {
+                  "file": "map_builder.py",
+                  "line": 747,
+                  "function": "verify_dist",
+                  "calls": 4,
+                  "cumulative_seconds": 0.007915
+                },
+                {
+                  "file": "inspect_data.py",
+                  "line": 315,
+                  "function": "_input_record",
+                  "calls": 1,
+                  "cumulative_seconds": 0.001213
+                },
+                {
+                  "file": "map_builder.py",
+                  "line": 382,
+                  "function": "_build_map_in_place",
+                  "calls": 1,
+                  "cumulative_seconds": 0.001127
+                }
+              ]
+            },
+            {
+              "file": "validate.py",
+              "line": 63,
+              "function": "validate_geodata",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000414,
+              "cumulative_seconds": 0.325524,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 182,
+                  "function": "_prepare_layer",
+                  "calls": 1,
+                  "cumulative_seconds": 0.325524
+                }
+              ]
+            },
+            {
+              "file": "geodataframe.py",
+              "line": 819,
+              "function": "iterfeatures",
+              "calls": 10001,
+              "primitive_calls": 10001,
+              "self_seconds": 0.024924,
+              "cumulative_seconds": 0.273114,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 182,
+                  "function": "_prepare_layer",
+                  "calls": 10001,
+                  "cumulative_seconds": 0.273114
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 439,
+              "function": "inspect_inputs",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000131,
+              "cumulative_seconds": 0.270019,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 855,
+                  "function": "_inspection_from_args",
+                  "calls": 1,
+                  "cumulative_seconds": 0.270019
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 217,
+              "function": "inspect_frame",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000197,
+              "cumulative_seconds": 0.226964,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 439,
+                  "function": "inspect_inputs",
+                  "calls": 1,
+                  "cumulative_seconds": 0.226964
+                }
+              ]
+            },
+            {
+              "file": "visual_defaults.py",
+              "line": 289,
+              "function": "resolve_visual_plan",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 3.5e-05,
+              "cumulative_seconds": 0.209023,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 182,
+                  "function": "_prepare_layer",
+                  "calls": 1,
+                  "cumulative_seconds": 0.209023
+                }
+              ]
+            },
+            {
+              "file": "geo.py",
+              "line": 115,
+              "function": "mapping",
+              "calls": 10000,
+              "primitive_calls": 10000,
+              "self_seconds": 0.003813,
+              "cumulative_seconds": 0.143,
+              "callers": [
+                {
+                  "file": "geodataframe.py",
+                  "line": 819,
+                  "function": "iterfeatures",
+                  "calls": 10000,
+                  "cumulative_seconds": 0.143
+                }
+              ]
+            },
+            {
+              "file": "point.py",
+              "line": 103,
+              "function": "__geo_interface__",
+              "calls": 10000,
+              "primitive_calls": 10000,
+              "self_seconds": 0.008098,
+              "cumulative_seconds": 0.139187,
+              "callers": [
+                {
+                  "file": "geo.py",
+                  "line": 115,
+                  "function": "mapping",
+                  "calls": 10000,
+                  "cumulative_seconds": 0.139187
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 84,
+              "function": "_field_summaries",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000654,
+              "cumulative_seconds": 0.135463,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 217,
+                  "function": "inspect_frame",
+                  "calls": 1,
+                  "cumulative_seconds": 0.135463
+                }
+              ]
+            },
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.004974,
+              "cumulative_seconds": 0.105707,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 382,
+                  "function": "_build_map_in_place",
+                  "calls": 1,
+                  "cumulative_seconds": 0.105707
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 74,
+              "function": "_json_value",
+              "calls": 50000,
+              "primitive_calls": 50000,
+              "self_seconds": 0.038558,
+              "cumulative_seconds": 0.093636,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 246,
+                  "function": "<dictcomp>",
+                  "calls": 40000,
+                  "cumulative_seconds": 0.075838
+                },
+                {
+                  "file": "map_builder.py",
+                  "line": 99,
+                  "function": "_display_label",
+                  "calls": 10000,
+                  "cumulative_seconds": 0.017798
+                }
+              ]
+            },
+            {
+              "file": "loaders.py",
+              "line": 305,
+              "function": "load_source",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.00014,
+              "cumulative_seconds": 0.076526,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 382,
+                  "function": "_build_map_in_place",
+                  "calls": 1,
+                  "cumulative_seconds": 0.076526
+                }
+              ]
+            },
+            {
+              "file": "loaders.py",
+              "line": 218,
+              "function": "load_geodata",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 7e-05,
+              "cumulative_seconds": 0.076156,
+              "callers": [
+                {
+                  "file": "loaders.py",
+                  "line": 305,
+                  "function": "load_source",
+                  "calls": 1,
+                  "cumulative_seconds": 0.076156
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.004119,
+              "cumulative_seconds": 0.074714,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 670,
+                  "function": "build_map",
+                  "calls": 1,
+                  "cumulative_seconds": 0.074714
+                }
+              ]
+            },
+            {
+              "file": "render_html.py",
+              "line": 179,
+              "function": "_compact_json",
+              "calls": 22,
+              "primitive_calls": 22,
+              "self_seconds": 5.8e-05,
+              "cumulative_seconds": 0.04469,
+              "callers": [
+                {
+                  "file": "render_html.py",
+                  "line": 233,
+                  "function": "render_html",
+                  "calls": 2,
+                  "cumulative_seconds": 0.044327
+                },
+                {
+                  "file": "render_html.py",
+                  "line": 287,
+                  "function": "<dictcomp>",
+                  "calls": 4,
+                  "cumulative_seconds": 0.00015
+                },
+                {
+                  "file": "render_html.py",
+                  "line": 290,
+                  "function": "<dictcomp>",
+                  "calls": 5,
+                  "cumulative_seconds": 0.000143
+                },
+                {
+                  "file": "render_html.py",
+                  "line": 199,
+                  "function": "<genexpr>",
+                  "calls": 11,
+                  "cumulative_seconds": 7.1e-05
+                }
+              ]
+            },
+            {
+              "file": "encoder.py",
+              "line": 204,
+              "function": "iterencode",
+              "calls": 17,
+              "primitive_calls": 17,
+              "self_seconds": 0.043406,
+              "cumulative_seconds": 0.043431,
+              "callers": [
+                {
+                  "file": "encoder.py",
+                  "line": 182,
+                  "function": "encode",
+                  "calls": 12,
+                  "cumulative_seconds": 0.043377
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 120,
+                  "function": "dump",
+                  "calls": 5,
+                  "cumulative_seconds": 5.4e-05
+                }
+              ]
+            },
+            {
+              "file": "coordinates.py",
+              "line": 93,
+              "function": "get_coordinates",
+              "calls": 10003,
+              "primitive_calls": 10003,
+              "self_seconds": 0.007133,
+              "cumulative_seconds": 0.042325,
+              "callers": [
+                {
+                  "file": "base.py",
+                  "line": 220,
+                  "function": "coords",
+                  "calls": 10000,
+                  "cumulative_seconds": 0.041314
+                },
+                {
+                  "file": "validate.py",
+                  "line": 63,
+                  "function": "validate_geodata",
+                  "calls": 3,
+                  "cumulative_seconds": 0.00101
+                }
+              ]
+            },
+            {
+              "file": "loaders.py",
+              "line": 150,
+              "function": "tabular_geometry",
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_seconds": 8.8e-05,
+              "cumulative_seconds": 0.040541,
+              "callers": [
+                {
+                  "file": "loaders.py",
+                  "line": 218,
+                  "function": "load_geodata",
+                  "calls": 1,
+                  "cumulative_seconds": 0.031929
+                },
+                {
+                  "file": "inspect_data.py",
+                  "line": 439,
+                  "function": "inspect_inputs",
+                  "calls": 1,
+                  "cumulative_seconds": 0.008612
+                }
+              ]
+            },
+            {
+              "file": "delivery.py",
+              "line": 143,
+              "function": "verify_delivery_manifest",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000344,
+              "cumulative_seconds": 0.035089,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 747,
+                  "function": "verify_dist",
+                  "calls": 1,
+                  "cumulative_seconds": 0.035089
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 324,
+              "function": "_table_profiles",
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_seconds": 3.9e-05,
+              "cumulative_seconds": 0.03264,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 439,
+                  "function": "inspect_inputs",
+                  "calls": 2,
+                  "cumulative_seconds": 0.03264
+                }
+              ]
+            },
+            {
+              "file": "delivery.py",
+              "line": 34,
+              "function": "sha256_file",
+              "calls": 12,
+              "primitive_calls": 12,
+              "self_seconds": 0.000933,
+              "cumulative_seconds": 0.032262,
+              "callers": [
+                {
+                  "file": "delivery.py",
+                  "line": 80,
+                  "function": "file_entry",
+                  "calls": 6,
+                  "cumulative_seconds": 0.021584
+                },
+                {
+                  "file": "delivery.py",
+                  "line": 143,
+                  "function": "verify_delivery_manifest",
+                  "calls": 6,
+                  "cumulative_seconds": 0.010678
+                }
+              ]
+            },
+            {
+              "file": "delivery.py",
+              "line": 88,
+              "function": "write_delivery_manifest",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 9.1e-05,
+              "cumulative_seconds": 0.031911,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 670,
+                  "function": "build_map",
+                  "calls": 1,
+                  "cumulative_seconds": 0.031911
+                }
+              ]
+            },
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 2.9e-05,
+              "cumulative_seconds": 0.028937,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 0.028937
+                }
+              ]
+            },
+            {
+              "file": "normalize.py",
+              "line": 123,
+              "function": "normalize_geodata",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.001739,
+              "cumulative_seconds": 0.020858,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 182,
+                  "function": "_prepare_layer",
+                  "calls": 1,
+                  "cumulative_seconds": 0.020858
+                }
+              ]
+            },
+            {
+              "file": "spec.py",
+              "line": 83,
+              "function": "validate_spec",
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_seconds": 4.4e-05,
+              "cumulative_seconds": 0.009262,
+              "callers": [
+                {
+                  "file": "spec_init.py",
+                  "line": 196,
+                  "function": "init_spec_from_inspection",
+                  "calls": 1,
+                  "cumulative_seconds": 0.005503
+                },
+                {
+                  "file": "spec.py",
+                  "line": 131,
+                  "function": "load_spec",
+                  "calls": 1,
+                  "cumulative_seconds": 0.00376
+                }
+              ]
+            },
+            {
+              "file": "spec_init.py",
+              "line": 196,
+              "function": "init_spec_from_inspection",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 4.7e-05,
+              "cumulative_seconds": 0.007385,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 875,
+                  "function": "main",
+                  "calls": 1,
+                  "cumulative_seconds": 0.007385
+                }
+              ]
+            },
+            {
+              "file": "spec.py",
+              "line": 131,
+              "function": "load_spec",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 1.8e-05,
+              "cumulative_seconds": 0.005157,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 382,
+                  "function": "_build_map_in_place",
+                  "calls": 1,
+                  "cumulative_seconds": 0.005157
+                }
+              ]
+            },
+            {
+              "file": "render_html.py",
+              "line": 183,
+              "function": "_script_text",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 1.2e-05,
+              "cumulative_seconds": 0.004815,
+              "callers": [
+                {
+                  "file": "render_html.py",
+                  "line": 233,
+                  "function": "render_html",
+                  "calls": 1,
+                  "cumulative_seconds": 0.004815
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 327,
+              "function": "_bundle_spec_sources",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 4.5e-05,
+              "cumulative_seconds": 0.002852,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 382,
+                  "function": "_build_map_in_place",
+                  "calls": 1,
+                  "cumulative_seconds": 0.002852
+                }
+              ]
+            },
+            {
+              "file": "style.py",
+              "line": 71,
+              "function": "resolve_layer_style",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 5e-05,
+              "cumulative_seconds": 0.001902,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 182,
+                  "function": "_prepare_layer",
+                  "calls": 1,
+                  "cumulative_seconds": 0.001902
+                }
+              ]
+            },
+            {
+              "file": "shutil.py",
+              "line": 431,
+              "function": "copy2",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 1.6e-05,
+              "cumulative_seconds": 0.001795,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 327,
+                  "function": "_bundle_spec_sources",
+                  "calls": 1,
+                  "cumulative_seconds": 0.001795
+                }
+              ]
+            },
+            {
+              "file": "shutil.py",
+              "line": 234,
+              "function": "copyfile",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 3.1e-05,
+              "cumulative_seconds": 0.001421,
+              "callers": [
+                {
+                  "file": "shutil.py",
+                  "line": 431,
+                  "function": "copy2",
+                  "calls": 1,
+                  "cumulative_seconds": 0.001421
+                }
+              ]
+            },
+            {
+              "file": "shutil.py",
+              "line": 697,
+              "function": "rmtree",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 2.6e-05,
+              "cumulative_seconds": 0.000616,
+              "callers": [
+                {
+                  "file": "tempfile.py",
+                  "line": 788,
+                  "function": "_rmtree",
+                  "calls": 1,
+                  "cumulative_seconds": 0.000616
+                }
+              ]
+            },
+            {
+              "file": "render_html.py",
+              "line": 98,
+              "function": "_coerce_layers",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 1.4e-05,
+              "cumulative_seconds": 0.000502,
+              "callers": [
+                {
+                  "file": "render_html.py",
+                  "line": 233,
+                  "function": "render_html",
+                  "calls": 1,
+                  "cumulative_seconds": 0.000502
+                }
+              ]
+            },
+            {
+              "file": "render_html.py",
+              "line": 49,
+              "function": "_jsonable",
+              "calls": 210,
+              "primitive_calls": 4,
+              "self_seconds": 0.00015,
+              "cumulative_seconds": 0.000486,
+              "callers": [
+                {
+                  "file": "render_html.py",
+                  "line": 63,
+                  "function": "<dictcomp>",
+                  "calls": 38,
+                  "cumulative_seconds": 0.000415
+                },
+                {
+                  "file": "render_html.py",
+                  "line": 98,
+                  "function": "_coerce_layers",
+                  "calls": 3,
+                  "cumulative_seconds": 0.000354
+                },
+                {
+                  "file": "render_html.py",
+                  "line": 233,
+                  "function": "render_html",
+                  "calls": 1,
+                  "cumulative_seconds": 0.000132
+                },
+                {
+                  "file": "render_html.py",
+                  "line": 67,
+                  "function": "<listcomp>",
+                  "calls": 27,
+                  "cumulative_seconds": 9.9e-05
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 115,
+              "function": "infer_field_candidates",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 2.1e-05,
+              "cumulative_seconds": 0.000382,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 217,
+                  "function": "inspect_frame",
+                  "calls": 1,
+                  "cumulative_seconds": 0.000382
+                }
+              ]
+            },
+            {
+              "file": "delivery.py",
+              "line": 186,
+              "function": "copy_unmanaged_files",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 2e-06,
+              "cumulative_seconds": 8.1e-05,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 670,
+                  "function": "build_map",
+                  "calls": 1,
+                  "cumulative_seconds": 8.1e-05
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 146,
+              "function": "_simplify_layer",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 1e-06,
+              "cumulative_seconds": 1e-06,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 182,
+                  "function": "_prepare_layer",
+                  "calls": 1,
+                  "cumulative_seconds": 1e-06
+                }
+              ]
+            }
+          ]
+        },
+        "inspect": {
+          "command": {
+            "seconds": 4.411904,
+            "exit": 0,
+            "log": "profile-inspect.log",
+            "log_bytes": 4865,
+            "peak_sampled_rss_bytes": 104751104
+          },
+          "total_seconds": 3.77757,
+          "functions": [
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 2.2e-05,
+              "cumulative_seconds": 3.778801,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 3.778801
+                }
+              ]
+            },
+            {
+              "file": "cli.py",
+              "line": 149,
+              "function": "main",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 4.4e-05,
+              "cumulative_seconds": 3.738975,
+              "callers": [
+                {
+                  "file": "cli.py",
+                  "line": 2,
+                  "function": "<module>",
+                  "calls": 1,
+                  "cumulative_seconds": 3.738975
+                }
+              ]
+            },
+            {
+              "file": "<frozen importlib._bootstrap>",
+              "line": 1002,
+              "function": "_find_and_load",
+              "calls": 856,
+              "primitive_calls": 5,
+              "self_seconds": 0.016712,
+              "cumulative_seconds": 3.095251,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.__import__>",
+                  "calls": 3,
+                  "cumulative_seconds": 3.09039
+                },
+                {
+                  "file": "map_builder.py",
+                  "line": 2,
+                  "function": "<module>",
+                  "calls": 12,
+                  "cumulative_seconds": 3.047072
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 9,
+                  "cumulative_seconds": 2.369541
+                },
+                {
+                  "file": "_config.py",
+                  "line": 94,
+                  "function": "_default_use_pygeos",
+                  "calls": 1,
+                  "cumulative_seconds": 2.266076
+                },
+                {
+                  "file": "_compat.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 8,
+                  "cumulative_seconds": 2.263282
+                },
+                {
+                  "file": "__init__.py",
+                  "line": 3,
+                  "function": "<module>",
+                  "calls": 10,
+                  "cumulative_seconds": 1.327522
+                },
+                {
+                  "file": "api.py",
+                  "line": 3,
+                  "function": "<module>",
+                  "calls": 5,
+                  "cumulative_seconds": 0.788721
+                },
+                {
+                  "file": "arcgis.py",
+                  "line": 1,
+                  "function": "<module>",
+                  "calls": 1,
+                  "cumulative_seconds": 0.43652
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000197,
+              "cumulative_seconds": 3.047307,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 3.047307
+                }
+              ]
+            },
+            {
+              "file": "map_builder.py",
+              "line": 875,
+              "function": "main",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.0001,
+              "cumulative_seconds": 0.675663,
+              "callers": [
+                {
+                  "file": "cli.py",
+                  "line": 149,
+                  "function": "main",
+                  "calls": 1,
+                  "cumulative_seconds": 0.675663
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 439,
+              "function": "inspect_inputs",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000207,
+              "cumulative_seconds": 0.647016,
+              "callers": [
+                {
+                  "file": "map_builder.py",
+                  "line": 855,
+                  "function": "_inspection_from_args",
+                  "calls": 1,
+                  "cumulative_seconds": 0.647016
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 217,
+              "function": "inspect_frame",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000302,
+              "cumulative_seconds": 0.552412,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 439,
+                  "function": "inspect_inputs",
+                  "calls": 1,
+                  "cumulative_seconds": 0.552412
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 84,
+              "function": "_field_summaries",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.001573,
+              "cumulative_seconds": 0.306624,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 217,
+                  "function": "inspect_frame",
+                  "calls": 1,
+                  "cumulative_seconds": 0.306624
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 324,
+              "function": "_table_profiles",
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_seconds": 6.8e-05,
+              "cumulative_seconds": 0.071415,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 439,
+                  "function": "inspect_inputs",
+                  "calls": 2,
+                  "cumulative_seconds": 0.071415
+                }
+              ]
+            },
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 4.4e-05,
+              "cumulative_seconds": 0.037255,
+              "callers": [
+                {
+                  "file": "~",
+                  "line": 0,
+                  "function": "<built-in method builtins.exec>",
+                  "calls": 1,
+                  "cumulative_seconds": 0.037255
+                }
+              ]
+            },
+            {
+              "file": "loaders.py",
+              "line": 150,
+              "function": "tabular_geometry",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 0.000106,
+              "cumulative_seconds": 0.019712,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 439,
+                  "function": "inspect_inputs",
+                  "calls": 1,
+                  "cumulative_seconds": 0.019712
+                }
+              ]
+            },
+            {
+              "file": "report.py",
+              "line": 16,
+              "function": "sha256_file",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 4.8e-05,
+              "cumulative_seconds": 0.001977,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 315,
+                  "function": "_input_record",
+                  "calls": 1,
+                  "cumulative_seconds": 0.001977
+                }
+              ]
+            },
+            {
+              "file": "inspect_data.py",
+              "line": 115,
+              "function": "infer_field_candidates",
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_seconds": 4.3e-05,
+              "cumulative_seconds": 0.000797,
+              "callers": [
+                {
+                  "file": "inspect_data.py",
+                  "line": 217,
+                  "function": "inspect_frame",
+                  "calls": 1,
+                  "cumulative_seconds": 0.000797
+                }
+              ]
+            },
+            {
+              "file": "encoder.py",
+              "line": 204,
+              "function": "iterencode",
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_seconds": 2.7e-05,
+              "cumulative_seconds": 3.7e-05,
+              "callers": [
+                {
+                  "file": "__init__.py",
+                  "line": 120,
+                  "function": "dump",
+                  "calls": 1,
+                  "cumulative_seconds": 2.1e-05
+                },
+                {
+                  "file": "encoder.py",
+                  "line": 182,
+                  "function": "encode",
+                  "calls": 1,
+                  "cumulative_seconds": 1.6e-05
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "median_seconds": {
+        "run": 4.140507,
+        "explicit": 6.368011,
+        "explicit_bundled": 7.397698999999999
+      }
+    }
+  },
+  "standard_build_profiles": {
+    "csv-demo": {
+      "total_seconds": 1.849177,
+      "functions": [
+        {
+          "file": "cli.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1e-05,
+          "cumulative_seconds": 1.849994,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 1.849994
+            }
+          ]
+        },
+        {
+          "file": "cli.py",
+          "line": 149,
+          "function": "main",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 3.2e-05,
+          "cumulative_seconds": 1.822591,
+          "callers": [
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "cumulative_seconds": 1.822591
+            }
+          ]
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1002,
+          "function": "_find_and_load",
+          "calls": 892,
+          "primitive_calls": 20,
+          "self_seconds": 0.006633,
+          "cumulative_seconds": 1.403098,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.__import__>",
+              "calls": 4,
+              "cumulative_seconds": 1.36109
+            },
+            {
+              "file": "map_builder.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 12,
+              "cumulative_seconds": 1.325145
+            },
+            {
+              "file": "__init__.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 9,
+              "cumulative_seconds": 1.044371
+            },
+            {
+              "file": "_config.py",
+              "line": 94,
+              "function": "_default_use_pygeos",
+              "calls": 1,
+              "cumulative_seconds": 0.998063
+            },
+            {
+              "file": "_compat.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 8,
+              "cumulative_seconds": 0.996705
+            },
+            {
+              "file": "__init__.py",
+              "line": 3,
+              "function": "<module>",
+              "calls": 10,
+              "cumulative_seconds": 0.572767
+            },
+            {
+              "file": "api.py",
+              "line": 3,
+              "function": "<module>",
+              "calls": 5,
+              "cumulative_seconds": 0.317583
+            },
+            {
+              "file": "arcgis.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 1,
+              "cumulative_seconds": 0.179039
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 9.9e-05,
+          "cumulative_seconds": 1.325266,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 1.325266
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 875,
+          "function": "main",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.8e-05,
+          "cumulative_seconds": 0.485914,
+          "callers": [
+            {
+              "file": "cli.py",
+              "line": 149,
+              "function": "main",
+              "calls": 1,
+              "cumulative_seconds": 0.485914
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 670,
+          "function": "build_map",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000376,
+          "cumulative_seconds": 0.475165,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 875,
+              "function": "main",
+              "calls": 1,
+              "cumulative_seconds": 0.475165
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 382,
+          "function": "_build_map_in_place",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000378,
+          "cumulative_seconds": 0.41712,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 0.41712
+            }
+          ]
+        },
+        {
+          "file": "report.py",
+          "line": 16,
+          "function": "sha256_file",
+          "calls": 9,
+          "primitive_calls": 9,
+          "self_seconds": 0.000153,
+          "cumulative_seconds": 0.259453,
+          "callers": [
+            {
+              "file": "report.py",
+              "line": 44,
+              "function": "output_entry",
+              "calls": 4,
+              "cumulative_seconds": 0.255671
+            },
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 4,
+              "cumulative_seconds": 0.002885
+            },
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.000896
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 747,
+          "function": "verify_dist",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000603,
+          "cumulative_seconds": 0.028117,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 0.028117
+            }
+          ]
+        },
+        {
+          "file": "cli.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.9e-05,
+          "cumulative_seconds": 0.025189,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 0.025189
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 88,
+          "function": "write_delivery_manifest",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 5e-05,
+          "cumulative_seconds": 0.021646,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 0.021646
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 34,
+          "function": "sha256_file",
+          "calls": 10,
+          "primitive_calls": 10,
+          "self_seconds": 0.000128,
+          "cumulative_seconds": 0.020365,
+          "callers": [
+            {
+              "file": "delivery.py",
+              "line": 80,
+              "function": "file_entry",
+              "calls": 5,
+              "cumulative_seconds": 0.016961
+            },
+            {
+              "file": "delivery.py",
+              "line": 143,
+              "function": "verify_delivery_manifest",
+              "calls": 5,
+              "cumulative_seconds": 0.003404
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 233,
+          "function": "render_html",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000119,
+          "cumulative_seconds": 0.019743,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.019743
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 143,
+          "function": "verify_delivery_manifest",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000146,
+          "cumulative_seconds": 0.018123,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 1,
+              "cumulative_seconds": 0.018123
+            }
+          ]
+        },
+        {
+          "file": "loaders.py",
+          "line": 305,
+          "function": "load_source",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.3e-05,
+          "cumulative_seconds": 0.017155,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.017155
+            }
+          ]
+        },
+        {
+          "file": "loaders.py",
+          "line": 218,
+          "function": "load_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.5e-05,
+          "cumulative_seconds": 0.016985,
+          "callers": [
+            {
+              "file": "loaders.py",
+              "line": 305,
+              "function": "load_source",
+              "calls": 1,
+              "cumulative_seconds": 0.016985
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 182,
+          "function": "_prepare_layer",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 9.1e-05,
+          "cumulative_seconds": 0.014852,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.014852
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 217,
+          "function": "inspect_frame",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 5.7e-05,
+          "cumulative_seconds": 0.009873,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.009873
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 84,
+          "function": "_field_summaries",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000227,
+          "cumulative_seconds": 0.007548,
+          "callers": [
+            {
+              "file": "inspect_data.py",
+              "line": 217,
+              "function": "inspect_frame",
+              "calls": 1,
+              "cumulative_seconds": 0.007548
+            }
+          ]
+        },
+        {
+          "file": "loaders.py",
+          "line": 150,
+          "function": "tabular_geometry",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.9e-05,
+          "cumulative_seconds": 0.006726,
+          "callers": [
+            {
+              "file": "loaders.py",
+              "line": 218,
+              "function": "load_geodata",
+              "calls": 1,
+              "cumulative_seconds": 0.006726
+            }
+          ]
+        },
+        {
+          "file": "spec.py",
+          "line": 131,
+          "function": "load_spec",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1.5e-05,
+          "cumulative_seconds": 0.004651,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.004651
+            }
+          ]
+        },
+        {
+          "file": "validate.py",
+          "line": 63,
+          "function": "validate_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000123,
+          "cumulative_seconds": 0.0043,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.0043
+            }
+          ]
+        },
+        {
+          "file": "spec.py",
+          "line": 83,
+          "function": "validate_spec",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.4e-05,
+          "cumulative_seconds": 0.004215,
+          "callers": [
+            {
+              "file": "spec.py",
+              "line": 131,
+              "function": "load_spec",
+              "calls": 1,
+              "cumulative_seconds": 0.004215
+            }
+          ]
+        },
+        {
+          "file": "normalize.py",
+          "line": 123,
+          "function": "normalize_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.9e-05,
+          "cumulative_seconds": 0.004011,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.004011
+            }
+          ]
+        },
+        {
+          "file": "geodataframe.py",
+          "line": 819,
+          "function": "iterfeatures",
+          "calls": 7,
+          "primitive_calls": 7,
+          "self_seconds": 4.6e-05,
+          "cumulative_seconds": 0.002922,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 7,
+              "cumulative_seconds": 0.002922
+            }
+          ]
+        },
+        {
+          "file": "style.py",
+          "line": 71,
+          "function": "resolve_layer_style",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.5e-05,
+          "cumulative_seconds": 0.000601,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.000601
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 49,
+          "function": "_jsonable",
+          "calls": 225,
+          "primitive_calls": 4,
+          "self_seconds": 0.000147,
+          "cumulative_seconds": 0.000393,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 63,
+              "function": "<dictcomp>",
+              "calls": 42,
+              "cumulative_seconds": 0.000327
+            },
+            {
+              "file": "render_html.py",
+              "line": 98,
+              "function": "_coerce_layers",
+              "calls": 3,
+              "cumulative_seconds": 0.000272
+            },
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 0.000122
+            },
+            {
+              "file": "render_html.py",
+              "line": 67,
+              "function": "<listcomp>",
+              "calls": 29,
+              "cumulative_seconds": 8.5e-05
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 115,
+          "function": "infer_field_candidates",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1.9e-05,
+          "cumulative_seconds": 0.000381,
+          "callers": [
+            {
+              "file": "inspect_data.py",
+              "line": 217,
+              "function": "inspect_frame",
+              "calls": 1,
+              "cumulative_seconds": 0.000381
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 98,
+          "function": "_coerce_layers",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1.9e-05,
+          "cumulative_seconds": 0.00038,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 0.00038
+            }
+          ]
+        },
+        {
+          "file": "visual_defaults.py",
+          "line": 289,
+          "function": "resolve_visual_plan",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.5e-05,
+          "cumulative_seconds": 0.000327,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.000327
+            }
+          ]
+        },
+        {
+          "file": "encoder.py",
+          "line": 204,
+          "function": "iterencode",
+          "calls": 15,
+          "primitive_calls": 15,
+          "self_seconds": 0.000235,
+          "cumulative_seconds": 0.000252,
+          "callers": [
+            {
+              "file": "encoder.py",
+              "line": 182,
+              "function": "encode",
+              "calls": 11,
+              "cumulative_seconds": 0.000219
+            },
+            {
+              "file": "__init__.py",
+              "line": 120,
+              "function": "dump",
+              "calls": 4,
+              "cumulative_seconds": 3.3e-05
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 179,
+          "function": "_compact_json",
+          "calls": 22,
+          "primitive_calls": 22,
+          "self_seconds": 1.3e-05,
+          "cumulative_seconds": 0.000246,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 290,
+              "function": "<dictcomp>",
+              "calls": 5,
+              "cumulative_seconds": 8e-05
+            },
+            {
+              "file": "render_html.py",
+              "line": 287,
+              "function": "<dictcomp>",
+              "calls": 4,
+              "cumulative_seconds": 7.5e-05
+            },
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 2,
+              "cumulative_seconds": 6.5e-05
+            },
+            {
+              "file": "render_html.py",
+              "line": 199,
+              "function": "<genexpr>",
+              "calls": 11,
+              "cumulative_seconds": 2.7e-05
+            }
+          ]
+        },
+        {
+          "file": "geo.py",
+          "line": 115,
+          "function": "mapping",
+          "calls": 6,
+          "primitive_calls": 6,
+          "self_seconds": 4e-06,
+          "cumulative_seconds": 0.0001,
+          "callers": [
+            {
+              "file": "geodataframe.py",
+              "line": 819,
+              "function": "iterfeatures",
+              "calls": 6,
+              "cumulative_seconds": 0.0001
+            }
+          ]
+        },
+        {
+          "file": "point.py",
+          "line": 103,
+          "function": "__geo_interface__",
+          "calls": 6,
+          "primitive_calls": 6,
+          "self_seconds": 7e-06,
+          "cumulative_seconds": 9.6e-05,
+          "callers": [
+            {
+              "file": "geo.py",
+              "line": 115,
+              "function": "mapping",
+              "calls": 6,
+              "cumulative_seconds": 9.6e-05
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 74,
+          "function": "_json_value",
+          "calls": 36,
+          "primitive_calls": 36,
+          "self_seconds": 3.2e-05,
+          "cumulative_seconds": 7.2e-05,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 246,
+              "function": "<dictcomp>",
+              "calls": 30,
+              "cumulative_seconds": 6.1e-05
+            },
+            {
+              "file": "map_builder.py",
+              "line": 99,
+              "function": "_display_label",
+              "calls": 6,
+              "cumulative_seconds": 1.1e-05
+            }
+          ]
+        },
+        {
+          "file": "coordinates.py",
+          "line": 93,
+          "function": "get_coordinates",
+          "calls": 7,
+          "primitive_calls": 7,
+          "self_seconds": 9e-06,
+          "cumulative_seconds": 6.5e-05,
+          "callers": [
+            {
+              "file": "validate.py",
+              "line": 63,
+              "function": "validate_geodata",
+              "calls": 1,
+              "cumulative_seconds": 3.6e-05
+            },
+            {
+              "file": "base.py",
+              "line": 220,
+              "function": "coords",
+              "calls": 6,
+              "cumulative_seconds": 2.9e-05
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 186,
+          "function": "copy_unmanaged_files",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2e-06,
+          "cumulative_seconds": 5.6e-05,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 5.6e-05
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 183,
+          "function": "_script_text",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1e-06,
+          "cumulative_seconds": 1.3e-05,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 1.3e-05
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 146,
+          "function": "_simplify_layer",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1e-06,
+          "cumulative_seconds": 1e-06,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 1e-06
+            }
+          ]
+        }
+      ]
+    },
+    "poi-10000": {
+      "total_seconds": 3.936001,
+      "functions": [
+        {
+          "file": "cli.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1e-05,
+          "cumulative_seconds": 3.936895,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 3.936895
+            }
+          ]
+        },
+        {
+          "file": "cli.py",
+          "line": 149,
+          "function": "main",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.1e-05,
+          "cumulative_seconds": 3.909302,
+          "callers": [
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "cumulative_seconds": 3.909302
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 875,
+          "function": "main",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.6e-05,
+          "cumulative_seconds": 2.592189,
+          "callers": [
+            {
+              "file": "cli.py",
+              "line": 149,
+              "function": "main",
+              "calls": 1,
+              "cumulative_seconds": 2.592189
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 670,
+          "function": "build_map",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.011799,
+          "cumulative_seconds": 2.584049,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 875,
+              "function": "main",
+              "calls": 1,
+              "cumulative_seconds": 2.584049
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 382,
+          "function": "_build_map_in_place",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.002392,
+          "cumulative_seconds": 2.444324,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 2.444324
+            }
+          ]
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1002,
+          "function": "_find_and_load",
+          "calls": 892,
+          "primitive_calls": 20,
+          "self_seconds": 0.006808,
+          "cumulative_seconds": 1.38909,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.__import__>",
+              "calls": 4,
+              "cumulative_seconds": 1.34285
+            },
+            {
+              "file": "map_builder.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 12,
+              "cumulative_seconds": 1.305855
+            },
+            {
+              "file": "__init__.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 9,
+              "cumulative_seconds": 1.0494
+            },
+            {
+              "file": "_config.py",
+              "line": 94,
+              "function": "_default_use_pygeos",
+              "calls": 1,
+              "cumulative_seconds": 0.994322
+            },
+            {
+              "file": "_compat.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 8,
+              "cumulative_seconds": 0.992799
+            },
+            {
+              "file": "__init__.py",
+              "line": 3,
+              "function": "<module>",
+              "calls": 10,
+              "cumulative_seconds": 0.574844
+            },
+            {
+              "file": "api.py",
+              "line": 3,
+              "function": "<module>",
+              "calls": 5,
+              "cumulative_seconds": 0.31789
+            },
+            {
+              "file": "arcgis.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 1,
+              "cumulative_seconds": 0.162863
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 182,
+          "function": "_prepare_layer",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.034019,
+          "cumulative_seconds": 1.316357,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 1.316357
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000102,
+          "cumulative_seconds": 1.305975,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 1.305975
+            }
+          ]
+        },
+        {
+          "file": "report.py",
+          "line": 16,
+          "function": "sha256_file",
+          "calls": 9,
+          "primitive_calls": 9,
+          "self_seconds": 0.000724,
+          "cumulative_seconds": 0.586734,
+          "callers": [
+            {
+              "file": "report.py",
+              "line": 44,
+              "function": "output_entry",
+              "calls": 4,
+              "cumulative_seconds": 0.573762
+            },
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 4,
+              "cumulative_seconds": 0.01198
+            },
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.000992
+            }
+          ]
+        },
+        {
+          "file": "geodataframe.py",
+          "line": 819,
+          "function": "iterfeatures",
+          "calls": 10001,
+          "primitive_calls": 10001,
+          "self_seconds": 0.067299,
+          "cumulative_seconds": 0.454776,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 10001,
+              "cumulative_seconds": 0.454776
+            }
+          ]
+        },
+        {
+          "file": "validate.py",
+          "line": 63,
+          "function": "validate_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000507,
+          "cumulative_seconds": 0.446583,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.446583
+            }
+          ]
+        },
+        {
+          "file": "geo.py",
+          "line": 115,
+          "function": "mapping",
+          "calls": 10000,
+          "primitive_calls": 10000,
+          "self_seconds": 0.005695,
+          "cumulative_seconds": 0.225001,
+          "callers": [
+            {
+              "file": "geodataframe.py",
+              "line": 819,
+              "function": "iterfeatures",
+              "calls": 10000,
+              "cumulative_seconds": 0.225001
+            }
+          ]
+        },
+        {
+          "file": "point.py",
+          "line": 103,
+          "function": "__geo_interface__",
+          "calls": 10000,
+          "primitive_calls": 10000,
+          "self_seconds": 0.012549,
+          "cumulative_seconds": 0.219306,
+          "callers": [
+            {
+              "file": "geo.py",
+              "line": 115,
+              "function": "mapping",
+              "calls": 10000,
+              "cumulative_seconds": 0.219306
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 217,
+          "function": "inspect_frame",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000102,
+          "cumulative_seconds": 0.190458,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.190458
+            }
+          ]
+        },
+        {
+          "file": "visual_defaults.py",
+          "line": 289,
+          "function": "resolve_visual_plan",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 3.8e-05,
+          "cumulative_seconds": 0.182971,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.182971
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 233,
+          "function": "render_html",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.005223,
+          "cumulative_seconds": 0.162991,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.162991
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 74,
+          "function": "_json_value",
+          "calls": 50000,
+          "primitive_calls": 50000,
+          "self_seconds": 0.056266,
+          "cumulative_seconds": 0.139003,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 246,
+              "function": "<dictcomp>",
+              "calls": 40000,
+              "cumulative_seconds": 0.112853
+            },
+            {
+              "file": "map_builder.py",
+              "line": 99,
+              "function": "_display_label",
+              "calls": 10000,
+              "cumulative_seconds": 0.02615
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 84,
+          "function": "_field_summaries",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000444,
+          "cumulative_seconds": 0.112033,
+          "callers": [
+            {
+              "file": "inspect_data.py",
+              "line": 217,
+              "function": "inspect_frame",
+              "calls": 1,
+              "cumulative_seconds": 0.112033
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 179,
+          "function": "_compact_json",
+          "calls": 22,
+          "primitive_calls": 22,
+          "self_seconds": 6.8e-05,
+          "cumulative_seconds": 0.079664,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 2,
+              "cumulative_seconds": 0.078914
+            },
+            {
+              "file": "render_html.py",
+              "line": 290,
+              "function": "<dictcomp>",
+              "calls": 5,
+              "cumulative_seconds": 0.000446
+            },
+            {
+              "file": "render_html.py",
+              "line": 287,
+              "function": "<dictcomp>",
+              "calls": 4,
+              "cumulative_seconds": 0.000184
+            },
+            {
+              "file": "render_html.py",
+              "line": 199,
+              "function": "<genexpr>",
+              "calls": 11,
+              "cumulative_seconds": 0.00012
+            }
+          ]
+        },
+        {
+          "file": "encoder.py",
+          "line": 204,
+          "function": "iterencode",
+          "calls": 15,
+          "primitive_calls": 15,
+          "self_seconds": 0.07805,
+          "cumulative_seconds": 0.078079,
+          "callers": [
+            {
+              "file": "encoder.py",
+              "line": 182,
+              "function": "encode",
+              "calls": 11,
+              "cumulative_seconds": 0.078022
+            },
+            {
+              "file": "__init__.py",
+              "line": 120,
+              "function": "dump",
+              "calls": 4,
+              "cumulative_seconds": 5.7e-05
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 747,
+          "function": "verify_dist",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.003274,
+          "cumulative_seconds": 0.072357,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 0.072357
+            }
+          ]
+        },
+        {
+          "file": "coordinates.py",
+          "line": 93,
+          "function": "get_coordinates",
+          "calls": 10003,
+          "primitive_calls": 10003,
+          "self_seconds": 0.011079,
+          "cumulative_seconds": 0.067813,
+          "callers": [
+            {
+              "file": "base.py",
+              "line": 220,
+              "function": "coords",
+              "calls": 10000,
+              "cumulative_seconds": 0.066824
+            },
+            {
+              "file": "validate.py",
+              "line": 63,
+              "function": "validate_geodata",
+              "calls": 3,
+              "cumulative_seconds": 0.000989
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 34,
+          "function": "sha256_file",
+          "calls": 10,
+          "primitive_calls": 10,
+          "self_seconds": 0.000677,
+          "cumulative_seconds": 0.037614,
+          "callers": [
+            {
+              "file": "delivery.py",
+              "line": 80,
+              "function": "file_entry",
+              "calls": 5,
+              "cumulative_seconds": 0.02627
+            },
+            {
+              "file": "delivery.py",
+              "line": 143,
+              "function": "verify_delivery_manifest",
+              "calls": 5,
+              "cumulative_seconds": 0.011344
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 88,
+          "function": "write_delivery_manifest",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 8.1e-05,
+          "cumulative_seconds": 0.037487,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 0.037487
+            }
+          ]
+        },
+        {
+          "file": "loaders.py",
+          "line": 305,
+          "function": "load_source",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 7.9e-05,
+          "cumulative_seconds": 0.036562,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.036562
+            }
+          ]
+        },
+        {
+          "file": "loaders.py",
+          "line": 218,
+          "function": "load_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.2e-05,
+          "cumulative_seconds": 0.036319,
+          "callers": [
+            {
+              "file": "loaders.py",
+              "line": 305,
+              "function": "load_source",
+              "calls": 1,
+              "cumulative_seconds": 0.036319
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 143,
+          "function": "verify_delivery_manifest",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000335,
+          "cumulative_seconds": 0.031826,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 1,
+              "cumulative_seconds": 0.031826
+            }
+          ]
+        },
+        {
+          "file": "cli.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.7e-05,
+          "cumulative_seconds": 0.025627,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 0.025627
+            }
+          ]
+        },
+        {
+          "file": "normalize.py",
+          "line": 123,
+          "function": "normalize_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.001135,
+          "cumulative_seconds": 0.016813,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.016813
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 183,
+          "function": "_script_text",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.5e-05,
+          "cumulative_seconds": 0.008575,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 0.008575
+            }
+          ]
+        },
+        {
+          "file": "loaders.py",
+          "line": 150,
+          "function": "tabular_geometry",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.1e-05,
+          "cumulative_seconds": 0.007556,
+          "callers": [
+            {
+              "file": "loaders.py",
+              "line": 218,
+              "function": "load_geodata",
+              "calls": 1,
+              "cumulative_seconds": 0.007556
+            }
+          ]
+        },
+        {
+          "file": "spec.py",
+          "line": 131,
+          "function": "load_spec",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2e-05,
+          "cumulative_seconds": 0.00542,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.00542
+            }
+          ]
+        },
+        {
+          "file": "spec.py",
+          "line": 83,
+          "function": "validate_spec",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.7e-05,
+          "cumulative_seconds": 0.004786,
+          "callers": [
+            {
+              "file": "spec.py",
+              "line": 131,
+              "function": "load_spec",
+              "calls": 1,
+              "cumulative_seconds": 0.004786
+            }
+          ]
+        },
+        {
+          "file": "style.py",
+          "line": 71,
+          "function": "resolve_layer_style",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 3.3e-05,
+          "cumulative_seconds": 0.00139,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.00139
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 49,
+          "function": "_jsonable",
+          "calls": 192,
+          "primitive_calls": 4,
+          "self_seconds": 0.000237,
+          "cumulative_seconds": 0.000627,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 63,
+              "function": "<dictcomp>",
+              "calls": 39,
+              "cumulative_seconds": 0.000528
+            },
+            {
+              "file": "render_html.py",
+              "line": 98,
+              "function": "_coerce_layers",
+              "calls": 3,
+              "cumulative_seconds": 0.000425
+            },
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 0.000202
+            },
+            {
+              "file": "render_html.py",
+              "line": 67,
+              "function": "<listcomp>",
+              "calls": 19,
+              "cumulative_seconds": 0.000133
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 98,
+          "function": "_coerce_layers",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1.7e-05,
+          "cumulative_seconds": 0.000574,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 0.000574
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 115,
+          "function": "infer_field_candidates",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1.9e-05,
+          "cumulative_seconds": 0.000334,
+          "callers": [
+            {
+              "file": "inspect_data.py",
+              "line": 217,
+              "function": "inspect_frame",
+              "calls": 1,
+              "cumulative_seconds": 0.000334
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 186,
+          "function": "copy_unmanaged_files",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 3e-06,
+          "cumulative_seconds": 0.000147,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 0.000147
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 146,
+          "function": "_simplify_layer",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2e-06,
+          "cumulative_seconds": 2e-06,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 2e-06
+            }
+          ]
+        }
+      ]
+    },
+    "parcel-demo": {
+      "total_seconds": 2.830412,
+      "functions": [
+        {
+          "file": "cli.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1.2e-05,
+          "cumulative_seconds": 2.831363,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 2.831363
+            }
+          ]
+        },
+        {
+          "file": "cli.py",
+          "line": 149,
+          "function": "main",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.3e-05,
+          "cumulative_seconds": 2.799866,
+          "callers": [
+            {
+              "file": "cli.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 1,
+              "cumulative_seconds": 2.799866
+            }
+          ]
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1002,
+          "function": "_find_and_load",
+          "calls": 906,
+          "primitive_calls": 19,
+          "self_seconds": 0.008234,
+          "cumulative_seconds": 1.665257,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.__import__>",
+              "calls": 3,
+              "cumulative_seconds": 1.543053
+            },
+            {
+              "file": "map_builder.py",
+              "line": 2,
+              "function": "<module>",
+              "calls": 12,
+              "cumulative_seconds": 1.501891
+            },
+            {
+              "file": "__init__.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 9,
+              "cumulative_seconds": 1.168949
+            },
+            {
+              "file": "_config.py",
+              "line": 94,
+              "function": "_default_use_pygeos",
+              "calls": 1,
+              "cumulative_seconds": 1.118093
+            },
+            {
+              "file": "_compat.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 8,
+              "cumulative_seconds": 1.116672
+            },
+            {
+              "file": "__init__.py",
+              "line": 3,
+              "function": "<module>",
+              "calls": 10,
+              "cumulative_seconds": 0.648649
+            },
+            {
+              "file": "api.py",
+              "line": 3,
+              "function": "<module>",
+              "calls": 5,
+              "cumulative_seconds": 0.353001
+            },
+            {
+              "file": "arcgis.py",
+              "line": 1,
+              "function": "<module>",
+              "calls": 1,
+              "cumulative_seconds": 0.209188
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000112,
+          "cumulative_seconds": 1.502023,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 1.502023
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 875,
+          "function": "main",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.5e-05,
+          "cumulative_seconds": 1.28725,
+          "callers": [
+            {
+              "file": "cli.py",
+              "line": 149,
+              "function": "main",
+              "calls": 1,
+              "cumulative_seconds": 1.28725
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 670,
+          "function": "build_map",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.00244,
+          "cumulative_seconds": 1.275941,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 875,
+              "function": "main",
+              "calls": 1,
+              "cumulative_seconds": 1.275941
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 382,
+          "function": "_build_map_in_place",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.001182,
+          "cumulative_seconds": 1.170424,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 1.170424
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 182,
+          "function": "_prepare_layer",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.005045,
+          "cumulative_seconds": 0.474143,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.474143
+            }
+          ]
+        },
+        {
+          "file": "geodataframe.py",
+          "line": 819,
+          "function": "iterfeatures",
+          "calls": 1700,
+          "primitive_calls": 1700,
+          "self_seconds": 0.006378,
+          "cumulative_seconds": 0.267393,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1700,
+              "cumulative_seconds": 0.267393
+            }
+          ]
+        },
+        {
+          "file": "geo.py",
+          "line": 115,
+          "function": "mapping",
+          "calls": 1699,
+          "primitive_calls": 1699,
+          "self_seconds": 0.000855,
+          "cumulative_seconds": 0.230976,
+          "callers": [
+            {
+              "file": "geodataframe.py",
+              "line": 819,
+              "function": "iterfeatures",
+              "calls": 1699,
+              "cumulative_seconds": 0.230976
+            }
+          ]
+        },
+        {
+          "file": "polygon.py",
+          "line": 289,
+          "function": "__geo_interface__",
+          "calls": 1697,
+          "primitive_calls": 1697,
+          "self_seconds": 0.011062,
+          "cumulative_seconds": 0.229811,
+          "callers": [
+            {
+              "file": "geo.py",
+              "line": 115,
+              "function": "mapping",
+              "calls": 1697,
+              "cumulative_seconds": 0.229811
+            }
+          ]
+        },
+        {
+          "file": "report.py",
+          "line": 16,
+          "function": "sha256_file",
+          "calls": 9,
+          "primitive_calls": 9,
+          "self_seconds": 0.000379,
+          "cumulative_seconds": 0.219736,
+          "callers": [
+            {
+              "file": "report.py",
+              "line": 44,
+              "function": "output_entry",
+              "calls": 4,
+              "cumulative_seconds": 0.211274
+            },
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 4,
+              "cumulative_seconds": 0.006481
+            },
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.001981
+            }
+          ]
+        },
+        {
+          "file": "loaders.py",
+          "line": 305,
+          "function": "load_source",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2.5e-05,
+          "cumulative_seconds": 0.16872,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.16872
+            }
+          ]
+        },
+        {
+          "file": "loaders.py",
+          "line": 218,
+          "function": "load_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 3.2e-05,
+          "cumulative_seconds": 0.168392,
+          "callers": [
+            {
+              "file": "loaders.py",
+              "line": 305,
+              "function": "load_source",
+              "calls": 1,
+              "cumulative_seconds": 0.168392
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 217,
+          "function": "inspect_frame",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000116,
+          "cumulative_seconds": 0.115267,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.115267
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 84,
+          "function": "_field_summaries",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.001298,
+          "cumulative_seconds": 0.092466,
+          "callers": [
+            {
+              "file": "inspect_data.py",
+              "line": 217,
+              "function": "inspect_frame",
+              "calls": 1,
+              "cumulative_seconds": 0.092466
+            }
+          ]
+        },
+        {
+          "file": "validate.py",
+          "line": 63,
+          "function": "validate_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000334,
+          "cumulative_seconds": 0.07395,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.07395
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 747,
+          "function": "verify_dist",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.004442,
+          "cumulative_seconds": 0.065064,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 0.065064
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 233,
+          "function": "render_html",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.001449,
+          "cumulative_seconds": 0.063099,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.063099
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 74,
+          "function": "_json_value",
+          "calls": 23786,
+          "primitive_calls": 23786,
+          "self_seconds": 0.02237,
+          "cumulative_seconds": 0.052048,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 246,
+              "function": "<dictcomp>",
+              "calls": 22087,
+              "cumulative_seconds": 0.048611
+            },
+            {
+              "file": "map_builder.py",
+              "line": 99,
+              "function": "_display_label",
+              "calls": 1699,
+              "cumulative_seconds": 0.003437
+            }
+          ]
+        },
+        {
+          "file": "visual_defaults.py",
+          "line": 289,
+          "function": "resolve_visual_plan",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4e-05,
+          "cumulative_seconds": 0.042864,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.042864
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 143,
+          "function": "verify_delivery_manifest",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.000431,
+          "cumulative_seconds": 0.036916,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 747,
+              "function": "verify_dist",
+              "calls": 1,
+              "cumulative_seconds": 0.036916
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 34,
+          "function": "sha256_file",
+          "calls": 10,
+          "primitive_calls": 10,
+          "self_seconds": 0.000477,
+          "cumulative_seconds": 0.034751,
+          "callers": [
+            {
+              "file": "delivery.py",
+              "line": 80,
+              "function": "file_entry",
+              "calls": 5,
+              "cumulative_seconds": 0.023114
+            },
+            {
+              "file": "delivery.py",
+              "line": 143,
+              "function": "verify_delivery_manifest",
+              "calls": 5,
+              "cumulative_seconds": 0.011638
+            }
+          ]
+        },
+        {
+          "file": "cli.py",
+          "line": 2,
+          "function": "<module>",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 3e-05,
+          "cumulative_seconds": 0.02897,
+          "callers": [
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method builtins.exec>",
+              "calls": 1,
+              "cumulative_seconds": 0.02897
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 88,
+          "function": "write_delivery_manifest",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 5.3e-05,
+          "cumulative_seconds": 0.028233,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 0.028233
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 179,
+          "function": "_compact_json",
+          "calls": 22,
+          "primitive_calls": 22,
+          "self_seconds": 3.7e-05,
+          "cumulative_seconds": 0.025324,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 2,
+              "cumulative_seconds": 0.024971
+            },
+            {
+              "file": "render_html.py",
+              "line": 290,
+              "function": "<dictcomp>",
+              "calls": 5,
+              "cumulative_seconds": 0.00016
+            },
+            {
+              "file": "render_html.py",
+              "line": 287,
+              "function": "<dictcomp>",
+              "calls": 4,
+              "cumulative_seconds": 0.000146
+            },
+            {
+              "file": "render_html.py",
+              "line": 199,
+              "function": "<genexpr>",
+              "calls": 11,
+              "cumulative_seconds": 4.7e-05
+            }
+          ]
+        },
+        {
+          "file": "coordinates.py",
+          "line": 93,
+          "function": "get_coordinates",
+          "calls": 5096,
+          "primitive_calls": 5096,
+          "self_seconds": 0.004207,
+          "cumulative_seconds": 0.024318,
+          "callers": [
+            {
+              "file": "base.py",
+              "line": 220,
+              "function": "coords",
+              "calls": 5095,
+              "cumulative_seconds": 0.023851
+            },
+            {
+              "file": "validate.py",
+              "line": 63,
+              "function": "validate_geodata",
+              "calls": 1,
+              "cumulative_seconds": 0.000468
+            }
+          ]
+        },
+        {
+          "file": "encoder.py",
+          "line": 204,
+          "function": "iterencode",
+          "calls": 15,
+          "primitive_calls": 15,
+          "self_seconds": 0.024261,
+          "cumulative_seconds": 0.024282,
+          "callers": [
+            {
+              "file": "encoder.py",
+              "line": 182,
+              "function": "encode",
+              "calls": 11,
+              "cumulative_seconds": 0.024242
+            },
+            {
+              "file": "__init__.py",
+              "line": 120,
+              "function": "dump",
+              "calls": 4,
+              "cumulative_seconds": 4e-05
+            }
+          ]
+        },
+        {
+          "file": "normalize.py",
+          "line": 123,
+          "function": "normalize_geodata",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.00038,
+          "cumulative_seconds": 0.01777,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.01777
+            }
+          ]
+        },
+        {
+          "file": "spec.py",
+          "line": 131,
+          "function": "load_spec",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1.9e-05,
+          "cumulative_seconds": 0.007264,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 382,
+              "function": "_build_map_in_place",
+              "calls": 1,
+              "cumulative_seconds": 0.007264
+            }
+          ]
+        },
+        {
+          "file": "spec.py",
+          "line": 83,
+          "function": "validate_spec",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 3.2e-05,
+          "cumulative_seconds": 0.006633,
+          "callers": [
+            {
+              "file": "spec.py",
+              "line": 131,
+              "function": "load_spec",
+              "calls": 1,
+              "cumulative_seconds": 0.006633
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 183,
+          "function": "_script_text",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 6e-06,
+          "cumulative_seconds": 0.001816,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 0.001816
+            }
+          ]
+        },
+        {
+          "file": "style.py",
+          "line": 71,
+          "function": "resolve_layer_style",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 4.4e-05,
+          "cumulative_seconds": 0.001343,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 0.001343
+            }
+          ]
+        },
+        {
+          "file": "inspect_data.py",
+          "line": 115,
+          "function": "infer_field_candidates",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 3.5e-05,
+          "cumulative_seconds": 0.001041,
+          "callers": [
+            {
+              "file": "inspect_data.py",
+              "line": 217,
+              "function": "inspect_frame",
+              "calls": 1,
+              "cumulative_seconds": 0.001041
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 49,
+          "function": "_jsonable",
+          "calls": 287,
+          "primitive_calls": 4,
+          "self_seconds": 0.000188,
+          "cumulative_seconds": 0.000532,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 63,
+              "function": "<dictcomp>",
+              "calls": 43,
+              "cumulative_seconds": 0.000457
+            },
+            {
+              "file": "render_html.py",
+              "line": 98,
+              "function": "_coerce_layers",
+              "calls": 3,
+              "cumulative_seconds": 0.000339
+            },
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 0.000193
+            },
+            {
+              "file": "render_html.py",
+              "line": 67,
+              "function": "<listcomp>",
+              "calls": 45,
+              "cumulative_seconds": 0.000141
+            }
+          ]
+        },
+        {
+          "file": "render_html.py",
+          "line": 98,
+          "function": "_coerce_layers",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 1.5e-05,
+          "cumulative_seconds": 0.000493,
+          "callers": [
+            {
+              "file": "render_html.py",
+              "line": 233,
+              "function": "render_html",
+              "calls": 1,
+              "cumulative_seconds": 0.000493
+            }
+          ]
+        },
+        {
+          "file": "delivery.py",
+          "line": 186,
+          "function": "copy_unmanaged_files",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2e-06,
+          "cumulative_seconds": 6.6e-05,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 670,
+              "function": "build_map",
+              "calls": 1,
+              "cumulative_seconds": 6.6e-05
+            }
+          ]
+        },
+        {
+          "file": "map_builder.py",
+          "line": 146,
+          "function": "_simplify_layer",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 2e-06,
+          "cumulative_seconds": 2e-06,
+          "callers": [
+            {
+              "file": "map_builder.py",
+              "line": 182,
+              "function": "_prepare_layer",
+              "calls": 1,
+              "cumulative_seconds": 2e-06
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "profile_callers": "Up to eight callers per function, ordered by cumulative time; row totals retain all calls."
+}

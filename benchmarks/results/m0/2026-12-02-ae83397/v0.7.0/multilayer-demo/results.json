@@ -1,0 +1,334 @@
+{
+  "case": "multilayer-demo",
+  "inputs": [
+    {
+      "layer": "neighborhoods",
+      "file": "neighborhoods.geojson",
+      "bytes": 30519,
+      "sha256": "cc86be00d04febd05e45187d64bbd8c269fd606109fc0333f6cc4b1bca1c270f",
+      "features": 4
+    },
+    {
+      "layer": "bike_routes",
+      "file": "bike_routes.geojson",
+      "bytes": 56503,
+      "sha256": "76fe7a96e6d1b7550434c1c811a39d431505cecd9394200f1166596587779c85",
+      "features": 36
+    },
+    {
+      "layer": "subway_stations",
+      "file": "subway_stations.geojson",
+      "bytes": 4264,
+      "sha256": "b33e880e00572f10ce848c56f535284dac0b844f6da433dbfbee4b6694c7e0ce",
+      "features": 16
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "inspect": {
+        "seconds": 1.914634,
+        "exit": 0,
+        "log": "r01-inspect.log",
+        "log_bytes": 13225,
+        "peak_sampled_rss_bytes": 104964096,
+        "inspection_file_bytes": 11781,
+        "normalized_summary_utf8_bytes": 928,
+        "normalized_json_stdout_utf8_bytes": 11781,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 2.619299,
+        "exit": 0,
+        "log": "r01-build.log",
+        "log_bytes": 324,
+        "peak_sampled_rss_bytes": 110002176
+      },
+      "delivery": {
+        "expected_features": 56,
+        "observed_features": 56,
+        "expected_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "observed_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "count_matches": true,
+        "html_bytes": 426020,
+        "warnings": [],
+        "performance": {
+          "feature_count": 56,
+          "vertex_count": 1737,
+          "geojson_bytes": 82359,
+          "html_bytes": 426020,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 1.737338,
+        "exit": 0,
+        "log": "r01-verify.log",
+        "log_bytes": 325,
+        "peak_sampled_rss_bytes": 91832320
+      },
+      "title_edit": {
+        "seconds": 3.294623,
+        "exit": 0,
+        "log": "r01-title-edit.log",
+        "log_bytes": 324,
+        "peak_sampled_rss_bytes": 110370816
+      },
+      "edited_delivery": {
+        "expected_features": 56,
+        "observed_features": 56,
+        "expected_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "observed_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "count_matches": true,
+        "html_bytes": 426056,
+        "warnings": [],
+        "performance": {
+          "feature_count": 56,
+          "vertex_count": 1737,
+          "geojson_bytes": 82359,
+          "html_bytes": 426056,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.752978,
+        "exit": 0,
+        "log": "r01-verify-edit.log",
+        "log_bytes": 325,
+        "peak_sampled_rss_bytes": 92442624
+      },
+      "pass": true
+    },
+    {
+      "repeat": 2,
+      "inspect": {
+        "seconds": 1.936903,
+        "exit": 0,
+        "log": "r02-inspect.log",
+        "log_bytes": 13225,
+        "peak_sampled_rss_bytes": 104894464,
+        "inspection_file_bytes": 11781,
+        "normalized_summary_utf8_bytes": 928,
+        "normalized_json_stdout_utf8_bytes": 11781,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 2.474296,
+        "exit": 0,
+        "log": "r02-build.log",
+        "log_bytes": 324,
+        "peak_sampled_rss_bytes": 110772224
+      },
+      "delivery": {
+        "expected_features": 56,
+        "observed_features": 56,
+        "expected_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "observed_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "count_matches": true,
+        "html_bytes": 426020,
+        "warnings": [],
+        "performance": {
+          "feature_count": 56,
+          "vertex_count": 1737,
+          "geojson_bytes": 82359,
+          "html_bytes": 426020,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 1.94818,
+        "exit": 0,
+        "log": "r02-verify.log",
+        "log_bytes": 325,
+        "peak_sampled_rss_bytes": 91525120
+      },
+      "title_edit": {
+        "seconds": 2.436983,
+        "exit": 0,
+        "log": "r02-title-edit.log",
+        "log_bytes": 324,
+        "peak_sampled_rss_bytes": 109940736
+      },
+      "edited_delivery": {
+        "expected_features": 56,
+        "observed_features": 56,
+        "expected_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "observed_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "count_matches": true,
+        "html_bytes": 426056,
+        "warnings": [],
+        "performance": {
+          "feature_count": 56,
+          "vertex_count": 1737,
+          "geojson_bytes": 82359,
+          "html_bytes": 426056,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.600893,
+        "exit": 0,
+        "log": "r02-verify-edit.log",
+        "log_bytes": 325,
+        "peak_sampled_rss_bytes": 91410432
+      },
+      "pass": true
+    },
+    {
+      "repeat": 3,
+      "inspect": {
+        "seconds": 1.641564,
+        "exit": 0,
+        "log": "r03-inspect.log",
+        "log_bytes": 13225,
+        "peak_sampled_rss_bytes": 104910848,
+        "inspection_file_bytes": 11781,
+        "normalized_summary_utf8_bytes": 928,
+        "normalized_json_stdout_utf8_bytes": 11781,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 2.040817,
+        "exit": 0,
+        "log": "r03-build.log",
+        "log_bytes": 324,
+        "peak_sampled_rss_bytes": 110563328
+      },
+      "delivery": {
+        "expected_features": 56,
+        "observed_features": 56,
+        "expected_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "observed_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "count_matches": true,
+        "html_bytes": 426020,
+        "warnings": [],
+        "performance": {
+          "feature_count": 56,
+          "vertex_count": 1737,
+          "geojson_bytes": 82359,
+          "html_bytes": 426020,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 1.722519,
+        "exit": 0,
+        "log": "r03-verify.log",
+        "log_bytes": 325,
+        "peak_sampled_rss_bytes": 90861568
+      },
+      "title_edit": {
+        "seconds": 2.441751,
+        "exit": 0,
+        "log": "r03-title-edit.log",
+        "log_bytes": 324,
+        "peak_sampled_rss_bytes": 112668672
+      },
+      "edited_delivery": {
+        "expected_features": 56,
+        "observed_features": 56,
+        "expected_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "observed_by_layer": {
+          "neighborhoods": 4,
+          "bike_routes": 36,
+          "subway_stations": 16
+        },
+        "count_matches": true,
+        "html_bytes": 426056,
+        "warnings": [],
+        "performance": {
+          "feature_count": 56,
+          "vertex_count": 1737,
+          "geojson_bytes": 82359,
+          "html_bytes": 426056,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.829118,
+        "exit": 0,
+        "log": "r03-verify-edit.log",
+        "log_bytes": 325,
+        "peak_sampled_rss_bytes": 91058176
+      },
+      "pass": true
+    }
+  ],
+  "medians": {
+    "inspect": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 1.914634
+    },
+    "build": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 2.474296
+    },
+    "verify": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 1.737338
+    },
+    "title_edit": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 2.441751
+    },
+    "verify_edit": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 1.752978
+    }
+  },
+  "native_artifacts_last_run": {
+    "build_report.json": 16417,
+    "delivery_manifest.json": 974,
+    "inspection.json": 10736,
+    "map_spec.json": 3886
+  }
+}

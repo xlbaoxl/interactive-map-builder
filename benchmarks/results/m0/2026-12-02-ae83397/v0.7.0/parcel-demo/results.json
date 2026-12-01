@@ -1,0 +1,339 @@
+{
+  "case": "parcel-demo",
+  "inputs": [
+    {
+      "layer": "parcels",
+      "file": "parcels.geojson",
+      "bytes": 1215321,
+      "sha256": "9fce0af6f7f8abc53702532f6482423d040b35807c056f993bc44e5439047b0f",
+      "features": 1699
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "inspect": {
+        "seconds": 2.295209,
+        "exit": 0,
+        "log": "r01-inspect.log",
+        "log_bytes": 10173,
+        "peak_sampled_rss_bytes": 108023808,
+        "inspection_file_bytes": 9331,
+        "normalized_summary_utf8_bytes": 466,
+        "normalized_json_stdout_utf8_bytes": 9331,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 4.013308,
+        "exit": 0,
+        "log": "r01-build.log",
+        "log_bytes": 320,
+        "peak_sampled_rss_bytes": 128892928
+      },
+      "delivery": {
+        "expected_features": 1699,
+        "observed_features": 1699,
+        "expected_by_layer": {
+          "parcels": 1699
+        },
+        "observed_by_layer": {
+          "parcels": 1699
+        },
+        "count_matches": true,
+        "html_bytes": 2168274,
+        "warnings": [
+          "parcels field 'building_area_sqft' contains 95 null display value(s).",
+          "parcels field 'built_far' contains 95 null display value(s).",
+          "parcels field 'floors' contains 99 null display value(s).",
+          "parcels field 'lot_area_sqft' contains 3 null display value(s).",
+          "parcels field 'year_built' contains 90 null display value(s)."
+        ],
+        "performance": {
+          "feature_count": 1699,
+          "vertex_count": 11809,
+          "geojson_bytes": 1167801,
+          "html_bytes": 2168274,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 2.135094,
+        "exit": 0,
+        "log": "r01-verify.log",
+        "log_bytes": 317,
+        "peak_sampled_rss_bytes": 92069888
+      },
+      "title_edit": {
+        "seconds": 5.075919,
+        "exit": 0,
+        "log": "r01-title-edit.log",
+        "log_bytes": 320,
+        "peak_sampled_rss_bytes": 128274432
+      },
+      "edited_delivery": {
+        "expected_features": 1699,
+        "observed_features": 1699,
+        "expected_by_layer": {
+          "parcels": 1699
+        },
+        "observed_by_layer": {
+          "parcels": 1699
+        },
+        "count_matches": true,
+        "html_bytes": 2168310,
+        "warnings": [
+          "parcels field 'building_area_sqft' contains 95 null display value(s).",
+          "parcels field 'built_far' contains 95 null display value(s).",
+          "parcels field 'floors' contains 99 null display value(s).",
+          "parcels field 'lot_area_sqft' contains 3 null display value(s).",
+          "parcels field 'year_built' contains 90 null display value(s)."
+        ],
+        "performance": {
+          "feature_count": 1699,
+          "vertex_count": 11809,
+          "geojson_bytes": 1167801,
+          "html_bytes": 2168310,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.975183,
+        "exit": 0,
+        "log": "r01-verify-edit.log",
+        "log_bytes": 317,
+        "peak_sampled_rss_bytes": 90955776
+      },
+      "pass": true
+    },
+    {
+      "repeat": 2,
+      "inspect": {
+        "seconds": 2.064566,
+        "exit": 0,
+        "log": "r02-inspect.log",
+        "log_bytes": 10173,
+        "peak_sampled_rss_bytes": 107720704,
+        "inspection_file_bytes": 9331,
+        "normalized_summary_utf8_bytes": 466,
+        "normalized_json_stdout_utf8_bytes": 9331,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 3.720106,
+        "exit": 0,
+        "log": "r02-build.log",
+        "log_bytes": 320,
+        "peak_sampled_rss_bytes": 130183168
+      },
+      "delivery": {
+        "expected_features": 1699,
+        "observed_features": 1699,
+        "expected_by_layer": {
+          "parcels": 1699
+        },
+        "observed_by_layer": {
+          "parcels": 1699
+        },
+        "count_matches": true,
+        "html_bytes": 2168274,
+        "warnings": [
+          "parcels field 'building_area_sqft' contains 95 null display value(s).",
+          "parcels field 'built_far' contains 95 null display value(s).",
+          "parcels field 'floors' contains 99 null display value(s).",
+          "parcels field 'lot_area_sqft' contains 3 null display value(s).",
+          "parcels field 'year_built' contains 90 null display value(s)."
+        ],
+        "performance": {
+          "feature_count": 1699,
+          "vertex_count": 11809,
+          "geojson_bytes": 1167801,
+          "html_bytes": 2168274,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 1.677383,
+        "exit": 0,
+        "log": "r02-verify.log",
+        "log_bytes": 317,
+        "peak_sampled_rss_bytes": 95539200
+      },
+      "title_edit": {
+        "seconds": 3.722936,
+        "exit": 0,
+        "log": "r02-title-edit.log",
+        "log_bytes": 320,
+        "peak_sampled_rss_bytes": 129130496
+      },
+      "edited_delivery": {
+        "expected_features": 1699,
+        "observed_features": 1699,
+        "expected_by_layer": {
+          "parcels": 1699
+        },
+        "observed_by_layer": {
+          "parcels": 1699
+        },
+        "count_matches": true,
+        "html_bytes": 2168310,
+        "warnings": [
+          "parcels field 'building_area_sqft' contains 95 null display value(s).",
+          "parcels field 'built_far' contains 95 null display value(s).",
+          "parcels field 'floors' contains 99 null display value(s).",
+          "parcels field 'lot_area_sqft' contains 3 null display value(s).",
+          "parcels field 'year_built' contains 90 null display value(s)."
+        ],
+        "performance": {
+          "feature_count": 1699,
+          "vertex_count": 11809,
+          "geojson_bytes": 1167801,
+          "html_bytes": 2168310,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.703698,
+        "exit": 0,
+        "log": "r02-verify-edit.log",
+        "log_bytes": 317,
+        "peak_sampled_rss_bytes": 91271168
+      },
+      "pass": true
+    },
+    {
+      "repeat": 3,
+      "inspect": {
+        "seconds": 1.661953,
+        "exit": 0,
+        "log": "r03-inspect.log",
+        "log_bytes": 10173,
+        "peak_sampled_rss_bytes": 107937792,
+        "inspection_file_bytes": 9331,
+        "normalized_summary_utf8_bytes": 466,
+        "normalized_json_stdout_utf8_bytes": 9331,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 2.986821,
+        "exit": 0,
+        "log": "r03-build.log",
+        "log_bytes": 320,
+        "peak_sampled_rss_bytes": 128700416
+      },
+      "delivery": {
+        "expected_features": 1699,
+        "observed_features": 1699,
+        "expected_by_layer": {
+          "parcels": 1699
+        },
+        "observed_by_layer": {
+          "parcels": 1699
+        },
+        "count_matches": true,
+        "html_bytes": 2168274,
+        "warnings": [
+          "parcels field 'building_area_sqft' contains 95 null display value(s).",
+          "parcels field 'built_far' contains 95 null display value(s).",
+          "parcels field 'floors' contains 99 null display value(s).",
+          "parcels field 'lot_area_sqft' contains 3 null display value(s).",
+          "parcels field 'year_built' contains 90 null display value(s)."
+        ],
+        "performance": {
+          "feature_count": 1699,
+          "vertex_count": 11809,
+          "geojson_bytes": 1167801,
+          "html_bytes": 2168274,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify": {
+        "seconds": 1.54023,
+        "exit": 0,
+        "log": "r03-verify.log",
+        "log_bytes": 317,
+        "peak_sampled_rss_bytes": 90927104
+      },
+      "title_edit": {
+        "seconds": 2.870711,
+        "exit": 0,
+        "log": "r03-title-edit.log",
+        "log_bytes": 320,
+        "peak_sampled_rss_bytes": 132550656
+      },
+      "edited_delivery": {
+        "expected_features": 1699,
+        "observed_features": 1699,
+        "expected_by_layer": {
+          "parcels": 1699
+        },
+        "observed_by_layer": {
+          "parcels": 1699
+        },
+        "count_matches": true,
+        "html_bytes": 2168310,
+        "warnings": [
+          "parcels field 'building_area_sqft' contains 95 null display value(s).",
+          "parcels field 'built_far' contains 95 null display value(s).",
+          "parcels field 'floors' contains 99 null display value(s).",
+          "parcels field 'lot_area_sqft' contains 3 null display value(s).",
+          "parcels field 'year_built' contains 90 null display value(s)."
+        ],
+        "performance": {
+          "feature_count": 1699,
+          "vertex_count": 11809,
+          "geojson_bytes": 1167801,
+          "html_bytes": 2168310,
+          "simplification_recommendation": "none"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.668392,
+        "exit": 0,
+        "log": "r03-verify-edit.log",
+        "log_bytes": 317,
+        "peak_sampled_rss_bytes": 95354880
+      },
+      "pass": true
+    }
+  ],
+  "medians": {
+    "inspect": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 2.064566
+    },
+    "build": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 3.720106
+    },
+    "verify": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 1.677383
+    },
+    "title_edit": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 3.722936
+    },
+    "verify_edit": {
+      "successful": 3,
+      "attempted": 3,
+      "median_seconds": 1.703698
+    }
+  },
+  "profile": {
+    "seconds": 6.451257,
+    "exit": 0,
+    "log": "profile-build.log",
+    "log_bytes": 324,
+    "peak_sampled_rss_bytes": 136392704
+  },
+  "native_artifacts_last_run": {
+    "build_report.json": 8442,
+    "delivery_manifest.json": 973,
+    "inspection.json": 8999,
+    "map_spec.json": 3464
+  }
+}

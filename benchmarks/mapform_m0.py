@@ -21,6 +21,11 @@ import time
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
+try:
+    import psutil
+except ImportError:
+    psutil = None
+
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "dfad6449485a8f2bb02386e37d6085029ceb303d"
 CLI = ROOT / "scripts" / "cli.py"
@@ -35,8 +40,9 @@ CASES = {
     "buildings-1000": ("polygon", 1000),
     "buildings-10000": ("polygon", 10000),
 }
-STANDARD = ("csv-demo", "multilayer-demo", "parcel-demo", "poi-10000", "buildings-1000")
+STANDARD = ("csv-demo", "multilayer-demo", "parcel-demo", "poi-1000", "poi-10000", "buildings-1000")
 STRESS = ("poi-50000", "poi-100000", "buildings-10000")
+RSS_INTERVAL = 0.05
 
 
 def write_json(path, obj):
@@ -166,16 +172,43 @@ def command(args, log, timeout, profile=None):
     env = dict(os.environ)
     env["PYTHONIOENCODING"] = "utf-8"
     env["IMB_DISABLE_AUTO_UPDATE"] = "1"
-    start = time.perf_counter()
-    status = None
+    peak_rss = None
+    timed_out = False
     with log.open("wb") as f:
-        try:
-            status = subprocess.run(cmd, cwd=ROOT, env=env, stdout=f,
-                                    stderr=subprocess.STDOUT, timeout=timeout).returncode
-        except subprocess.TimeoutExpired:
-            status = "timeout"
+        start = time.perf_counter()
+        with subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=f, stderr=subprocess.STDOUT) as process:
+            try:
+                monitor = psutil.Process(process.pid) if psutil else None
+            except psutil.Error:
+                monitor = None
+            deadline = start + timeout
+            next_sample = start
+            while process.poll() is None:
+                now = time.perf_counter()
+                if now >= deadline:
+                    timed_out = True
+                    process.kill()
+                    process.wait()
+                    break
+                if monitor is not None and now >= next_sample:
+                    try:
+                        rss = monitor.memory_info().rss
+                        for child in monitor.children(recursive=True):
+                            try:
+                                rss += child.memory_info().rss
+                            except psutil.Error:
+                                continue
+                        peak_rss = max(peak_rss or 0, rss)
+                    except psutil.Error:
+                        pass
+                    next_sample = now + RSS_INTERVAL
+                try:
+                    process.wait(timeout=min(deadline, next_sample if monitor else deadline) - now)
+                except subprocess.TimeoutExpired:
+                    continue
+            status = "timeout" if timed_out else process.returncode
     return {"seconds": round(time.perf_counter()-start, 6), "exit": status,
-            "log": log.name, "log_bytes": log.stat().st_size}
+            "log": log.name, "log_bytes": log.stat().st_size, "peak_sampled_rss_bytes": peak_rss}
 
 
 def inspect_args(spec_path, dest):
@@ -192,12 +225,30 @@ def inspect_args(spec_path, dest):
     return args
 
 
-def inspect_delivery(dist, expected):
+def inspect_delivery(dist, inputs):
     report = read_json(dist / "build_report.json")
+    expected_layers = {item["layer"]: item["features"] for item in inputs}
+    observed_layers = {layer["id"]: layer["rendered_count"] for layer in report["layers"]}
+    expected = sum(expected_layers.values())
     observed = report["performance"]["feature_count"]
     return {"expected_features": expected, "observed_features": observed,
-            "count_matches": expected == observed, "html_bytes": (dist / "map.html").stat().st_size,
+            "expected_by_layer": expected_layers, "observed_by_layer": observed_layers,
+            "count_matches": expected == observed and expected_layers == observed_layers,
+            "html_bytes": (dist / "map.html").stat().st_size,
             "warnings": report.get("warnings", []), "performance": report["performance"]}
+
+
+def inspect_output(inspection_path, log_path):
+    log = log_path.read_text(encoding="utf-8")
+    summary, separator, details = log.partition("\n\n{")
+    try:
+        duplicated = bool(separator) and json.loads("{" + details) == read_json(inspection_path)
+    except json.JSONDecodeError:
+        duplicated = False
+    return {"inspection_file_bytes": inspection_path.stat().st_size,
+            "normalized_summary_utf8_bytes": len(summary.encode("utf-8")) if duplicated else None,
+            "normalized_json_stdout_utf8_bytes": len(("{" + details).encode("utf-8")) if duplicated else None,
+            "stdout_json_matches_file": duplicated}
 
 
 def medians(rows):
@@ -214,7 +265,6 @@ def run_case(case, out, repeat, timeout, profile):
     folder = out / case
     folder.mkdir()
     spec, edit, inputs = fixture(case, folder / "project")
-    expected = sum(x["features"] for x in inputs)
     rows = []
     data = {"case": case, "inputs": inputs, "runs": rows}
     result_path = folder / "results.json"
@@ -225,17 +275,20 @@ def run_case(case, out, repeat, timeout, profile):
         dist = folder / f"dist-{prefix}"
         row = {"repeat": i}
         rows.append(row)
-        row["inspect"] = command(inspect_args(spec, folder / f"{prefix}-inspection.json"),
-                                 folder / f"{prefix}-inspect.log", timeout)
+        inspection = folder / f"{prefix}-inspection.json"
+        inspect_log = folder / f"{prefix}-inspect.log"
+        row["inspect"] = command(inspect_args(spec, inspection), inspect_log, timeout)
+        if row["inspect"]["exit"] == 0:
+            row["inspect"].update(inspect_output(inspection, inspect_log))
         row["build"] = command(["build", "--spec", spec, "--out", dist],
                                folder / f"{prefix}-build.log", timeout)
         if row["build"]["exit"] == 0:
-            row["delivery"] = inspect_delivery(dist, expected)
+            row["delivery"] = inspect_delivery(dist, inputs)
             row["verify"] = command(["verify", "--dist", dist], folder / f"{prefix}-verify.log", timeout)
             row["title_edit"] = command(["build", "--spec", edit, "--out", dist],
                                         folder / f"{prefix}-title-edit.log", timeout)
             if row["title_edit"]["exit"] == 0:
-                row["edited_delivery"] = inspect_delivery(dist, expected)
+                row["edited_delivery"] = inspect_delivery(dist, inputs)
                 row["verify_edit"] = command(["verify", "--dist", dist],
                                               folder / f"{prefix}-verify-edit.log", timeout)
         required = ("inspect", "build", "verify", "title_edit", "verify_edit")
@@ -286,7 +339,9 @@ def main():
                 "cases": args.cases, "repeat": args.repeat, "timeout": args.timeout,
                 "network_basemap": False, "static_figures": False,
                 "method": "fresh subprocess per command; filesystem cache not cleared; title-only edit uses same dist",
-                "limitations": ["No browser timing or process RSS in this script.",
+                "rss_sample_interval_seconds": RSS_INTERVAL if psutil else None,
+                "rss_method": "Maximum sampled sum of root and recursive descendants' RSS (Windows working set); shared pages may be counted twice.",
+                "limitations": ["RSS can miss peaks between samples; unavailable samples are null.",
                                 "Profile timings are separate and excluded from benchmark medians.",
                                 "Tool output bytes are not Agent token counts."]}
     write_json(out / "environment.json", metadata)

@@ -1,0 +1,136 @@
+{
+  "case": "poi-50000",
+  "inputs": [
+    {
+      "layer": "points",
+      "file": "facilities.csv",
+      "bytes": 2995583,
+      "sha256": "46aa75559f816876b1372009a751d8f8ad639f1e4a2e483fa810fd4f920e46e8",
+      "features": 50000
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "inspect": {
+        "seconds": 1.593832,
+        "exit": 0,
+        "log": "r01-inspect.log",
+        "log_bytes": 4887,
+        "peak_sampled_rss_bytes": 104476672,
+        "inspection_file_bytes": 4197,
+        "normalized_summary_utf8_bytes": 499,
+        "normalized_json_stdout_utf8_bytes": 4197,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 9.743837,
+        "exit": 0,
+        "log": "r01-build.log",
+        "log_bytes": 319,
+        "peak_sampled_rss_bytes": 296198144
+      },
+      "delivery": {
+        "expected_features": 50000,
+        "observed_features": 50000,
+        "expected_by_layer": {
+          "points": 50000
+        },
+        "observed_by_layer": {
+          "points": 50000
+        },
+        "count_matches": true,
+        "html_bytes": 11975955,
+        "warnings": [
+          "points may benefit from 'medium' simplification.",
+          "map.html is 11.4 MiB; browser startup may be slow."
+        ],
+        "performance": {
+          "feature_count": 50000,
+          "vertex_count": 50000,
+          "geojson_bytes": 11639231,
+          "html_bytes": 11975955,
+          "simplification_recommendation": "medium"
+        }
+      },
+      "verify": {
+        "seconds": 1.514776,
+        "exit": 0,
+        "log": "r01-verify.log",
+        "log_bytes": 315,
+        "peak_sampled_rss_bytes": 119930880
+      },
+      "title_edit": {
+        "seconds": 8.257691,
+        "exit": 0,
+        "log": "r01-title-edit.log",
+        "log_bytes": 319,
+        "peak_sampled_rss_bytes": 282447872
+      },
+      "edited_delivery": {
+        "expected_features": 50000,
+        "observed_features": 50000,
+        "expected_by_layer": {
+          "points": 50000
+        },
+        "observed_by_layer": {
+          "points": 50000
+        },
+        "count_matches": true,
+        "html_bytes": 11975991,
+        "warnings": [
+          "points may benefit from 'medium' simplification.",
+          "map.html is 11.4 MiB; browser startup may be slow."
+        ],
+        "performance": {
+          "feature_count": 50000,
+          "vertex_count": 50000,
+          "geojson_bytes": 11639231,
+          "html_bytes": 11975991,
+          "simplification_recommendation": "medium"
+        }
+      },
+      "verify_edit": {
+        "seconds": 1.952134,
+        "exit": 0,
+        "log": "r01-verify-edit.log",
+        "log_bytes": 315,
+        "peak_sampled_rss_bytes": 93986816
+      },
+      "pass": true
+    }
+  ],
+  "medians": {
+    "inspect": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 1.593832
+    },
+    "build": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 9.743837
+    },
+    "verify": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 1.514776
+    },
+    "title_edit": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 8.257691
+    },
+    "verify_edit": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 1.952134
+    }
+  },
+  "native_artifacts_last_run": {
+    "build_report.json": 7326,
+    "delivery_manifest.json": 974,
+    "inspection.json": 4176,
+    "map_spec.json": 1655
+  }
+}

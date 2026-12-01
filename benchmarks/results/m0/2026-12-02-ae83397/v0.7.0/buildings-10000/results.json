@@ -1,0 +1,134 @@
+{
+  "case": "buildings-10000",
+  "inputs": [
+    {
+      "layer": "buildings",
+      "file": "buildings.geojson",
+      "bytes": 2485551,
+      "sha256": "0270a2d9e084636d325728b06b49594d03f1f49a999fa0b2dda5f09016d63ab2",
+      "features": 10000
+    }
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "inspect": {
+        "seconds": 2.527059,
+        "exit": 0,
+        "log": "r01-inspect.log",
+        "log_bytes": 3752,
+        "peak_sampled_rss_bytes": 113848320,
+        "inspection_file_bytes": 3203,
+        "normalized_summary_utf8_bytes": 397,
+        "normalized_json_stdout_utf8_bytes": 3203,
+        "stdout_json_matches_file": true
+      },
+      "build": {
+        "seconds": 12.971311,
+        "exit": 0,
+        "log": "r01-build.log",
+        "log_bytes": 322,
+        "peak_sampled_rss_bytes": 176721920
+      },
+      "delivery": {
+        "expected_features": 10000,
+        "observed_features": 10000,
+        "expected_by_layer": {
+          "buildings": 10000
+        },
+        "observed_by_layer": {
+          "buildings": 10000
+        },
+        "count_matches": true,
+        "html_bytes": 4734945,
+        "warnings": [
+          "buildings may benefit from 'light' simplification."
+        ],
+        "performance": {
+          "feature_count": 10000,
+          "vertex_count": 50000,
+          "geojson_bytes": 3145549,
+          "html_bytes": 4734945,
+          "simplification_recommendation": "light"
+        }
+      },
+      "verify": {
+        "seconds": 4.701711,
+        "exit": 0,
+        "log": "r01-verify.log",
+        "log_bytes": 321,
+        "peak_sampled_rss_bytes": 95465472
+      },
+      "title_edit": {
+        "seconds": 11.570467,
+        "exit": 0,
+        "log": "r01-title-edit.log",
+        "log_bytes": 322,
+        "peak_sampled_rss_bytes": 180101120
+      },
+      "edited_delivery": {
+        "expected_features": 10000,
+        "observed_features": 10000,
+        "expected_by_layer": {
+          "buildings": 10000
+        },
+        "observed_by_layer": {
+          "buildings": 10000
+        },
+        "count_matches": true,
+        "html_bytes": 4734981,
+        "warnings": [
+          "buildings may benefit from 'light' simplification."
+        ],
+        "performance": {
+          "feature_count": 10000,
+          "vertex_count": 50000,
+          "geojson_bytes": 3145549,
+          "html_bytes": 4734981,
+          "simplification_recommendation": "light"
+        }
+      },
+      "verify_edit": {
+        "seconds": 4.565052,
+        "exit": 0,
+        "log": "r01-verify-edit.log",
+        "log_bytes": 321,
+        "peak_sampled_rss_bytes": 93093888
+      },
+      "pass": true
+    }
+  ],
+  "medians": {
+    "inspect": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 2.527059
+    },
+    "build": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 12.971311
+    },
+    "verify": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 4.701711
+    },
+    "title_edit": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 11.570467
+    },
+    "verify_edit": {
+      "successful": 1,
+      "attempted": 1,
+      "median_seconds": 4.565052
+    }
+  },
+  "native_artifacts_last_run": {
+    "build_report.json": 7231,
+    "delivery_manifest.json": 973,
+    "inspection.json": 2862,
+    "map_spec.json": 1503
+  }
+}

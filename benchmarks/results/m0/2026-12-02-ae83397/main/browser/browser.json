@@ -1,0 +1,925 @@
+{
+  "actual_commit": "ae833970216b53ae7b63b622155f9beda6722938",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "device_scale_factor": 1,
+  "headless": true,
+  "network_offline": "Abort all HTTP(S) requests; service workers blocked",
+  "timeout_ms_per_operation": 20000,
+  "cases": {
+    "csv-demo": {
+      "expected_by_layer": {
+        "places": 6
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "places": 6
+            },
+            "map_features": 6,
+            "template": "map-list",
+            "records": 6,
+            "visible": 6,
+            "rendered_list": 6,
+            "cards": 6,
+            "ready_ms": 185.09999990463257,
+            "ready_frame_ms": 193
+          },
+          "driver_ready_ms": 234.349
+        },
+        {
+          "repeat": 2,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "places": 6
+            },
+            "map_features": 6,
+            "template": "map-list",
+            "records": 6,
+            "visible": 6,
+            "rendered_list": 6,
+            "cards": 6,
+            "ready_ms": 173.79999995231628,
+            "ready_frame_ms": 182.70000004768372
+          },
+          "driver_ready_ms": 220.14
+        },
+        {
+          "repeat": 3,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "places": 6
+            },
+            "map_features": 6,
+            "template": "map-list",
+            "records": 6,
+            "visible": 6,
+            "rendered_list": 6,
+            "cards": 6,
+            "ready_ms": 153.89999985694885,
+            "ready_frame_ms": 164.5
+          },
+          "driver_ready_ms": 199.221
+        }
+      ],
+      "ready": {
+        "n": 3,
+        "median_ms": 173.79999995231628,
+        "p95_ms": 185.09999990463257,
+        "samples_ms": [
+          185.09999990463257,
+          173.79999995231628,
+          153.89999985694885
+        ]
+      },
+      "ready_next_frame": {
+        "n": 3,
+        "median_ms": 182.70000004768372,
+        "p95_ms": 193,
+        "samples_ms": [
+          193,
+          182.70000004768372,
+          164.5
+        ]
+      }
+    },
+    "multilayer-demo": {
+      "expected_by_layer": {
+        "neighborhoods": 4,
+        "bike_routes": 36,
+        "subway_stations": 16
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "neighborhoods": 4,
+              "bike_routes": 36,
+              "subway_stations": 16
+            },
+            "map_features": 56,
+            "template": "multilayer",
+            "records": 56,
+            "visible": 0,
+            "rendered_list": 0,
+            "cards": 0,
+            "ready_ms": 147.70000004768372,
+            "ready_frame_ms": 155.5
+          },
+          "driver_ready_ms": 195.459,
+          "screenshot": "multilayer-demo.png"
+        },
+        {
+          "repeat": 2,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "neighborhoods": 4,
+              "bike_routes": 36,
+              "subway_stations": 16
+            },
+            "map_features": 56,
+            "template": "multilayer",
+            "records": 56,
+            "visible": 0,
+            "rendered_list": 0,
+            "cards": 0,
+            "ready_ms": 142,
+            "ready_frame_ms": 148
+          },
+          "driver_ready_ms": 192.562
+        },
+        {
+          "repeat": 3,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "neighborhoods": 4,
+              "bike_routes": 36,
+              "subway_stations": 16
+            },
+            "map_features": 56,
+            "template": "multilayer",
+            "records": 56,
+            "visible": 0,
+            "rendered_list": 0,
+            "cards": 0,
+            "ready_ms": 136,
+            "ready_frame_ms": 141.20000004768372
+          },
+          "driver_ready_ms": 193.412
+        }
+      ],
+      "ready": {
+        "n": 3,
+        "median_ms": 142,
+        "p95_ms": 147.70000004768372,
+        "samples_ms": [
+          147.70000004768372,
+          142,
+          136
+        ]
+      },
+      "ready_next_frame": {
+        "n": 3,
+        "median_ms": 148,
+        "p95_ms": 155.5,
+        "samples_ms": [
+          155.5,
+          148,
+          141.20000004768372
+        ]
+      }
+    },
+    "parcel-demo": {
+      "expected_by_layer": {
+        "parcels": 1699
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "parcels": 1699
+            },
+            "map_features": 1699,
+            "template": "map-list",
+            "records": 1699,
+            "visible": 1699,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 432.7999999523163,
+            "ready_frame_ms": 444.5
+          },
+          "driver_ready_ms": 541.587,
+          "screenshot": "parcel-demo.png"
+        },
+        {
+          "repeat": 2,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "parcels": 1699
+            },
+            "map_features": 1699,
+            "template": "map-list",
+            "records": 1699,
+            "visible": 1699,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 415,
+            "ready_frame_ms": 427.09999990463257
+          },
+          "driver_ready_ms": 536.916
+        },
+        {
+          "repeat": 3,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "parcels": 1699
+            },
+            "map_features": 1699,
+            "template": "map-list",
+            "records": 1699,
+            "visible": 1699,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 439.2999999523163,
+            "ready_frame_ms": 451.59999990463257
+          },
+          "driver_ready_ms": 556.936
+        }
+      ],
+      "ready": {
+        "n": 3,
+        "median_ms": 432.7999999523163,
+        "p95_ms": 439.2999999523163,
+        "samples_ms": [
+          432.7999999523163,
+          415,
+          439.2999999523163
+        ]
+      },
+      "ready_next_frame": {
+        "n": 3,
+        "median_ms": 444.5,
+        "p95_ms": 451.59999990463257,
+        "samples_ms": [
+          444.5,
+          427.09999990463257,
+          451.59999990463257
+        ]
+      }
+    },
+    "poi-1000": {
+      "expected_by_layer": {
+        "points": 1000
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "points": 1000
+            },
+            "map_features": 1000,
+            "template": "map-list",
+            "records": 1000,
+            "visible": 1000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 238.69999980926514,
+            "ready_frame_ms": 261.59999990463257
+          },
+          "driver_ready_ms": 329.253
+        },
+        {
+          "repeat": 2,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "points": 1000
+            },
+            "map_features": 1000,
+            "template": "map-list",
+            "records": 1000,
+            "visible": 1000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 365.2000000476837,
+            "ready_frame_ms": 400.7999999523163
+          },
+          "driver_ready_ms": 477.963
+        },
+        {
+          "repeat": 3,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "points": 1000
+            },
+            "map_features": 1000,
+            "template": "map-list",
+            "records": 1000,
+            "visible": 1000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 595.7999999523163,
+            "ready_frame_ms": 661
+          },
+          "driver_ready_ms": 771.225
+        }
+      ],
+      "ready": {
+        "n": 3,
+        "median_ms": 365.2000000476837,
+        "p95_ms": 595.7999999523163,
+        "samples_ms": [
+          238.69999980926514,
+          365.2000000476837,
+          595.7999999523163
+        ]
+      },
+      "ready_next_frame": {
+        "n": 3,
+        "median_ms": 400.7999999523163,
+        "p95_ms": 661,
+        "samples_ms": [
+          261.59999990463257,
+          400.7999999523163,
+          661
+        ]
+      }
+    },
+    "poi-10000": {
+      "expected_by_layer": {
+        "points": 10000
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "points": 10000
+            },
+            "map_features": 10000,
+            "template": "map-list",
+            "records": 10000,
+            "visible": 10000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 962.2000000476837,
+            "ready_frame_ms": 1015.2000000476837
+          },
+          "driver_ready_ms": 1145.473,
+          "screenshot": "poi-10000.png",
+          "interactions": {
+            "search": {
+              "n": 20,
+              "median_ms": 180.2,
+              "p95_ms": 230.4,
+              "samples_ms": [
+                230.4,
+                279.5,
+                180.2,
+                177.8,
+                222.2,
+                173,
+                190.1,
+                166.6,
+                188.3,
+                174.6,
+                169,
+                168.7,
+                172.8,
+                168.9,
+                170.1,
+                180.2,
+                182.4,
+                188.3,
+                188.1,
+                206.8
+              ]
+            },
+            "clear": {
+              "n": 20,
+              "median_ms": 330.55,
+              "p95_ms": 861.6,
+              "samples_ms": [
+                886.4,
+                861.6,
+                367.8,
+                395.9,
+                373.7,
+                354.5,
+                400.7,
+                286.3,
+                255.7,
+                277.4,
+                266.1,
+                293.2,
+                286.9,
+                273,
+                277.6,
+                306.6,
+                301.2,
+                429,
+                505.5,
+                641.4
+              ]
+            },
+            "categories": {
+              "service": {
+                "changed": [
+                  true,
+                  true,
+                  true
+                ],
+                "visible_records": 2500,
+                "rendered_list": 100,
+                "map_features": 2500,
+                "ms": 523.9000000953674
+              },
+              "retail": {
+                "changed": [
+                  true,
+                  true,
+                  true
+                ],
+                "visible_records": 2500,
+                "rendered_list": 100,
+                "map_features": 2500,
+                "ms": 543.2000000476837
+              },
+              "education": {
+                "changed": [
+                  true,
+                  true,
+                  true
+                ],
+                "visible_records": 2500,
+                "rendered_list": 100,
+                "map_features": 2500,
+                "ms": 596.2000000476837
+              },
+              "health": {
+                "changed": [
+                  true,
+                  true,
+                  true
+                ],
+                "visible_records": 2500,
+                "rendered_list": 100,
+                "map_features": 2500,
+                "ms": 386.39999985694885
+              }
+            },
+            "zoom_and_drag": {
+              "initial": {
+                "center": [
+                  39.62479660527262,
+                  118.12482833862305
+                ],
+                "zoom": 13,
+                "basemap": -1
+              },
+              "after_zoom": {
+                "center": [
+                  39.62479660527262,
+                  118.12482833862305
+                ],
+                "zoom": 14,
+                "basemap": -1
+              },
+              "after_drag": {
+                "center": [
+                  39.62476355026566,
+                  118.12482833862305
+                ],
+                "zoom": 14,
+                "basemap": -1
+              }
+            }
+          }
+        },
+        {
+          "repeat": 2,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "points": 10000
+            },
+            "map_features": 10000,
+            "template": "map-list",
+            "records": 10000,
+            "visible": 10000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 327,
+            "ready_frame_ms": 347.90000009536743
+          },
+          "driver_ready_ms": 414.34
+        },
+        {
+          "repeat": 3,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "points": 10000
+            },
+            "map_features": 10000,
+            "template": "map-list",
+            "records": 10000,
+            "visible": 10000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 351.5,
+            "ready_frame_ms": 375.2999999523163
+          },
+          "driver_ready_ms": 423.939
+        }
+      ],
+      "ready": {
+        "n": 3,
+        "median_ms": 351.5,
+        "p95_ms": 962.2000000476837,
+        "samples_ms": [
+          962.2000000476837,
+          327,
+          351.5
+        ]
+      },
+      "ready_next_frame": {
+        "n": 3,
+        "median_ms": 375.2999999523163,
+        "p95_ms": 1015.2000000476837,
+        "samples_ms": [
+          1015.2000000476837,
+          347.90000009536743,
+          375.2999999523163
+        ]
+      }
+    },
+    "buildings-1000": {
+      "expected_by_layer": {
+        "buildings": 1000
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "buildings": 1000
+            },
+            "map_features": 1000,
+            "template": "map-list",
+            "records": 1000,
+            "visible": 1000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 178.5,
+            "ready_frame_ms": 192.59999990463257
+          },
+          "driver_ready_ms": 223.998
+        },
+        {
+          "repeat": 2,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "buildings": 1000
+            },
+            "map_features": 1000,
+            "template": "map-list",
+            "records": 1000,
+            "visible": 1000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 170.09999990463257,
+            "ready_frame_ms": 183.59999990463257
+          },
+          "driver_ready_ms": 211.986
+        },
+        {
+          "repeat": 3,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "buildings": 1000
+            },
+            "map_features": 1000,
+            "template": "map-list",
+            "records": 1000,
+            "visible": 1000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 167.59999990463257,
+            "ready_frame_ms": 182.09999990463257
+          },
+          "driver_ready_ms": 211.529
+        }
+      ],
+      "ready": {
+        "n": 3,
+        "median_ms": 170.09999990463257,
+        "p95_ms": 178.5,
+        "samples_ms": [
+          178.5,
+          170.09999990463257,
+          167.59999990463257
+        ]
+      },
+      "ready_next_frame": {
+        "n": 3,
+        "median_ms": 183.59999990463257,
+        "p95_ms": 192.59999990463257,
+        "samples_ms": [
+          192.59999990463257,
+          183.59999990463257,
+          182.09999990463257
+        ]
+      }
+    },
+    "poi-50000": {
+      "expected_by_layer": {
+        "points": 50000
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "points": 50000
+            },
+            "map_features": 50000,
+            "template": "map-list",
+            "records": 50000,
+            "visible": 50000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 1621.5,
+            "ready_frame_ms": 1976.8999998569489
+          },
+          "driver_ready_ms": 2091.361
+        }
+      ],
+      "ready": {
+        "n": 1,
+        "median_ms": 1621.5,
+        "p95_ms": 1621.5,
+        "samples_ms": [
+          1621.5
+        ]
+      },
+      "ready_next_frame": {
+        "n": 1,
+        "median_ms": 1976.8999998569489,
+        "p95_ms": 1976.8999998569489,
+        "samples_ms": [
+          1976.8999998569489
+        ]
+      }
+    },
+    "poi-100000": {
+      "expected_by_layer": {
+        "points": 100000
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "points": 100000
+            },
+            "map_features": 100000,
+            "template": "map-list",
+            "records": 100000,
+            "visible": 100000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 7407.900000095367,
+            "ready_frame_ms": 8775.799999952316
+          },
+          "driver_ready_ms": 9067.659
+        }
+      ],
+      "ready": {
+        "n": 1,
+        "median_ms": 7407.900000095367,
+        "p95_ms": 7407.900000095367,
+        "samples_ms": [
+          7407.900000095367
+        ]
+      },
+      "ready_next_frame": {
+        "n": 1,
+        "median_ms": 8775.799999952316,
+        "p95_ms": 8775.799999952316,
+        "samples_ms": [
+          8775.799999952316
+        ]
+      }
+    },
+    "buildings-10000": {
+      "expected_by_layer": {
+        "buildings": 10000
+      },
+      "runs": [
+        {
+          "repeat": 1,
+          "status": "pass",
+          "page_errors": [],
+          "console_errors": [],
+          "blocked_hosts": {},
+          "initial": {
+            "ready": true,
+            "errors": [],
+            "layer_counts": {
+              "buildings": 10000
+            },
+            "map_features": 10000,
+            "template": "map-list",
+            "records": 10000,
+            "visible": 10000,
+            "rendered_list": 100,
+            "cards": 100,
+            "ready_ms": 1559.8999998569489,
+            "ready_frame_ms": 1662.2000000476837
+          },
+          "driver_ready_ms": 1747.914
+        }
+      ],
+      "ready": {
+        "n": 1,
+        "median_ms": 1559.8999998569489,
+        "p95_ms": 1559.8999998569489,
+        "samples_ms": [
+          1559.8999998569489
+        ]
+      },
+      "ready_next_frame": {
+        "n": 1,
+        "median_ms": 1662.2000000476837,
+        "p95_ms": 1662.2000000476837,
+        "samples_ms": [
+          1662.2000000476837
+        ]
+      }
+    }
+  },
+  "missing": {
+    "browser_memory": "No isolated, reliable browser memory measurement.",
+    "fps": "Next frame marker measures readiness, not sustained frame rate."
+  },
+  "chromium_version": "133.0.6943.16",
+  "online_basemap": {
+    "build": {
+      "seconds": 6.537111,
+      "exit": 0,
+      "log": "online-build.log",
+      "log_bytes": 318,
+      "peak_sampled_rss_bytes": 97169408
+    },
+    "default": {
+      "name": "OpenFreeMap Liberty",
+      "kind": "vector",
+      "url": "https://tiles.openfreemap.org/styles/liberty",
+      "attribution": "OpenFreeMap © OpenMapTiles · Data from © OpenStreetMap contributors",
+      "visible": true,
+      "max_zoom": 20
+    },
+    "page_errors": [],
+    "console_errors": [],
+    "response_status_counts": {
+      "tiles.openfreemap.org 200": 15
+    },
+    "failed_requests": [],
+    "business_map": {
+      "ready": true,
+      "errors": [],
+      "layer_counts": {
+        "places": 6
+      },
+      "map_features": 6,
+      "template": "map-list",
+      "records": 6,
+      "visible": 6,
+      "rendered_list": 6,
+      "cards": 6,
+      "ready_ms": 410.39999985694885,
+      "ready_frame_ms": 426.89999985694885
+    },
+    "basemap_status_observed_ms": 3837.899999856949,
+    "basemap": {
+      "name": "OpenFreeMap Liberty",
+      "status": "ready",
+      "fallback": false,
+      "diagnostics": {
+        "status": "ready",
+        "code": "",
+        "errors": 0,
+        "renderer": "maplibre",
+        "elapsed_ms": 3494
+      },
+      "canvas_count": 1
+    },
+    "status": "ready",
+    "screenshot": "online-basemap.png"
+  }
+}

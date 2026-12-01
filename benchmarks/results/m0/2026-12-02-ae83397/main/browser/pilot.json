@@ -1,0 +1,67 @@
+{
+  "status": "fail",
+  "phase": "interactions",
+  "observed": "{'changed': True, 'visible_records': 7500, 'rendered_list': 100, 'map_features': 7500, 'ms': 54.19999980926514}",
+  "classification": "Test harness expected a single toggle to select a category, but all are selected initially.",
+  "readiness_100000_ms": [
+    2530.5
+  ],
+  "search": {
+    "n": 20,
+    "median_ms": 173.6,
+    "p95_ms": 220.1,
+    "samples_ms": [
+      235.5,
+      184,
+      170.3,
+      182,
+      194.1,
+      220.1,
+      201.8,
+      180.6,
+      172.3,
+      172.5,
+      169.3,
+      171.7,
+      159.6,
+      168.3,
+      172.3,
+      163.4,
+      174.7,
+      160.2,
+      174.9,
+      177
+    ]
+  },
+  "clear": {
+    "n": 20,
+    "median_ms": 259.5,
+    "p95_ms": 464.5,
+    "samples_ms": [
+      522.9,
+      297.7,
+      322,
+      404.6,
+      464.5,
+      410.5,
+      321.7,
+      270.4,
+      256.7,
+      260.9,
+      244.7,
+      240.4,
+      260,
+      243.2,
+      236.9,
+      257,
+      239.3,
+      259,
+      236.8,
+      237.6
+    ]
+  },
+  "online_pilot": {
+    "status": "harness_error",
+    "detail": "ValueError: relative path can't be expressed as a file URI"
+  }
+}
