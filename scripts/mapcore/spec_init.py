@@ -152,19 +152,28 @@ def _layer_spec(
     layer: Mapping[str, Any],
     spec_dir: Path,
     inspection_dir: Optional[Path],
+    field_overrides: Mapping[str, Any],
 ) -> Dict[str, Any]:
     candidates = layer.get("candidates", {})
-    label = _first(candidates.get("label"))
-    identifier = None
-    for field in candidates.get("id", []):
-        details = _field_details(layer, field)
-        count = layer.get("feature_count", 0)
-        if (count and details.get("non_null_count") == count and details.get("unique_count") == count
-                and details.get("id_eligible", True)):
-            identifier = field
-            break
-    search = [str(value) for value in candidates.get("search", [])[:4]]
-    filters = [str(value) for value in candidates.get("filter", [])[:3]]
+    for option, value in field_overrides.items():
+        fields = [value] if isinstance(value, str) else value
+        missing = [field for field in fields if not _field_details(layer, field)]
+        if missing:
+            flag = option.replace("_", "-")
+            raise SpecInitError(f"Unknown field(s) for --{flag}: {', '.join(repr(field) for field in missing)}.")
+
+    label = field_overrides.get("label_field", _first(candidates.get("label")))
+    identifier = field_overrides.get("id_field")
+    if identifier is None:
+        for field in candidates.get("id", []):
+            details = _field_details(layer, field)
+            count = layer.get("feature_count", 0)
+            if (count and details.get("non_null_count") == count and details.get("unique_count") == count
+                    and details.get("id_eligible", True)):
+                identifier = field
+                break
+    search = field_overrides.get("search_fields", [str(value) for value in candidates.get("search", [])[:4]])
+    filters = field_overrides.get("filter_fields", [str(value) for value in candidates.get("filter", [])[:3]])
     cards = [str(value) for value in candidates.get("card", [])[:5]]
     numeric = [str(value) for value in candidates.get("numeric", [])[:2]]
     result: Dict[str, Any] = {
@@ -202,6 +211,8 @@ def init_spec_from_inspection(
     primary_layer: Optional[str] = None,
     locale: str = DEFAULT_LOCALE,
     inspection_dir: Optional[Path] = None,
+    field_overrides: Optional[Mapping[str, Any]] = None,
+    no_basemap: bool = False,
 ) -> Dict[str, Any]:
     """Convert inspection output into the smallest reusable valid MapSpec."""
 
@@ -209,6 +220,8 @@ def init_spec_from_inspection(
     layers = inspection.get("layers")
     if not isinstance(layers, list) or not layers:
         raise SpecInitError("Inspection contains no layers.")
+    if field_overrides and len(layers) != 1:
+        raise SpecInitError("Explicit field options require a single layer; use MapSpec for per-layer fields.")
     recommendation = inspection.get("template_recommendation", {})
     if template == "auto":
         selected_value = recommendation.get("recommended")
@@ -243,7 +256,7 @@ def init_spec_from_inspection(
             )
 
     spec_dir = spec_path.resolve().parent
-    spec_layers = [_layer_spec(inspection, layer, spec_dir, inspection_dir) for layer in layers]
+    spec_layers = [_layer_spec(inspection, layer, spec_dir, inspection_dir, field_overrides or {}) for layer in layers]
     inferred_title = title
     if not inferred_title:
         raw_name = str(layers[0].get("name") or "Interactive map")
@@ -254,7 +267,7 @@ def init_spec_from_inspection(
         "title": inferred_title,
         "locale": selected_locale,
         "layers": spec_layers,
-        "basemaps": default_basemaps(),
+        "basemaps": [] if no_basemap else default_basemaps(),
     }
     if selected == "map-list":
         spec["primary_layer"] = str(primary_layer)

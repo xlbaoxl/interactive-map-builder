@@ -48,3 +48,15 @@ def test_offline_verify_exercises_controls_and_captures_both_viewports(
         screenshot = (tmp_path / "shots" / (name + ".png")).read_bytes()
         assert screenshot.startswith(b"\x89PNG\r\n\x1a\n")
         assert struct.unpack(">II", screenshot[16:24]) == size
+
+
+def test_run_and_edit_report_browser_verification(tmp_path, capsys):
+    source = tmp_path / "places.csv"
+    source.write_text("id,name,status,x,y\nA,North,open,118,39\nB,South,closed,119,40\n", encoding="utf-8")
+    dist = tmp_path / "dist"
+    assert main(["run", str(source), "--crs", "EPSG:4326", "--x", "x", "--y", "y",
+                 "--filter-fields", "status", "--no-basemap", "--out", str(dist), "--browser"]) == 0
+    assert json.loads(capsys.readouterr().out)["verification"]["browser"]["status"] == "pass"
+    assert main(["edit", "--dist", str(dist), "--title", "Updated", "--browser"]) == 0
+    revised = json.loads(capsys.readouterr().out)
+    assert revised["feature_count"] == 2 and revised["verification"]["browser"]["status"] == "pass"

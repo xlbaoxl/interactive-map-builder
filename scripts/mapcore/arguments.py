@@ -29,6 +29,8 @@ def build_parser(*, prog: str = "python scripts/map_builder.py") -> argparse.Arg
     inspect_parser.add_argument("--wkt")
     inspect_parser.add_argument("--encoding")
     inspect_parser.add_argument("--output", "--out", dest="output")
+    inspect_parser.add_argument("--summary-only", action="store_true",
+                                help="Print compact JSON and write full details to --output.")
 
     init_parser = subparsers.add_parser(
         "init-spec", help="Create a minimal MapSpec from inspection JSON."
@@ -91,5 +93,17 @@ def build_parser(*, prog: str = "python scripts/map_builder.py") -> argparse.Arg
     run_parser.add_argument("--y")
     run_parser.add_argument("--wkt")
     run_parser.add_argument("--encoding")
+    run_parser.add_argument("--id-field")
+    run_parser.add_argument("--label-field")
+    run_parser.add_argument("--search-fields", nargs="+")
+    run_parser.add_argument("--filter-fields", nargs="+")
+    run_parser.add_argument("--no-basemap", action="store_true", help="Build without online basemaps.")
+    run_parser.add_argument("--preflight", action="store_true", help="Include the cached, check-only release preflight.")
+    run_parser.add_argument("--browser", action="store_true", help="Check the committed HTML in offline Chromium.")
     run_parser.add_argument("--output", "--out", dest="output", default="dist")
+
+    edit_parser = subparsers.add_parser("edit", help="Change the title of a verified delivery and rebuild it.")
+    edit_parser.add_argument("--dist", default="dist")
+    edit_parser.add_argument("--title", required=True)
+    edit_parser.add_argument("--browser", action="store_true", help="Check the committed HTML in offline Chromium.")
     return parser

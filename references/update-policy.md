@@ -1,8 +1,8 @@
 # Verified update policy
 
 Interactive Map Builder performs a cached, check-only release preflight at the beginning of a Skill
-task. The check is deliberately separate from map construction: it never modifies the running
-installation, and network failure must never prevent inspection or building.
+task. Use `run --preflight` for the direct path or `update --preflight` for the detailed workflow.
+The check preserves the running installation and a failed release check still allows the map to build.
 
 ## Commands
 

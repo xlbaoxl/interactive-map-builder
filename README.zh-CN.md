@@ -257,8 +257,16 @@ interactive-map-builder doctor
 
 ## 版本更新、计划模式与公网发布
 
-每次 Skill 任务开始时，Agent 会从 Skill 根目录运行
-`interactive-map-builder update --preflight`。该命令检查版本状态，有效结果最多缓存 24 小时，并
+字段和坐标已明确的单图层任务，可用一条命令完成制图、打包和验证。
+
+```sh
+interactive-map-builder run assets/examples/csv-points/places.csv --template map-list --crs EPSG:4326 --x longitude --y latitude --locale en-US --title "Service locations" --id-field place_id --label-field name --search-fields name --filter-fields status --no-basemap --out dist --preflight --browser
+interactive-map-builder edit --dist dist --title "Service locations revised" --browser
+```
+
+源码目录可用 `python scripts/cli.py`。省略 `--no-basemap` 时沿用默认在线底图。多层字段映射和静态图使用 MapSpec。可选的 Chromium 检查在交付提交后执行。如果失败或不可用，命令返回非零状态并给出已生成的地图路径。`inspect --output inspection.json --summary-only` 在终端返回短 JSON，详细报告仍写入文件。
+
+常规任务使用 `run --preflight`，详细流程使用 `interactive-map-builder update --preflight`。检查有效结果最多缓存 24 小时，并
 保持当前安装原样；发现新版本或检查异常时给出提示。离线环境可继续地图制作，设置
 `IMB_DISABLE_AUTO_UPDATE=1` 可以关闭更新检查。
 

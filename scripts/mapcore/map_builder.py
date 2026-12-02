@@ -20,24 +20,22 @@ import geopandas as gpd
 import pandas as pd
 import shapely
 import numpy as np
+from pyproj.exceptions import CRSError
 
 from mapcore.arguments import build_parser as _parser
 from mapcore.basemaps import basemap_warnings, migrate_legacy_basemaps
 from mapcore.arcgis import ArcGISError, download_feature_service
 from mapcore.delivery import (
-    CORE_OUTPUTS,
     DELIVERY_MANIFEST_NAME,
-    KNOWN_STATIC_OUTPUTS,
     DeliveryError,
     copy_unmanaged_files,
     load_delivery_manifest,
     relative_path as delivery_relative_path,
-    safe_relative_path,
     target_path as delivery_target_path,
-    verify_delivery_manifest,
     write_delivery_manifest,
 )
 from mapcore.inspect_data import (
+    compact_inspection,
     inspect_frame,
     inspect_inputs,
     inspection_summary,
@@ -52,7 +50,6 @@ from mapcore.report import (
     environment_report,
     output_entry,
     sha256_file,
-    validate_file_signature,
     write_usage_guide,
     write_json,
 )
@@ -61,11 +58,8 @@ from mapcore.spec_init import SpecInitError, init_spec_from_inspection
 from mapcore.style import StyleError, resolve_layer_style
 from mapcore.validate import ValidationError, ensure_count_consistency, validate_geodata
 from mapcore.visual_defaults import resolve_visual_plan
+from mapcore.verification import BuildError, browser_verification, verify_command, verify_dist
 from mapcore.version import __version__
-
-
-class BuildError(RuntimeError):
-    """Raised when a build cannot meet its declared contract."""
 
 
 LARGE_HTML_BYTES = 10 * 1024 * 1024
@@ -673,18 +667,16 @@ def build_map(
     *,
     bundle_sources: bool = False,
     inspection: Optional[Mapping[str, Any]] = None,
+    expected_sources: Optional[Mapping[str, str]] = None,
 ) -> Dict[str, Any]:
     """Build and verify in a sibling staging directory, then atomically replace the delivery."""
 
     source_spec = Path(spec_path).resolve()
     destination = Path(out_dir).resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(
-        tempfile.mkdtemp(
-            prefix=f".{destination.name}.staging-",
-            dir=str(destination.parent),
-        )
-    )
+    staging = destination.parent / f".{destination.name}.staging-{uuid.uuid4().hex}"
+    # The promoted Windows delivery needs to inherit the project's ACL, including outside a sandbox.
+    staging.mkdir(mode=0o777 if os.name == "nt" else 0o700)
     backup: Optional[Path] = None
     try:
         effective_bundle = bundle_sources or _path_is_within(source_spec, destination)
@@ -703,6 +695,10 @@ def build_map(
         result = _build_map_in_place(source_spec, staging, bundle_sources=effective_bundle,
                                      final_dir=destination, previous_inspection=inspection)
         report = result["report"]
+        if expected_sources is not None:
+            actual = {layer["id"]: layer["source"]["sha256"] for layer in report["layers"]}
+            if actual != expected_sources:
+                raise BuildError("Source data changed since the delivery. Restore it or rebuild from the original project.")
         managed_paths = _managed_paths_from_build(staging, report)
         managed_relative = [delivery_relative_path(staging, path) for path in managed_paths]
         preserved = copy_unmanaged_files(destination, staging, managed_relative)
@@ -719,7 +715,7 @@ def build_map(
             built_at=report.get("built_at"),
             preserved_unmanaged_files=preserved,
         )
-        verify_dist(staging)
+        file_check = verify_dist(staging)
 
         if destination.exists():
             backup = destination.parent / f".{destination.name}.backup-{uuid.uuid4().hex}"
@@ -735,6 +731,7 @@ def build_map(
             backup = None
         result["report_path"] = str(destination / "build_report.json")
         result["report"] = report
+        result["verified_outputs"] = file_check["verified_outputs"]
         return result
     finally:
         if staging.exists():
@@ -744,112 +741,55 @@ def build_map(
 
 
 
-def verify_dist(out_dir: Path) -> Dict[str, Any]:
-    destination = out_dir.resolve()
-    report_path = destination / "build_report.json"
-    if not report_path.is_file():
-        raise BuildError(f"Missing build report: {report_path}")
-    try:
-        report = json.loads(report_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise BuildError(f"Unreadable build report: {report_path}") from exc
+def _edit_title(dist: Path, title: str) -> Dict[str, Any]:
+    if not title.strip():
+        raise BuildError("A non-empty title is required.")
+    original = verify_dist(dist)
+    report = json.loads(Path(original["report"]).read_text(encoding="utf-8"))
+    spec, base_dir = load_spec(dist / "map_spec.json")
+    expected_sources = {layer["id"]: layer["source"]["sha256"] for layer in report["layers"]}
+    spec["title"] = title
+    with tempfile.TemporaryDirectory(prefix=".imb-edit-", dir=dist.parent) as temporary:
+        spec_path = Path(temporary) / "map_spec.json"
+        for layer in spec["layers"]:
+            path = (base_dir / layer["source"]["path"]).resolve()
+            if layer["id"] in expected_sources and not path.is_file():
+                raise BuildError(f"Source for layer {layer['id']!r} is missing. Restore it or rebuild from the original project.")
+            layer["source"]["path"] = Path(os.path.relpath(path, spec_path.parent)).as_posix()
+        write_json(spec, spec_path)
+        return build_map(spec_path, dist, bundle_sources=report["checks"]["portable_bundle"],
+                         expected_sources=expected_sources)
 
-    errors: List[str] = []
-    if not isinstance(report, Mapping):
-        errors.append("Build report must be a JSON object.")
-        report = {}
-    if report.get("schema_version") != "1.0":
-        errors.append("Build report has an unsupported schema version.")
-    if report.get("status") != "pass":
-        errors.append("Build report status is not pass.")
 
-    outputs = report.get("outputs", [])
-    if not isinstance(outputs, list):
-        errors.append("Build report outputs must be an array.")
-        outputs = []
-    report_paths = set()
-    folded = set()
-    for entry in outputs:
-        if not isinstance(entry, Mapping):
-            errors.append("Build report contains a non-object output entry.")
-            continue
-        try:
-            relative = safe_relative_path(entry.get("path"))
-            path = delivery_target_path(destination, relative)
-        except DeliveryError as exc:
-            errors.append(str(exc))
-            continue
-        if relative in report_paths or relative.casefold() in folded:
-            errors.append(f"Build report contains a duplicate output path: {relative}.")
-            continue
-        report_paths.add(relative)
-        folded.add(relative.casefold())
-        if not path.is_file() or path.is_symlink():
-            errors.append(f"Missing output: {relative}")
-            continue
-        try:
-            expected_bytes = int(entry.get("bytes", -1))
-        except (TypeError, ValueError):
-            expected_bytes = -1
-        if path.stat().st_size != expected_bytes:
-            errors.append(f"Size mismatch: {relative}")
-        expected_sha = str(entry.get("sha256") or "").casefold()
-        if sha256_file(path) != expected_sha:
-            errors.append(f"SHA-256 mismatch: {relative}")
-        if not validate_file_signature(path):
-            errors.append(f"Invalid file signature: {relative}")
-
-    for name in CORE_OUTPUTS:
-        if not (destination / name).is_file():
-            errors.append(f"Missing required delivery output: {name}")
-
-    _manifest, manifest_paths, manifest_errors = verify_delivery_manifest(destination)
-    errors.extend(manifest_errors)
-    required_manifest_paths = set(CORE_OUTPUTS) - {DELIVERY_MANIFEST_NAME}
-    for name in sorted(required_manifest_paths - manifest_paths):
-        errors.append(f"Required delivery output is not managed by the manifest: {name}")
-    for name in sorted(report_paths - manifest_paths):
-        errors.append(f"Build-report output is not managed by the manifest: {name}")
-
-    try:
-        spec = json.loads((destination / "map_spec.json").read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        spec = {}
-        errors.append("Resolved map_spec.json is unreadable.")
-    expected_static = set()
-    static = spec.get("static", {}) if isinstance(spec, Mapping) else {}
-    if isinstance(static, Mapping) and static.get("enabled") is True:
-        presets = static.get("presets", [])
-        if "slide-16x9" in presets:
-            expected_static.add("map_slide_16x9.png")
-        if "paper" in presets:
-            expected_static.update({"map_paper.png", "map_paper.svg", "map_paper.pdf"})
-    for name in KNOWN_STATIC_OUTPUTS:
-        path = destination / name
-        if name in expected_static:
-            if not path.is_file():
-                errors.append(f"Missing expected static output: {name}")
-            if name not in manifest_paths:
-                errors.append(f"Expected static output is not managed by the manifest: {name}")
-        elif path.exists():
-            errors.append(f"Unexpected stale static output: {name}")
-
-    html_entries = [value for value in report_paths if value.lower().endswith(".html")]
-    for relative in html_entries:
-        html_path = delivery_target_path(destination, relative)
-        html_text = html_path.read_text(encoding="utf-8")
-        if "__interactiveMapBuilderQA" not in html_text:
-            errors.append(f"HTML is missing the QA interface: {relative}")
-        if "https://unpkg.com/leaflet" in html_text or "cdnjs.cloudflare.com" in html_text:
-            errors.append(f"HTML UI unexpectedly depends on a CDN: {relative}")
-    if errors:
-        raise BuildError("Verification failed:\n- " + "\n- ".join(errors))
-    return {
-        "status": "pass",
-        "verified_outputs": len(manifest_paths) + 1,
+def _print_delivery(result: Dict[str, Any], *, browser: bool = False,
+                    preflight: Optional[Mapping[str, Any]] = None) -> int:
+    report_path = Path(result["report_path"])
+    report = result["report"]
+    browser_check = browser_verification(report_path.parent) if browser else {"status": "not_requested"}
+    payload = {
+        "status": "pass" if browser_check["status"] in {"pass", "not_requested"} else "fail",
+        "delivery": "committed",
+        "map": str(report_path.with_name("map.html")),
         "report": str(report_path),
-        "manifest": str(destination / DELIVERY_MANIFEST_NAME),
+        "template": report["template"],
+        "feature_count": report["performance"]["feature_count"],
+        "warnings": report["warnings"][:5],
+        "warning_count": len(report["warnings"]),
+        "outputs": [entry["path"] for entry in report["outputs"]]
+                   + [report_path.name, DELIVERY_MANIFEST_NAME],
+        "verification": {
+            "files": {"status": "pass", "verified_outputs": result["verified_outputs"]},
+            "browser": {"status": browser_check["status"]},
+        },
     }
+    if preflight is not None:
+        payload["preflight"] = preflight
+    if "error" in browser_check:
+        error = browser_check["error"].splitlines()
+        payload["verification"]["browser"]["error"] = error[0] if error else "Chromium verification failed."
+        payload["next_step"] = "The map is built. Retry with verify --dist <delivery> --browser for the full diagnostic."
+    print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+    return 0 if payload["status"] == "pass" else 2
 
 
 def _inspection_from_args(args: argparse.Namespace) -> Dict[str, Any]:
@@ -877,15 +817,24 @@ def main(
     *,
     prog: str = "python scripts/map_builder.py",
 ) -> int:
-    args = _parser(prog=prog).parse_args(argv)
+    return run_command(_parser(prog=prog).parse_args(argv))
+
+
+def run_command(args: argparse.Namespace) -> int:
     try:
         if args.command == "inspect":
+            if args.summary_only and not args.output:
+                raise BuildError("--summary-only requires --output for the full inspection report.")
             result = _inspection_from_args(args)
             if args.output:
                 write_json(result, Path(args.output))
-            print(inspection_summary(result))
-            print()
-            print(json.dumps(result, ensure_ascii=False, indent=2))
+            if args.summary_only:
+                print(json.dumps(compact_inspection(result, Path(args.output)),
+                                 ensure_ascii=False, separators=(",", ":")))
+            else:
+                print(inspection_summary(result))
+                print()
+                print(json.dumps(result, ensure_ascii=False, indent=2))
         elif args.command == "init-spec":
             inspection_path = _required_path(
                 args.inspection, args.inspection_option, "inspection path"
@@ -932,20 +881,7 @@ def main(
                 Path(args.output),
                 bundle_sources=args.bundle_sources,
             )
-            print(
-                json.dumps(
-                    {
-                        "status": "pass",
-                        "report": result["report_path"],
-                        "outputs": [
-                            entry["path"] for entry in result["report"].get("outputs", [])
-                        ]
-                        + [Path(result["report_path"]).name, DELIVERY_MANIFEST_NAME],
-                    },
-                    ensure_ascii=False,
-                    indent=2,
-                )
-            )
+            return _print_delivery(result)
         elif args.command == "migrate-basemaps":
             source, target = Path(args.spec).resolve(), Path(args.output).resolve()
             raw = json.loads(source.read_text(encoding="utf-8"))
@@ -964,13 +900,17 @@ def main(
                 handle.write("\n")
             print(json.dumps({"status": "pass", "changes": changes, "output": str(target)}, ensure_ascii=False))
         elif args.command == "verify":
-            dist = Path(args.dist).resolve()
-            verification = verify_dist(dist)
-            if args.browser or args.screenshots:
-                from mapcore.browser_verify import verify_browser
-                verification["browser"] = verify_browser(dist, args.screenshots)
-            print(json.dumps(verification, ensure_ascii=False, indent=2))
+            return verify_command(args)
+        elif args.command == "edit":
+            result = _edit_title(Path(args.dist).resolve(), args.title)
+            return _print_delivery(result, browser=args.browser)
         elif args.command == "run":
+            preflight = None
+            if args.preflight:
+                from mapcore.update_skill import auto_update
+
+                update = auto_update(apply=False)
+                preflight = {key: update[key] for key in ("status", "latest_version", "reason") if key in update}
             destination = Path(args.output).resolve()
             destination.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory(prefix=".imb-input-", dir=destination.parent) as temporary:
@@ -984,28 +924,22 @@ def main(
                         shutil.copy2(source, local_source)
                         args.inputs[index] = str(local_source)
                 inspection = _inspection_from_args(args)
+                field_overrides = {
+                    key: getattr(args, key) for key in ("id_field", "label_field", "search_fields", "filter_fields")
+                    if getattr(args, key) is not None
+                }
                 spec = init_spec_from_inspection(
                     inspection, spec_path=spec_path, template=args.template, title=args.title,
-                    primary_layer=args.primary_layer, locale=args.locale,
+                    primary_layer=args.primary_layer, locale=args.locale, field_overrides=field_overrides,
+                    no_basemap=args.no_basemap,
                 )
                 write_json(spec, spec_path)
                 result = build_map(spec_path, destination, bundle_sources=True, inspection=inspection)
-            print(
-                json.dumps(
-                    {
-                        "status": "pass",
-                        "template": spec["template"],
-                        "report": result["report_path"],
-                        "outputs": [
-                            entry["path"] for entry in result["report"].get("outputs", [])
-                        ]
-                        + [Path(result["report_path"]).name, DELIVERY_MANIFEST_NAME],
-                    },
-                    ensure_ascii=False,
-                    indent=2,
-                )
-            )
+            return _print_delivery(result, browser=args.browser, preflight=preflight)
         return 0
+    except CRSError as exc:
+        print(f"ERROR: Invalid source CRS: {exc}", file=sys.stderr)
+        return 2
     except (
         ArcGISError,
         BuildError,

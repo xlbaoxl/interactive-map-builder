@@ -8,12 +8,16 @@ from typing import Optional
 from uuid import uuid4
 
 
+class BrowserUnavailable(ValueError):
+    """Chromium could not be started in this environment."""
+
+
 def verify_browser(dist: Path, screenshots: Optional[str] = None) -> dict:
     try:
         from playwright.sync_api import Error, sync_playwright
     except ImportError as exc:
-        raise ValueError("Browser verification requires the browser extra and Chromium. "
-                         "Install .[browser] and run python -m playwright install chromium.") from exc
+        raise BrowserUnavailable("Browser verification requires the browser extra and Chromium. "
+                                 "Install .[browser] and run python -m playwright install chromium.") from exc
 
     dist = Path(dist).resolve()
     report = json.loads((dist / "build_report.json").read_text(encoding="utf-8"))
@@ -24,7 +28,10 @@ def verify_browser(dist: Path, screenshots: Optional[str] = None) -> dict:
     viewports = {}
     try:
         with sync_playwright() as driver:
-            browser = driver.chromium.launch()
+            try:
+                browser = driver.chromium.launch()
+            except Error as exc:
+                raise BrowserUnavailable(f"Could not launch Chromium: {exc}") from exc
             for name, width, height in (("desktop", 1280, 800), ("narrow", 390, 844)):
                 page = browser.new_page(viewport={"width": width, "height": height}, offline=True)
                 errors = []

@@ -275,8 +275,16 @@ supported fields and schema versions strictly.
 
 ## Updates, planning, and public deployment
 
-At the start of a Skill task, the Agent runs `interactive-map-builder update --preflight` from the
-Skill root. The command checks release status, reuses a valid result for up to 24 hours, preserves
+An explicit single-layer task can build, bundle and verify in one command.
+
+```sh
+interactive-map-builder run assets/examples/csv-points/places.csv --template map-list --crs EPSG:4326 --x longitude --y latitude --locale en-US --title "Service locations" --id-field place_id --label-field name --search-fields name --filter-fields status --no-basemap --out dist --preflight --browser
+interactive-map-builder edit --dist dist --title "Service locations revised" --browser
+```
+
+Use `python scripts/cli.py` in a source checkout. Omit `--no-basemap` for the default online basemaps. For per-layer mappings or static figures use MapSpec. The optional Chromium check runs after the transaction commits. A failed or unavailable check returns a nonzero code and identifies the already-built map. For a short inspection response use `inspect --output inspection.json --summary-only`.
+
+The Agent uses `run --preflight` for routine builds or `interactive-map-builder update --preflight` at the start of a detailed Skill task. The check reuses a valid result for up to 24 hours, preserves
 the current installation, and reports new-version or check-status information when relevant. Map
 construction remains available offline. Set `IMB_DISABLE_AUTO_UPDATE=1` to disable the check.
 

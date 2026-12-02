@@ -184,12 +184,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 file=sys.stderr,
             )
             return 2
-    # argparse handles subcommand help/errors without importing the GIS engine.
-    # The builder retains its own parser entry point for source-checkout callers.
-    build_parser(prog="interactive-map-builder").parse_args(arguments)
+    return run_builder(arguments, prog="interactive-map-builder")
+
+
+def run_builder(arguments: Sequence[str], *, prog: str) -> int:
+    # Help and delivery checks do not need the GIS engine.
+    args = build_parser(prog=prog).parse_args(arguments)
+    if args.command == "verify":
+        from .verification import verify_command
+
+        return verify_command(args)
     from . import map_builder
 
-    return map_builder.main(arguments, prog="interactive-map-builder")
+    return map_builder.run_command(args)
 
 
 if __name__ == "__main__":

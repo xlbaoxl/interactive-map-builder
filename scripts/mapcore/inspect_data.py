@@ -556,6 +556,32 @@ def inspect_inputs(
     return result
 
 
+def compact_inspection(inspection: Mapping[str, Any], report_path: Path) -> Dict[str, Any]:
+    layers = []
+    for layer in inspection["layers"]:
+        issues = list(layer.get("blocking_issues", []))
+        if not layer["crs"] and not any("CRS" in issue for issue in issues):
+            issues.append("Confirm the source CRS.")
+        count = layer["feature_count"]
+        if not count:
+            issues.append("Layer has no features.")
+        sample_count = layer.get("sampled_feature_count")
+        nonempty = layer.get("non_empty_geometry_count")
+        if nonempty is not None and nonempty < (sample_count if sample_count is not None else count):
+            issues.append("Some inspected features have missing or empty geometry.")
+        summary = {key: layer[key] for key in
+                   ("layer_id", "name", "source", "feature_count", "geometry_types", "crs", "candidates")}
+        summary["blocking_issues"] = issues
+        if sample_count is not None:
+            summary["sampled_feature_count"] = sample_count
+        layers.append(summary)
+    recommendation = inspection["template_recommendation"]
+    blocked = recommendation.get("needs_confirmation") or any(layer["blocking_issues"] for layer in layers)
+    return {"status": "needs_confirmation" if blocked else "pass",
+            "report": str(report_path.resolve()), "layers": layers,
+            "template_recommendation": recommendation}
+
+
 def inspection_summary(inspection: Mapping[str, Any]) -> str:
     """Return a compact, readable summary suitable for the Skill's first round."""
 

@@ -61,6 +61,23 @@ def test_disabled_update_preflight_works_without_gis(tmp_path):
     assert json.loads(result.stdout)["status"] == "disabled"
 
 
+def test_verify_cli_does_not_import_gis(tmp_path, capsys):
+    from cli import main
+
+    source = tmp_path / "points.csv"
+    source.write_text("id,name,x,y\nA,North,118.1,39.6\n", encoding="utf-8")
+    dist = tmp_path / "dist"
+    assert main(["run", str(source), "--crs", "EPSG:4326", "--x", "x", "--y", "y",
+                 "--no-basemap", "--out", str(dist)]) == 0
+    capsys.readouterr()
+    result = _isolated(
+        f"import sys\nfrom cli import main\nassert main(['verify', '--dist', {str(dist)!r}]) == 0\n"
+        "assert 'mapcore.map_builder' not in sys.modules",
+        blocked=GIS + ("playwright", "jsonschema"),
+    )
+    assert json.loads(result.stdout)["status"] == "pass"
+
+
 def test_doctor_reports_missing_core_dependencies_as_json():
     result = _isolated('''
 import contextlib, io, json
