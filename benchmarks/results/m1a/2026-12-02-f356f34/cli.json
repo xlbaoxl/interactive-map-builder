@@ -1,0 +1,215 @@
+{
+  "python": "3.12.13",
+  "packages": {
+    "geopandas": "1.2.0",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0",
+    "pyogrio": "0.13.0",
+    "pyproj": "3.8.0",
+    "Jinja2": "3.1.6",
+    "matplotlib": "3.11.2",
+    "jsonschema": "4.26.0",
+    "requests": "2.34.2",
+    "playwright": "1.61.0",
+    "psutil": null
+  },
+  "commits": {
+    "baseline": "f356f34f5f830bc1ea2ea3e0387299ba46bc8c9a",
+    "candidate": "30323138c8e99e278abfca366f69a814bb4d3548"
+  },
+  "cases": {
+    "csv-demo": {
+      "inputs": [
+        {
+          "layer": "places",
+          "file": "places.csv",
+          "bytes": 379,
+          "sha256": "4761009637de2cae76762c37f4562ca675df2987eb91559051c0158a9a88058a",
+          "features": 6
+        }
+      ],
+      "builds": {
+        "baseline": {
+          "seconds": 1.9777255998924375,
+          "features": {
+            "places": 6
+          },
+          "html_bytes": 338644,
+          "html_sha256": "5896070f357533019d2ea6f586727d73a05c20c62c0f92f12a0679af912bfff8",
+          "cli_stdout_bytes": 321
+        },
+        "candidate": {
+          "seconds": 1.5674939998425543,
+          "features": {
+            "places": 6
+          },
+          "html_bytes": 338644,
+          "html_sha256": "5896070f357533019d2ea6f586727d73a05c20c62c0f92f12a0679af912bfff8",
+          "cli_stdout_bytes": 575
+        }
+      },
+      "html_byte_identical": true,
+      "verify": {
+        "baseline": {
+          "seconds": [
+            1.102422,
+            1.012238,
+            0.908443,
+            1.160763,
+            1.302335
+          ],
+          "median_seconds": 1.102422,
+          "imported_gis_modules": [
+            "geopandas",
+            "numpy",
+            "pandas",
+            "pyproj",
+            "shapely"
+          ],
+          "imported_builder": true
+        },
+        "candidate": {
+          "seconds": [
+            0.228424,
+            0.211906,
+            0.201742,
+            0.224479,
+            0.285845
+          ],
+          "median_seconds": 0.224479,
+          "imported_gis_modules": [],
+          "imported_builder": false
+        }
+      }
+    },
+    "multilayer-demo": {
+      "inputs": [
+        {
+          "layer": "neighborhoods",
+          "file": "neighborhoods.geojson",
+          "bytes": 30508,
+          "sha256": "aa12e883f1cd7624e16098abd241e0fca3167df0aa7b56c68552f67d0743a236",
+          "features": 4
+        },
+        {
+          "layer": "bike_routes",
+          "file": "bike_routes.geojson",
+          "bytes": 56460,
+          "sha256": "26be1bfd38c1039bd2155b41a434fccf7e7257dfd7fffdf8d22b4302d84f9342",
+          "features": 36
+        },
+        {
+          "layer": "subway_stations",
+          "file": "subway_stations.geojson",
+          "bytes": 4241,
+          "sha256": "f7acab640a7e20579bae334751150aeb662e590c830052d0b1a5f4150b7bd9a8",
+          "features": 16
+        }
+      ],
+      "builds": {
+        "baseline": {
+          "seconds": 1.2830382001120597,
+          "features": {
+            "neighborhoods": 4,
+            "bike_routes": 36,
+            "subway_stations": 16
+          },
+          "html_bytes": 411824,
+          "html_sha256": "45466240cdab849977d6975cc0e1e20d117e0c99a7b3c928bc993d347d12c960",
+          "cli_stdout_bytes": 328
+        },
+        "candidate": {
+          "seconds": 1.2126998000312597,
+          "features": {
+            "neighborhoods": 4,
+            "bike_routes": 36,
+            "subway_stations": 16
+          },
+          "html_bytes": 411824,
+          "html_sha256": "45466240cdab849977d6975cc0e1e20d117e0c99a7b3c928bc993d347d12c960",
+          "cli_stdout_bytes": 592
+        }
+      },
+      "html_byte_identical": true,
+      "inspect": {
+        "baseline_stdout_bytes": 14078,
+        "candidate_stdout_bytes": 2335,
+        "detailed_report_bytes": 12473,
+        "detailed_report_equal": true,
+        "summary_status": "needs_confirmation"
+      }
+    },
+    "poi-10000": {
+      "inputs": [
+        {
+          "layer": "points",
+          "file": "facilities.csv",
+          "bytes": 599151,
+          "sha256": "c23923599efbe77005c6add06d0eab13fccbadf25c4a9558f5ccc08ff10786b8",
+          "features": 10000
+        }
+      ],
+      "builds": {
+        "baseline": {
+          "seconds": 1.3065752000547945,
+          "features": {
+            "points": 10000
+          },
+          "html_bytes": 2664673,
+          "html_sha256": "a11c62f152d923f490998b9b23eebba0288633b222c22b330b0c73e135aad0c8",
+          "cli_stdout_bytes": 322
+        },
+        "candidate": {
+          "seconds": 1.3393532000482082,
+          "features": {
+            "points": 10000
+          },
+          "html_bytes": 2664673,
+          "html_sha256": "a11c62f152d923f490998b9b23eebba0288633b222c22b330b0c73e135aad0c8",
+          "cli_stdout_bytes": 630
+        }
+      },
+      "html_byte_identical": true,
+      "verify": {
+        "baseline": {
+          "seconds": [
+            0.981362,
+            1.072406,
+            0.958417,
+            0.935901,
+            0.948639
+          ],
+          "median_seconds": 0.958417,
+          "imported_gis_modules": [
+            "geopandas",
+            "numpy",
+            "pandas",
+            "pyproj",
+            "shapely"
+          ],
+          "imported_builder": true
+        },
+        "candidate": {
+          "seconds": [
+            0.223821,
+            0.216477,
+            0.229527,
+            0.211838,
+            0.22725
+          ],
+          "median_seconds": 0.223821,
+          "imported_gis_modules": [],
+          "imported_builder": false
+        }
+      },
+      "inspect": {
+        "baseline_stdout_bytes": 4874,
+        "candidate_stdout_bytes": 1106,
+        "detailed_report_bytes": 4233,
+        "detailed_report_equal": true,
+        "summary_status": "pass"
+      }
+    }
+  }
+}

@@ -12,10 +12,12 @@ ALLOWED_FILES = {
     ROOT / "CHANGELOG.md",
     ROOT / "MAPFORM_1.0.md",
     ROOT / "benchmarks" / "M0_BASELINE.md",
+    ROOT / "benchmarks" / "M1A_AGENT_FAST_PATH.md",
     ROOT / "scripts" / "mapcore" / "resources" / "locales" / "zh-CN.json",
 }
 ALLOWED_DIRECTORIES = {
     ROOT / "assets" / "examples",
+    ROOT / "benchmarks" / "results",
     ROOT / "evals",
     ROOT / "tests",
 }

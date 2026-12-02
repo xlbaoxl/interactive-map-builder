@@ -255,7 +255,7 @@ interactive-map-builder doctor
 打包的 [JSON Schema](scripts/mapcore/resources/map-spec.schema.json) 定义 MapSpec 的机器契约。
 配置采用规范的 `snake_case` 字段，Schema 对支持字段与版本进行严格校验。
 
-## 版本更新、计划模式与公网发布
+## 常规制图与标题修改
 
 字段和坐标已明确的单图层任务，可用一条命令完成制图、打包和验证。
 
@@ -265,6 +265,8 @@ interactive-map-builder edit --dist dist --title "Service locations revised" --b
 ```
 
 源码目录可用 `python scripts/cli.py`。省略 `--no-basemap` 时沿用默认在线底图。多层字段映射和静态图使用 MapSpec。可选的 Chromium 检查在交付提交后执行。如果失败或不可用，命令返回非零状态并给出已生成的地图路径。`inspect --output inspection.json --summary-only` 在终端返回短 JSON，详细报告仍写入文件。
+
+## 版本更新、计划模式与公网发布
 
 常规任务使用 `run --preflight`，详细流程使用 `interactive-map-builder update --preflight`。检查有效结果最多缓存 24 小时，并
 保持当前安装原样；发现新版本或检查异常时给出提示。离线环境可继续地图制作，设置

@@ -39,6 +39,8 @@ def test_skill_metadata_is_concise_complete_and_intent_driven():
     assert "static slide or paper presets only when requested" in body
     assert "interactive-map-builder doctor" in body
     assert "--browser --screenshots" in body
+    assert body.index("scripts/cli.py run") < body.index("## Inspect and choose")
+    assert body.index("scripts/cli.py edit") < body.index("## Inspect and choose")
 
 
 def test_openai_interface_mentions_skill_and_user_intent():

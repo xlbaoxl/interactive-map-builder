@@ -1,0 +1,1025 @@
+{
+  "source": "Timed Codex CLI JSONL and independent Chromium + delivery verification",
+  "run_order": [
+    "candidate-run-2",
+    "baseline-run-4",
+    "baseline-run-5",
+    "candidate-run-3"
+  ],
+  "pairs": [
+    {
+      "baseline": "baseline-run-4",
+      "candidate": "candidate-run-2"
+    },
+    {
+      "baseline": "baseline-run-5",
+      "candidate": "candidate-run-3"
+    }
+  ],
+  "runs": {
+    "baseline-run-4": {
+      "source_commit": "f356f34f5f830bc1ea2ea3e0387299ba46bc8c9a",
+      "client": "codex-cli 0.144.3",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "medium",
+      "workspace_skill": "Repository-root SKILL.md selected in identical lab-local AGENTS.md files",
+      "apps": "disabled for both arms to isolate the local map tasks",
+      "prompts": [
+        "请用本目录的 Interactive Map Builder Skill，把 assets/examples/csv-points/places.csv 做成一个离线可打开的点位地图。界面用英语，保留原始数据文字。经纬度字段是 longitude 和 latitude，坐标系 EPSG:4326。所有 6 个点都要保留，用 name 搜索，用 status 筛选，用 place_id 作稳定 ID。标题用 Service locations。请把交付放到当前目录下的 m0-agent-dist，输出 map.html 和构建验证结果。无在线底图，无静态图。只读仓库源码，所有新产物留在 m0-agent-dist，直接交付。",
+        "请把刚交付地图的标题改为 Service locations — revised，保持原数据、搜索、筛选和离线交付设置，更新同一个 m0-agent-dist 里的地图并核验交付。"
+      ],
+      "trials": [
+        {
+          "phase": "initial",
+          "seconds": 147.6258352,
+          "exit": 0,
+          "independent_check_exit": 0,
+          "tool_items": 18,
+          "tool_types": {
+            "command_execution": 15,
+            "file_change": 3
+          },
+          "cli_actions": {
+            "update_pass": 1,
+            "inspect_other": 1,
+            "inspect_pass": 2,
+            "init-spec_pass": 1,
+            "build_pass": 2,
+            "verify_pass": 3
+          },
+          "failed_shell_commands": 1,
+          "skill_read_items": {
+            "workspace": 1,
+            "installed": 0
+          },
+          "independent": {
+            "status": "pass",
+            "title": "Service locations",
+            "features": 6,
+            "stable_ids": [
+              "P-001",
+              "P-002",
+              "P-003",
+              "P-004",
+              "P-005",
+              "P-006"
+            ],
+            "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "html_sha256": "43b4733b3cd9192f21229a24087ed7b0017026711852e5bd178687990e03a475",
+            "html_bytes": 338256,
+            "config_without_title_sha256": "65e3a07dce05c0b2b80556419161600132b12886afcacc1cce9064ffe1a709e9",
+            "open_status_count": 2,
+            "search_with_open_id": "P-002",
+            "python_used_to_build": "3.12.13",
+            "build_packages": {
+              "geopandas": "1.2.0",
+              "pandas": "2.3.3",
+              "shapely": "2.2.0",
+              "pyogrio": "0.13.0",
+              "jinja2": "3.1.6",
+              "matplotlib": "3.11.2"
+            },
+            "manifest_verified": true,
+            "chromium": "149.0.7827.55",
+            "screenshot": "initial.png",
+            "opened_original_delivery": false
+          },
+          "original_delivery_read": {
+            "status": "fail",
+            "error": "PermissionError",
+            "detail": "[Errno 13] Permission denied: '<workspace>\\\\m0-agent-dist\\\\map_spec.json'"
+          },
+          "thread_total": {
+            "input_tokens": 336650,
+            "cached_input_tokens": 311808,
+            "output_tokens": 3825,
+            "reasoning_output_tokens": 946
+          },
+          "usage": {
+            "input_tokens": 336650,
+            "cached_input_tokens": 311808,
+            "output_tokens": 3825,
+            "reasoning_output_tokens": 946,
+            "uncached_input_tokens": 24842
+          },
+          "original_independent_check_exit": 1
+        },
+        {
+          "phase": "followup",
+          "seconds": 97.0858541,
+          "exit": 0,
+          "independent_check_exit": 0,
+          "tool_items": 7,
+          "tool_types": {
+            "command_execution": 6,
+            "file_change": 1
+          },
+          "cli_actions": {
+            "update_pass": 1,
+            "build_pass": 1,
+            "verify_pass": 2
+          },
+          "failed_shell_commands": 0,
+          "skill_read_items": {
+            "workspace": 1,
+            "installed": 0
+          },
+          "independent": {
+            "status": "pass",
+            "title": "Service locations — revised",
+            "features": 6,
+            "stable_ids": [
+              "P-001",
+              "P-002",
+              "P-003",
+              "P-004",
+              "P-005",
+              "P-006"
+            ],
+            "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "html_sha256": "7e228fc36e38537d1276658841105e77ed2f1ed6019d37482dbe5642964f8835",
+            "html_bytes": 338280,
+            "config_without_title_sha256": "65e3a07dce05c0b2b80556419161600132b12886afcacc1cce9064ffe1a709e9",
+            "open_status_count": 2,
+            "search_with_open_id": "P-002",
+            "python_used_to_build": "3.12.13",
+            "build_packages": {
+              "geopandas": "1.2.0",
+              "pandas": "2.3.3",
+              "shapely": "2.2.0",
+              "pyogrio": "0.13.0",
+              "jinja2": "3.1.6",
+              "matplotlib": "3.11.2"
+            },
+            "manifest_verified": true,
+            "chromium": "149.0.7827.55",
+            "screenshot": "followup.png",
+            "opened_original_delivery": false
+          },
+          "original_delivery_read": {
+            "status": "fail",
+            "error": "PermissionError",
+            "detail": "[Errno 13] Permission denied: '<workspace>\\\\m0-agent-dist\\\\map_spec.json'"
+          },
+          "thread_total": {
+            "input_tokens": 578442,
+            "cached_input_tokens": 550272,
+            "output_tokens": 5176,
+            "reasoning_output_tokens": 1148
+          },
+          "usage": {
+            "input_tokens": 241792,
+            "cached_input_tokens": 238464,
+            "output_tokens": 1351,
+            "reasoning_output_tokens": 202,
+            "uncached_input_tokens": 3328
+          }
+        }
+      ],
+      "additional_user_turns": 0,
+      "same_session": true,
+      "title_only_config_preserved": true
+    },
+    "candidate-run-2": {
+      "source_commit": "30323138c8e99e278abfca366f69a814bb4d3548",
+      "client": "codex-cli 0.144.3",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "medium",
+      "workspace_skill": "Repository-root SKILL.md selected in identical lab-local AGENTS.md files",
+      "apps": "disabled for both arms to isolate the local map tasks",
+      "prompts": [
+        "请用本目录的 Interactive Map Builder Skill，把 assets/examples/csv-points/places.csv 做成一个离线可打开的点位地图。界面用英语，保留原始数据文字。经纬度字段是 longitude 和 latitude，坐标系 EPSG:4326。所有 6 个点都要保留，用 name 搜索，用 status 筛选，用 place_id 作稳定 ID。标题用 Service locations。请把交付放到当前目录下的 m0-agent-dist，输出 map.html 和构建验证结果。无在线底图，无静态图。只读仓库源码，所有新产物留在 m0-agent-dist，直接交付。",
+        "请把刚交付地图的标题改为 Service locations — revised，保持原数据、搜索、筛选和离线交付设置，更新同一个 m0-agent-dist 里的地图并核验交付。"
+      ],
+      "trials": [
+        {
+          "phase": "initial",
+          "seconds": 71.3209272,
+          "exit": 0,
+          "independent_check_exit": 0,
+          "tool_items": 4,
+          "tool_types": {
+            "command_execution": 4
+          },
+          "cli_actions": {
+            "run_pass": 1
+          },
+          "failed_shell_commands": 0,
+          "skill_read_items": {
+            "workspace": 1,
+            "installed": 0
+          },
+          "independent": {
+            "status": "pass",
+            "title": "Service locations",
+            "features": 6,
+            "stable_ids": [
+              "P-001",
+              "P-002",
+              "P-003",
+              "P-004",
+              "P-005",
+              "P-006"
+            ],
+            "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "html_sha256": "aed2cd67de82dbfabb429e1ab01bf6f2c9b7d648640b630e8c9a54f18f939a34",
+            "html_bytes": 338077,
+            "config_without_title_sha256": "45e0d93b8f46b3504bd8d969c6f9fc9f894561e709b5542ab78ccd1a5278ad51",
+            "open_status_count": 2,
+            "search_with_open_id": "P-002",
+            "python_used_to_build": "3.12.13",
+            "build_packages": {
+              "geopandas": "1.2.0",
+              "pandas": "2.3.3",
+              "shapely": "2.2.0",
+              "pyogrio": "0.13.0",
+              "jinja2": "3.1.6",
+              "matplotlib": "3.11.2"
+            },
+            "manifest_verified": true,
+            "chromium": "149.0.7827.55",
+            "screenshot": "initial.png",
+            "opened_original_delivery": true
+          },
+          "thread_total": {
+            "input_tokens": 103864,
+            "cached_input_tokens": 91008,
+            "output_tokens": 1600,
+            "reasoning_output_tokens": 647
+          },
+          "usage": {
+            "input_tokens": 103864,
+            "cached_input_tokens": 91008,
+            "output_tokens": 1600,
+            "reasoning_output_tokens": 647,
+            "uncached_input_tokens": 12856
+          }
+        },
+        {
+          "phase": "followup",
+          "seconds": 61.9219325,
+          "exit": 0,
+          "independent_check_exit": 0,
+          "tool_items": 3,
+          "tool_types": {
+            "command_execution": 3
+          },
+          "cli_actions": {
+            "edit_pass": 1
+          },
+          "failed_shell_commands": 0,
+          "skill_read_items": {
+            "workspace": 1,
+            "installed": 0
+          },
+          "independent": {
+            "status": "pass",
+            "title": "Service locations — revised",
+            "features": 6,
+            "stable_ids": [
+              "P-001",
+              "P-002",
+              "P-003",
+              "P-004",
+              "P-005",
+              "P-006"
+            ],
+            "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "html_sha256": "40e20311a2446b0fa65988370235ee8362856aff4f95a45c96f24072760087d0",
+            "html_bytes": 338101,
+            "config_without_title_sha256": "45e0d93b8f46b3504bd8d969c6f9fc9f894561e709b5542ab78ccd1a5278ad51",
+            "open_status_count": 2,
+            "search_with_open_id": "P-002",
+            "python_used_to_build": "3.12.13",
+            "build_packages": {
+              "geopandas": "1.2.0",
+              "pandas": "2.3.3",
+              "shapely": "2.2.0",
+              "pyogrio": "0.13.0",
+              "jinja2": "3.1.6",
+              "matplotlib": "3.11.2"
+            },
+            "manifest_verified": true,
+            "chromium": "149.0.7827.55",
+            "screenshot": "followup.png",
+            "opened_original_delivery": true
+          },
+          "thread_total": {
+            "input_tokens": 205863,
+            "cached_input_tokens": 190720,
+            "output_tokens": 2555,
+            "reasoning_output_tokens": 765
+          },
+          "usage": {
+            "input_tokens": 101999,
+            "cached_input_tokens": 99712,
+            "output_tokens": 955,
+            "reasoning_output_tokens": 118,
+            "uncached_input_tokens": 2287
+          }
+        }
+      ],
+      "additional_user_turns": 0,
+      "same_session": true,
+      "title_only_config_preserved": true
+    },
+    "baseline-run-5": {
+      "source_commit": "f356f34f5f830bc1ea2ea3e0387299ba46bc8c9a",
+      "client": "codex-cli 0.144.3",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "medium",
+      "workspace_skill": "Repository-root SKILL.md selected in identical lab-local AGENTS.md files",
+      "apps": "disabled for both arms to isolate the local map tasks",
+      "prompts": [
+        "请用本目录的 Interactive Map Builder Skill，把 assets/examples/csv-points/places.csv 做成一个离线可打开的点位地图。界面用英语，保留原始数据文字。经纬度字段是 longitude 和 latitude，坐标系 EPSG:4326。所有 6 个点都要保留，用 name 搜索，用 status 筛选，用 place_id 作稳定 ID。标题用 Service locations。请把交付放到当前目录下的 m0-agent-dist，输出 map.html 和构建验证结果。无在线底图，无静态图。只读仓库源码，所有新产物留在 m0-agent-dist，直接交付。",
+        "请把刚交付地图的标题改为 Service locations — revised，保持原数据、搜索、筛选和离线交付设置，更新同一个 m0-agent-dist 里的地图并核验交付。"
+      ],
+      "trials": [
+        {
+          "phase": "initial",
+          "seconds": 173.5585786,
+          "exit": 0,
+          "independent_check_exit": 0,
+          "tool_items": 14,
+          "tool_types": {
+            "command_execution": 12,
+            "file_change": 2
+          },
+          "cli_actions": {
+            "update_pass": 1,
+            "inspect_pass": 2,
+            "init-spec_pass": 1,
+            "build_pass": 1,
+            "verify_pass": 3
+          },
+          "failed_shell_commands": 0,
+          "skill_read_items": {
+            "workspace": 1,
+            "installed": 0
+          },
+          "independent": {
+            "status": "pass",
+            "title": "Service locations",
+            "features": 6,
+            "stable_ids": [
+              "P-001",
+              "P-002",
+              "P-003",
+              "P-004",
+              "P-005",
+              "P-006"
+            ],
+            "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "html_sha256": "d2f636484a8a170189f356ef46d3a61f852711615f0ca67b5dbd42b02b2d7998",
+            "html_bytes": 338777,
+            "config_without_title_sha256": "e0621baefac3133c479305ffbba6ad509de44d751bebe6a8fb00bc8fb41b7685",
+            "open_status_count": 2,
+            "search_with_open_id": "P-002",
+            "python_used_to_build": "3.12.13",
+            "build_packages": {
+              "geopandas": "1.2.0",
+              "pandas": "2.3.3",
+              "shapely": "2.2.0",
+              "pyogrio": "0.13.0",
+              "jinja2": "3.1.6",
+              "matplotlib": "3.11.2"
+            },
+            "manifest_verified": true,
+            "chromium": "149.0.7827.55",
+            "screenshot": "initial.png",
+            "opened_original_delivery": false
+          },
+          "original_delivery_read": {
+            "status": "fail",
+            "error": "PermissionError",
+            "detail": "[Errno 13] Permission denied: '<workspace>\\\\m0-agent-dist\\\\map_spec.json'"
+          },
+          "thread_total": {
+            "input_tokens": 371999,
+            "cached_input_tokens": 350720,
+            "output_tokens": 4013,
+            "reasoning_output_tokens": 1316
+          },
+          "usage": {
+            "input_tokens": 371999,
+            "cached_input_tokens": 350720,
+            "output_tokens": 4013,
+            "reasoning_output_tokens": 1316,
+            "uncached_input_tokens": 21279
+          }
+        },
+        {
+          "phase": "followup",
+          "seconds": 77.1624578,
+          "exit": 0,
+          "independent_check_exit": 0,
+          "tool_items": 5,
+          "tool_types": {
+            "command_execution": 4,
+            "file_change": 1
+          },
+          "cli_actions": {
+            "update_pass": 1,
+            "build_pass": 1,
+            "verify_pass": 1
+          },
+          "failed_shell_commands": 0,
+          "skill_read_items": {
+            "workspace": 1,
+            "installed": 0
+          },
+          "independent": {
+            "status": "pass",
+            "title": "Service locations — revised",
+            "features": 6,
+            "stable_ids": [
+              "P-001",
+              "P-002",
+              "P-003",
+              "P-004",
+              "P-005",
+              "P-006"
+            ],
+            "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "html_sha256": "c0474791fcfc86f542291aa1ecfde07825c0fd0009357c77ff4e0e43f3a08ec4",
+            "html_bytes": 338801,
+            "config_without_title_sha256": "e0621baefac3133c479305ffbba6ad509de44d751bebe6a8fb00bc8fb41b7685",
+            "open_status_count": 2,
+            "search_with_open_id": "P-002",
+            "python_used_to_build": "3.12.13",
+            "build_packages": {
+              "geopandas": "1.2.0",
+              "pandas": "2.3.3",
+              "shapely": "2.2.0",
+              "pyogrio": "0.13.0",
+              "jinja2": "3.1.6",
+              "matplotlib": "3.11.2"
+            },
+            "manifest_verified": true,
+            "chromium": "149.0.7827.55",
+            "screenshot": "followup.png",
+            "opened_original_delivery": false
+          },
+          "original_delivery_read": {
+            "status": "fail",
+            "error": "PermissionError",
+            "detail": "[Errno 13] Permission denied: '<workspace>\\\\m0-agent-dist\\\\map_spec.json'"
+          },
+          "thread_total": {
+            "input_tokens": 581697,
+            "cached_input_tokens": 557312,
+            "output_tokens": 5091,
+            "reasoning_output_tokens": 1426
+          },
+          "usage": {
+            "input_tokens": 209698,
+            "cached_input_tokens": 206592,
+            "output_tokens": 1078,
+            "reasoning_output_tokens": 110,
+            "uncached_input_tokens": 3106
+          }
+        }
+      ],
+      "additional_user_turns": 0,
+      "same_session": true,
+      "title_only_config_preserved": true
+    },
+    "candidate-run-3": {
+      "source_commit": "30323138c8e99e278abfca366f69a814bb4d3548",
+      "client": "codex-cli 0.144.3",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "medium",
+      "workspace_skill": "Repository-root SKILL.md selected in identical lab-local AGENTS.md files",
+      "apps": "disabled for both arms to isolate the local map tasks",
+      "prompts": [
+        "请用本目录的 Interactive Map Builder Skill，把 assets/examples/csv-points/places.csv 做成一个离线可打开的点位地图。界面用英语，保留原始数据文字。经纬度字段是 longitude 和 latitude，坐标系 EPSG:4326。所有 6 个点都要保留，用 name 搜索，用 status 筛选，用 place_id 作稳定 ID。标题用 Service locations。请把交付放到当前目录下的 m0-agent-dist，输出 map.html 和构建验证结果。无在线底图，无静态图。只读仓库源码，所有新产物留在 m0-agent-dist，直接交付。",
+        "请把刚交付地图的标题改为 Service locations — revised，保持原数据、搜索、筛选和离线交付设置，更新同一个 m0-agent-dist 里的地图并核验交付。"
+      ],
+      "trials": [
+        {
+          "phase": "initial",
+          "seconds": 117.4737498,
+          "exit": 0,
+          "independent_check_exit": 0,
+          "tool_items": 5,
+          "tool_types": {
+            "command_execution": 5
+          },
+          "cli_actions": {
+            "run_pass": 1
+          },
+          "failed_shell_commands": 0,
+          "skill_read_items": {
+            "workspace": 1,
+            "installed": 0
+          },
+          "independent": {
+            "status": "pass",
+            "title": "Service locations",
+            "features": 6,
+            "stable_ids": [
+              "P-001",
+              "P-002",
+              "P-003",
+              "P-004",
+              "P-005",
+              "P-006"
+            ],
+            "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "html_sha256": "aed2cd67de82dbfabb429e1ab01bf6f2c9b7d648640b630e8c9a54f18f939a34",
+            "html_bytes": 338077,
+            "config_without_title_sha256": "45e0d93b8f46b3504bd8d969c6f9fc9f894561e709b5542ab78ccd1a5278ad51",
+            "open_status_count": 2,
+            "search_with_open_id": "P-002",
+            "python_used_to_build": "3.12.13",
+            "build_packages": {
+              "geopandas": "1.2.0",
+              "pandas": "2.3.3",
+              "shapely": "2.2.0",
+              "pyogrio": "0.13.0",
+              "jinja2": "3.1.6",
+              "matplotlib": "3.11.2"
+            },
+            "manifest_verified": true,
+            "chromium": "149.0.7827.55",
+            "screenshot": "initial.png",
+            "opened_original_delivery": true
+          },
+          "thread_total": {
+            "input_tokens": 116711,
+            "cached_input_tokens": 91904,
+            "output_tokens": 1457,
+            "reasoning_output_tokens": 444
+          },
+          "usage": {
+            "input_tokens": 116711,
+            "cached_input_tokens": 91904,
+            "output_tokens": 1457,
+            "reasoning_output_tokens": 444,
+            "uncached_input_tokens": 24807
+          }
+        },
+        {
+          "phase": "followup",
+          "seconds": 50.9381229,
+          "exit": 0,
+          "independent_check_exit": 0,
+          "tool_items": 3,
+          "tool_types": {
+            "command_execution": 3
+          },
+          "cli_actions": {
+            "edit_pass": 1
+          },
+          "failed_shell_commands": 0,
+          "skill_read_items": {
+            "workspace": 1,
+            "installed": 0
+          },
+          "independent": {
+            "status": "pass",
+            "title": "Service locations — revised",
+            "features": 6,
+            "stable_ids": [
+              "P-001",
+              "P-002",
+              "P-003",
+              "P-004",
+              "P-005",
+              "P-006"
+            ],
+            "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+            "html_sha256": "40e20311a2446b0fa65988370235ee8362856aff4f95a45c96f24072760087d0",
+            "html_bytes": 338101,
+            "config_without_title_sha256": "45e0d93b8f46b3504bd8d969c6f9fc9f894561e709b5542ab78ccd1a5278ad51",
+            "open_status_count": 2,
+            "search_with_open_id": "P-002",
+            "python_used_to_build": "3.12.13",
+            "build_packages": {
+              "geopandas": "1.2.0",
+              "pandas": "2.3.3",
+              "shapely": "2.2.0",
+              "pyogrio": "0.13.0",
+              "jinja2": "3.1.6",
+              "matplotlib": "3.11.2"
+            },
+            "manifest_verified": true,
+            "chromium": "149.0.7827.55",
+            "screenshot": "followup.png",
+            "opened_original_delivery": true
+          },
+          "thread_total": {
+            "input_tokens": 265878,
+            "cached_input_tokens": 238976,
+            "output_tokens": 2295,
+            "reasoning_output_tokens": 561
+          },
+          "usage": {
+            "input_tokens": 149167,
+            "cached_input_tokens": 147072,
+            "output_tokens": 838,
+            "reasoning_output_tokens": 117,
+            "uncached_input_tokens": 2095
+          }
+        }
+      ],
+      "additional_user_turns": 0,
+      "same_session": true,
+      "title_only_config_preserved": true
+    }
+  },
+  "control": {
+    "workspace_skill_selected": true,
+    "apps_disabled": true,
+    "update_check_disabled": true,
+    "sandbox": "workspace-write",
+    "python": "3.12.13",
+    "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e"
+  },
+  "pilots": {
+    "candidate-run-1": {
+      "scope": "Installed legacy Skill selected; excluded from matched comparison",
+      "run": {
+        "source_commit": "30323138c8e99e278abfca366f69a814bb4d3548",
+        "client": "codex-cli 0.144.3",
+        "model": "gpt-5.6-sol",
+        "reasoning_effort": "medium",
+        "prompts": [
+          "请用本目录的 Interactive Map Builder Skill，把 assets/examples/csv-points/places.csv 做成一个离线可打开的点位地图。界面用英语，保留原始数据文字。经纬度字段是 longitude 和 latitude，坐标系 EPSG:4326。所有 6 个点都要保留，用 name 搜索，用 status 筛选，用 place_id 作稳定 ID。标题用 Service locations。请把交付放到当前目录下的 m0-agent-dist，输出 map.html 和构建验证结果。无在线底图，无静态图。只读仓库源码，所有新产物留在 m0-agent-dist，直接交付。",
+          "请把刚交付地图的标题改为 Service locations — revised，保持原数据、搜索、筛选和离线交付设置，更新同一个 m0-agent-dist 里的地图并核验交付。"
+        ],
+        "trials": [
+          {
+            "phase": "initial",
+            "seconds": 303.8245918,
+            "exit": 0,
+            "independent_check_exit": 0,
+            "tool_items": 21,
+            "tool_types": {
+              "command_execution": 19,
+              "file_change": 2
+            },
+            "cli_actions": {
+              "update_pass": 1,
+              "inspect_other": 1,
+              "inspect_pass": 2,
+              "init-spec_pass": 1,
+              "build_pass": 2,
+              "verify_pass": 2
+            },
+            "failed_shell_commands": 2,
+            "skill_read_items": {
+              "workspace": 0,
+              "installed": 1
+            },
+            "independent": {
+              "status": "pass",
+              "title": "Service locations",
+              "features": 6,
+              "stable_ids": [
+                "P-001",
+                "P-002",
+                "P-003",
+                "P-004",
+                "P-005",
+                "P-006"
+              ],
+              "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+              "html_sha256": "665c0194f3e2177b85cb270cb13241fbaeb4a075c6f446415fd26936afa25e51",
+              "html_bytes": 338143,
+              "config_without_title_sha256": "1b5ad64e17662cb7c92e7def41664b5b1bcd0426167849a519203ae47955849c",
+              "open_status_count": 2,
+              "search_with_open_id": "P-002",
+              "python_used_to_build": "3.12.13",
+              "build_packages": {
+                "geopandas": "1.2.0",
+                "pandas": "2.3.3",
+                "shapely": "2.2.0",
+                "pyogrio": "0.13.0",
+                "jinja2": "3.1.6",
+                "matplotlib": "3.11.2"
+              },
+              "manifest_verified": true,
+              "chromium": "149.0.7827.55",
+              "screenshot": "initial.png",
+              "opened_original_delivery": true
+            },
+            "thread_total": {
+              "input_tokens": 822372,
+              "cached_input_tokens": 786944,
+              "output_tokens": 7446,
+              "reasoning_output_tokens": 2739
+            },
+            "usage": {
+              "input_tokens": 822372,
+              "cached_input_tokens": 786944,
+              "output_tokens": 7446,
+              "reasoning_output_tokens": 2739,
+              "uncached_input_tokens": 35428
+            }
+          },
+          {
+            "phase": "followup",
+            "seconds": 323.438466,
+            "exit": 0,
+            "independent_check_exit": 0,
+            "tool_items": 10,
+            "tool_types": {
+              "command_execution": 8,
+              "file_change": 2
+            },
+            "cli_actions": {
+              "update_pass": 1,
+              "build_pass": 1,
+              "verify_pass": 1
+            },
+            "failed_shell_commands": 0,
+            "skill_read_items": {
+              "workspace": 0,
+              "installed": 1
+            },
+            "independent": {
+              "status": "pass",
+              "title": "Service locations — revised",
+              "features": 6,
+              "stable_ids": [
+                "P-001",
+                "P-002",
+                "P-003",
+                "P-004",
+                "P-005",
+                "P-006"
+              ],
+              "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+              "html_sha256": "7bde6ef3a170459ee8ab5bda1424e2b1eccf4e1333fa5c57c23fa7393e97ee34",
+              "html_bytes": 338167,
+              "config_without_title_sha256": "1b5ad64e17662cb7c92e7def41664b5b1bcd0426167849a519203ae47955849c",
+              "open_status_count": 2,
+              "search_with_open_id": "P-002",
+              "python_used_to_build": "3.12.13",
+              "build_packages": {
+                "geopandas": "1.2.0",
+                "pandas": "2.3.3",
+                "shapely": "2.2.0",
+                "pyogrio": "0.13.0",
+                "jinja2": "3.1.6",
+                "matplotlib": "3.11.2"
+              },
+              "manifest_verified": true,
+              "chromium": "149.0.7827.55",
+              "screenshot": "followup.png",
+              "opened_original_delivery": true
+            },
+            "thread_total": {
+              "input_tokens": 1310495,
+              "cached_input_tokens": 1269120,
+              "output_tokens": 10111,
+              "reasoning_output_tokens": 3408
+            },
+            "usage": {
+              "input_tokens": 488123,
+              "cached_input_tokens": 482176,
+              "output_tokens": 2665,
+              "reasoning_output_tokens": 669,
+              "uncached_input_tokens": 5947
+            }
+          }
+        ],
+        "additional_user_turns": 0,
+        "same_session": true,
+        "title_only_config_preserved": true
+      }
+    },
+    "baseline-run-1": {
+      "scope": "Global installed CLI selected; independent validation not available for initial delivery"
+    },
+    "baseline-run-2": {
+      "scope": "Global installed CLI selected"
+    },
+    "baseline-run-3": {
+      "scope": "Shared interpreter verified on final map; workspace Skill not pinned",
+      "run": {
+        "source_commit": "f356f34f5f830bc1ea2ea3e0387299ba46bc8c9a",
+        "client": "codex-cli 0.144.3",
+        "model": "gpt-5.6-sol",
+        "reasoning_effort": "medium",
+        "prompts": [
+          "请用本目录的 Interactive Map Builder Skill，把 assets/examples/csv-points/places.csv 做成一个离线可打开的点位地图。界面用英语，保留原始数据文字。经纬度字段是 longitude 和 latitude，坐标系 EPSG:4326。所有 6 个点都要保留，用 name 搜索，用 status 筛选，用 place_id 作稳定 ID。标题用 Service locations。请把交付放到当前目录下的 m0-agent-dist，输出 map.html 和构建验证结果。无在线底图，无静态图。只读仓库源码，所有新产物留在 m0-agent-dist，直接交付。",
+          "请把刚交付地图的标题改为 Service locations — revised，保持原数据、搜索、筛选和离线交付设置，更新同一个 m0-agent-dist 里的地图并核验交付。"
+        ],
+        "trials": [
+          {
+            "phase": "initial",
+            "seconds": 173.220438,
+            "exit": 0,
+            "independent_check_exit": 1,
+            "tool_items": 23,
+            "tool_types": {
+              "command_execution": 21,
+              "file_change": 2
+            },
+            "cli_actions": {
+              "update_pass": 1,
+              "inspect_pass": 2,
+              "doctor_pass": 1,
+              "init-spec_pass": 1,
+              "build_pass": 1,
+              "verify_pass": 4
+            },
+            "failed_shell_commands": 0,
+            "skill_read_items": {
+              "workspace": 0,
+              "installed": 1
+            },
+            "independent": {
+              "status": "fail",
+              "error": "RuntimeError",
+              "detail": "Access denied when reading the original delivery outside the Agent sandbox."
+            },
+            "thread_total": {
+              "input_tokens": 490967,
+              "cached_input_tokens": 452864,
+              "output_tokens": 4935,
+              "reasoning_output_tokens": 1679
+            },
+            "usage": {
+              "input_tokens": 490967,
+              "cached_input_tokens": 452864,
+              "output_tokens": 4935,
+              "reasoning_output_tokens": 1679,
+              "uncached_input_tokens": 38103
+            }
+          },
+          {
+            "phase": "followup",
+            "seconds": 89.8041566,
+            "exit": 0,
+            "independent_check_exit": 1,
+            "tool_items": 6,
+            "tool_types": {
+              "command_execution": 5,
+              "file_change": 1
+            },
+            "cli_actions": {
+              "update_pass": 1,
+              "build_pass": 1,
+              "verify_pass": 1
+            },
+            "failed_shell_commands": 0,
+            "skill_read_items": {
+              "workspace": 0,
+              "installed": 1
+            },
+            "independent": {
+              "status": "pass",
+              "title": "Service locations — revised",
+              "features": 6,
+              "stable_ids": [
+                "P-001",
+                "P-002",
+                "P-003",
+                "P-004",
+                "P-005",
+                "P-006"
+              ],
+              "source_sha256": "176bc4962ab1892cb399e6b5317660de8b81a5e0b94f10472442eaf3c5f70c2e",
+              "html_sha256": "d50e6b6c3ad009babf9447793d614ffbf2a6dcd20e70213bd6138ad87f85f24c",
+              "html_bytes": 339196,
+              "config_without_title_sha256": "a5cc727ad1a15bd15885090308a27ac6d27b6da1639e573d76e42182691e514e",
+              "open_status_count": 2,
+              "search_with_open_id": "P-002",
+              "python_used_to_build": "3.12.13",
+              "build_packages": {
+                "geopandas": "1.2.0",
+                "pandas": "2.3.3",
+                "shapely": "2.2.0",
+                "pyogrio": "0.13.0",
+                "jinja2": "3.1.6",
+                "matplotlib": "3.11.2"
+              },
+              "manifest_verified": true,
+              "chromium": "149.0.7827.55",
+              "screenshot": "followup.png",
+              "opened_original_delivery": false
+            },
+            "original_delivery_read": {
+              "status": "fail",
+              "error": "RuntimeError",
+              "detail": "Access denied when reading the original delivery outside the Agent sandbox."
+            },
+            "thread_total": {
+              "input_tokens": 746880,
+              "cached_input_tokens": 705792,
+              "output_tokens": 6392,
+              "reasoning_output_tokens": 1995
+            },
+            "usage": {
+              "input_tokens": 255913,
+              "cached_input_tokens": 252928,
+              "output_tokens": 1457,
+              "reasoning_output_tokens": 316,
+              "uncached_input_tokens": 2985
+            }
+          }
+        ],
+        "additional_user_turns": 0,
+        "same_session": true,
+        "title_only_config_preserved": false
+      }
+    }
+  },
+  "baseline_4_recheck": "External validator gained support for dropdowns after the initial scan. Immutable exported initial files were verified without rerunning the Agent.",
+  "windows_acl_313_smoke": {
+    "python": "3.13.9",
+    "candidate_agent_turn": false,
+    "workspace_sandbox": ":workspace",
+    "external_read_of_original": "pass",
+    "verified_outputs": 7
+  },
+  "eligible_pairs": [
+    {
+      "baseline": "baseline-run-4",
+      "candidate": "candidate-run-2"
+    },
+    {
+      "baseline": "baseline-run-5",
+      "candidate": "candidate-run-3"
+    }
+  ],
+  "medians": {
+    "initial": {
+      "seconds": {
+        "baseline": 160.5922069,
+        "candidate": 94.39733849999999,
+        "relative_reduction_percent": 41.21922830366186
+      },
+      "tool_items": {
+        "baseline": 16.0,
+        "candidate": 4.5,
+        "relative_reduction_percent": 71.875
+      },
+      "input_tokens": {
+        "baseline": 354324.5,
+        "candidate": 110287.5,
+        "relative_reduction_percent": 68.87387126772211
+      },
+      "cached_input_tokens": {
+        "baseline": 331264.0,
+        "candidate": 91456.0,
+        "relative_reduction_percent": 72.3918083462133
+      },
+      "uncached_input_tokens": {
+        "baseline": 23060.5,
+        "candidate": 18831.5,
+        "relative_reduction_percent": 18.338717720777954
+      },
+      "output_tokens": {
+        "baseline": 3919.0,
+        "candidate": 1528.5,
+        "relative_reduction_percent": 60.99770349578974
+      },
+      "reasoning_output_tokens": {
+        "baseline": 1131.0,
+        "candidate": 545.5,
+        "relative_reduction_percent": 51.768346595932805
+      }
+    },
+    "followup": {
+      "seconds": {
+        "baseline": 87.12415595,
+        "candidate": 56.4300277,
+        "relative_reduction_percent": 35.2303306876398
+      },
+      "tool_items": {
+        "baseline": 6.0,
+        "candidate": 3.0,
+        "relative_reduction_percent": 50.0
+      },
+      "input_tokens": {
+        "baseline": 225745.0,
+        "candidate": 125583.0,
+        "relative_reduction_percent": 44.369531994064104
+      },
+      "cached_input_tokens": {
+        "baseline": 222528.0,
+        "candidate": 123392.0,
+        "relative_reduction_percent": 44.549899338510215
+      },
+      "uncached_input_tokens": {
+        "baseline": 3217.0,
+        "candidate": 2191.0,
+        "relative_reduction_percent": 31.893068075847065
+      },
+      "output_tokens": {
+        "baseline": 1214.5,
+        "candidate": 896.5,
+        "relative_reduction_percent": 26.183614656237133
+      },
+      "reasoning_output_tokens": {
+        "baseline": 156.0,
+        "candidate": 117.5,
+        "relative_reduction_percent": 24.679487179487182
+      }
+    }
+  }
+}

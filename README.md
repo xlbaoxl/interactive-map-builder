@@ -273,7 +273,7 @@ The packaged [JSON Schema](scripts/mapcore/resources/map-spec.schema.json) defin
 machine-readable MapSpec contract. Canonical keys use `snake_case`, and the schema validates the
 supported fields and schema versions strictly.
 
-## Updates, planning, and public deployment
+## Routine builds and title edits
 
 An explicit single-layer task can build, bundle and verify in one command.
 
@@ -283,6 +283,8 @@ interactive-map-builder edit --dist dist --title "Service locations revised" --b
 ```
 
 Use `python scripts/cli.py` in a source checkout. Omit `--no-basemap` for the default online basemaps. For per-layer mappings or static figures use MapSpec. The optional Chromium check runs after the transaction commits. A failed or unavailable check returns a nonzero code and identifies the already-built map. For a short inspection response use `inspect --output inspection.json --summary-only`.
+
+## Updates, planning, and public deployment
 
 The Agent uses `run --preflight` for routine builds or `interactive-map-builder update --preflight` at the start of a detailed Skill task. The check reuses a valid result for up to 24 hours, preserves
 the current installation, and reports new-version or check-status information when relevant. Map
