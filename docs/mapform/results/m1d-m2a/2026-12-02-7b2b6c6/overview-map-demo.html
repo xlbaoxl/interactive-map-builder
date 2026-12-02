@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总览定位图演示</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172e2a; background: #f2f4ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1320px; margin: auto; padding: clamp(14px, 3vw, 36px); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: clamp(1.35rem, 3vw, 2rem); margin: 0; line-height: 1.2; }
+  p { margin: 6px 0 0; color: #455e57; font-size: .9rem; }
+  button { border: 1px solid #8b9e95; background: #fcfdf9; color: inherit; border-radius: 7px; padding: 8px 12px; min-height: 38px; cursor: pointer; font: inherit; }
+  button:hover { background: #e4ece4; }
+  button:focus-visible, canvas:focus-visible { outline: 2px solid #17634e; outline-offset: 3px; }
+  button[aria-pressed="true"] { background: #244f43; border-color: #244f43; color: white; }
+  #regions { margin: 18px 0 10px; display: flex; gap: 7px; flex-wrap: wrap; }
+  .map { position: relative; overflow: hidden; isolation: isolate; height: clamp(300px, 68vh, 690px); border: 1px solid #97a69a; border-radius: 12px; background: #e3e8de; }
+  canvas { display: block; width: 100%; }
+  #detail { height: 100%; touch-action: none; cursor: grab; }
+  #detail:active { cursor: grabbing; }
+  .zoom { position: absolute; inset: 12px auto auto 12px; display: grid; gap: 4px; }
+  .zoom button { width: 40px; padding: 0; font-size: 1.2rem; }
+  aside { position: absolute; right: 12px; bottom: 12px; width: clamp(146px, 27%, 294px); border: 1px solid #97a69a; border-radius: 8px; overflow: hidden; background: #fcfdf9; }
+  aside h2 { font-size: .82rem; margin: 0; padding: 7px 9px; }
+  #overview { aspect-ratio: 1.57; background: #e6ebe2; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>总览定位图演示</h1><p>虚构住区。拖动主图、缩放或切换住区，观察总览中的视野范围。</p></div>
+    <button id="toggle" type="button" aria-controls="overview-panel" aria-pressed="true">总览定位图</button>
+  </header>
+  <nav id="regions" aria-label="选择演示住区"></nav>
+  <section class="map" aria-label="主图与总览">
+    <canvas id="detail" tabindex="0" aria-label="主图，方向键移动，加减键缩放"></canvas>
+    <div class="zoom">
+      <button id="zoom-in" type="button" aria-label="放大">+</button>
+      <button id="zoom-out" type="button" aria-label="缩小">−</button>
+    </div>
+    <aside id="overview-panel" aria-label="全域总览">
+      <h2>全域总览</h2>
+      <canvas id="overview" role="img" aria-label="深绿色范围框表示主图视野"></canvas>
+    </aside>
+  </section>
+</main>
+<script>
+"use strict";
+const world = { width: 1024, height: 650 };
+const regions = [
+  { name: "北庭", x: 154, y: 102, width: 226, height: 148, rows: 2 },
+  { name: "河东", x: 610, y: 208, width: 255, height: 174, rows: 3 },
+  { name: "南园", x: 249, y: 392, width: 240, height: 158, rows: 2 },
+];
+const view = { x: 0, y: 0, width: 0, region: 0 };
+const detail = document.querySelector("#detail");
+const overview = document.querySelector("#overview");
+const panel = document.querySelector("#overview-panel");
+const toggle = document.querySelector("#toggle");
+
+function paint(canvas, center, scale, isOverview) {
+  const { width, height } = canvas.getBoundingClientRect();
+  const pixelRatio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * pixelRatio);
+  canvas.height = Math.round(height * pixelRatio);
+  const context = canvas.getContext("2d");
+  context.scale(pixelRatio, pixelRatio);
+  context.fillStyle = "#e3e8de";
+  context.fillRect(0, 0, width, height);
+  context.translate(width / 2, height / 2);
+  context.scale(scale, scale);
+  context.translate(-center.x, -center.y);
+  context.fillStyle = "#eaeee5";
+  context.fillRect(0, 0, world.width, world.height);
+  context.strokeStyle = "#f9faf6";
+  context.lineWidth = 17;
+  for (const y of [74, 289, 580]) {
+    context.beginPath();
+    context.moveTo(0, y);
+    context.lineTo(world.width, y + 35);
+    context.stroke();
+  }
+  context.strokeStyle = "#a6c9ca";
+  context.lineWidth = 32;
+  context.beginPath();
+  context.moveTo(540, -10);
+  context.bezierCurveTo(660, 185, 420, 365, 575, 660);
+  context.stroke();
+  for (const [index, region] of regions.entries()) {
+    const { x, y, width, height, rows } = region;
+    context.fillStyle = index === view.region ? "#cbded1" : "#dde4d8";
+    context.strokeStyle = index === view.region ? "#42816a" : "#738e7d";
+    context.lineWidth = 1.3 / scale;
+    context.fillRect(x, y, width, height);
+    context.strokeRect(x, y, width, height);
+    if (isOverview) { continue; }
+    context.fillStyle = "#6e9485";
+    for (let row = 0; row < rows; row++) {
+      const top = y + 23 + row * (height - 46) / rows;
+      context.fillRect(x + 21, top, width * .36, 16);
+      context.fillRect(x + width * .53, top, width * .32, 16);
+    }
+    context.font = `600 ${13 / scale}px system-ui`;
+    context.fillStyle = "#234e41";
+    context.fillText(region.name, x + 9, y + height - 10);
+  }
+  if (isOverview) {
+    const height = detail.clientHeight / detailScale();
+    context.strokeStyle = "#164d3e";
+    context.lineWidth = 2 / scale;
+    context.strokeRect(view.x - view.width / 2, view.y - height / 2, view.width, height);
+  }
+}
+
+function detailScale() { return detail.clientWidth / view.width; }
+
+function render() {
+  if (detail.clientWidth === 0) { return; }
+  paint(detail, view, detailScale(), false);
+  if (panel.hidden || overview.clientWidth === 0) { return; }
+  const scale = Math.min(overview.clientWidth / world.width, overview.clientHeight / world.height);
+  paint(overview, { x: world.width / 2, y: world.height / 2 }, scale, true);
+}
+
+function move(dx, dy) {
+  view.x = Math.min(world.width, Math.max(0, view.x + dx));
+  view.y = Math.min(world.height, Math.max(0, view.y + dy));
+  render();
+}
+
+function zoom(factor) {
+  view.width = Math.min(880, Math.max(144, view.width * factor));
+  render();
+}
+
+const regionButtons = regions.map((region, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = region.name;
+  button.addEventListener("click", () => selectRegion(index));
+  document.querySelector("#regions").append(button);
+  return button;
+});
+
+function selectRegion(index) {
+  const region = regions[index];
+  Object.assign(view, { region: index, x: region.x + region.width / 2, y: region.y + region.height / 2,
+    width: region.width * 1.65 });
+  regionButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  render();
+}
+
+toggle.addEventListener("click", () => {
+  panel.hidden = !panel.hidden;
+  toggle.setAttribute("aria-pressed", String(!panel.hidden));
+  render();
+});
+document.querySelector("#zoom-in").addEventListener("click", () => zoom(.8));
+document.querySelector("#zoom-out").addEventListener("click", () => zoom(1.25));
+let drag = null;
+detail.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || drag) { return; }
+  detail.setPointerCapture(event.pointerId);
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+});
+detail.addEventListener("pointermove", event => {
+  if (drag?.id !== event.pointerId) { return; }
+  move((drag.x - event.clientX) / detailScale(), (drag.y - event.clientY) / detailScale());
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+});
+detail.addEventListener("lostpointercapture", () => { drag = null; });
+detail.addEventListener("keydown", event => {
+  const step = view.width / 12;
+  const offsets = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  if (offsets[event.key]) { move(...offsets[event.key]); }
+  else if (event.key === "+" || event.key === "=") { zoom(.8); }
+  else if (event.key === "-") { zoom(1.25); }
+  else { return; }
+  event.preventDefault();
+});
+new ResizeObserver(render).observe(detail);
+selectRegion(0);
+</script>
+</body>
+</html>
