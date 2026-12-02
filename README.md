@@ -80,6 +80,10 @@ are not redaction. Share only with authorized recipients. Online basemaps still 
 access. The browser-exported copy is separate from the original build manifest and rebuild bundle;
 keep the original `dist` unchanged. See [portable view state](references/view-state.md).
 
+For review, turn on **Map review** from the map's settings gear. Save opinions and
+geographic marks in a separate `review.json` to continue on a revised map.
+See [map review](references/review-workspace.md).
+
 ## Describe the outcome
 
 The Skill is designed to activate from requests like these:

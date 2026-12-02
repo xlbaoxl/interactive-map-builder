@@ -253,6 +253,10 @@ def _prepare_layer(
         "bounds": bounds,
         "visual": visual_plan,
     }
+    generated = normalization.generated_id_count
+    if 0 < generated < len(normalized):
+        generated_rows = normalized.index.isin(normalization.generated_id_indices)
+        prepared["review_generated_ids"] = normalized.loc[generated_rows, id_field].tolist()
     layer_report = {
         "id": layer_spec["id"],
         "name": layer_spec["name"],
@@ -401,6 +405,7 @@ def _build_map_in_place(
     prepared_layers: List[Dict[str, Any]] = []
     static_layers: Dict[str, gpd.GeoDataFrame] = {}
     layer_reports: List[Dict[str, Any]] = []
+    review_sources: Dict[str, Any] = {}
     inspection_layers: List[Dict[str, Any]] = []
     visual_plans: Dict[str, Dict[str, Any]] = {}
     input_indices: Dict[Path, int] = {}
@@ -440,7 +445,8 @@ def _build_map_in_place(
         input_index = input_indices[resolved_source]
         record = input_records[input_index]
         inspection_source = {**delivered_source, "input_index": input_index}
-        profile = cached_profiles.get(_profile_key(record, inspection_source))
+        profile_key = _profile_key(record, inspection_source)
+        profile = cached_profiles.get(profile_key)
         if profile is None:
             profile = inspect_frame(raw, layer_id=layer_spec["id"], name=layer_spec["name"],
                                     source=inspection_source)
@@ -463,6 +469,15 @@ def _build_map_in_place(
             layer_index=layer_index,
         )
         layer_report["source"] = {key: record[key] for key in ("path", "bytes", "sha256")}
+        generated = layer_report["normalization"]["generated_id_count"]
+        review_sources[layer_spec["id"]] = {
+            "source": profile_key,
+            "crs": str(raw.crs) if raw.crs else layer_spec["source"].get("crs"),
+            "id_field": layer_spec.get("id_field"),
+            "generated_id_attribute": layer_spec.get("label_field") if generated else None,
+            "preserves_source_ids": bool(layer_spec.get("id_field")) and generated < prepared["count"],
+            "generated_ids": prepared.pop("review_generated_ids", []),
+        }
         prepared_layers.append(prepared)
         static_layers[str(layer_spec["id"])] = normalized
         visual_plans[str(layer_spec["id"])] = dict(prepared["visual"])
@@ -499,6 +514,7 @@ def _build_map_in_place(
         html_path,
         read_resource_text("vendor", "leaflet-1.9.4", "leaflet.js"),
         read_resource_text("vendor", "leaflet-1.9.4", "leaflet.css"),
+        review_sources=review_sources,
     )
 
     layer_sizes = html_result.pop("layer_geojson_bytes")

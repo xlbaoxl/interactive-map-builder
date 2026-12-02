@@ -95,6 +95,7 @@
   </main>
 
   <script id="imb-data" type="application/json">{{ payload_json | safe }}</script>
+  <script id="imb-review-data" type="application/json">{{ review_json | safe }}</script>
   <script>{{ leaflet_js | safe }}</script>
   <script>{{ basemap_js | safe }}</script>
   <script>{{ shared_js | safe }}</script>
@@ -1246,6 +1247,18 @@
         closeDetail: closeDetail,
         select: function (identifier) { return selectFeature(identifier, "map"); },
         refresh: function () { updateSortUi(); applyFilters(); }
+      });
+      IMB.mountExtensions(map, {{ catalog.review | tojson }}, function () {
+        return {
+          groups: mapRuntimes.map(function (runtime) {
+            return { id: IMB.layerId(layers[runtime.order], runtime.order), group: runtime.group };
+          }),
+          selection: function () {
+            var record = recordById.get(state.selectedId);
+            return record && { id: IMB.layerId(primary, primaryIndex), feature: record.feature };
+          },
+          layer: function () { return IMB.layerId(primary, primaryIndex); }
+        };
       });
       IMB.finish("map-list", {
         recordCount: records.length,

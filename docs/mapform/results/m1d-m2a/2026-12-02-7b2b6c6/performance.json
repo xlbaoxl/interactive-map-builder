@@ -1,0 +1,257 @@
+{
+  "cases": {
+    "poi-10000": {
+      "inputs": [
+        {
+          "layer": "points",
+          "file": "facilities.csv",
+          "bytes": 599151,
+          "sha256": "c23923599efbe77005c6add06d0eab13fccbadf25c4a9558f5ccc08ff10786b8",
+          "features": 10000
+        }
+      ],
+      "baseline": {
+        "html_bytes": 2664673,
+        "build_seconds": [
+          1.190485,
+          1.196332,
+          1.177248
+        ],
+        "browser": [
+          {
+            "startup_ready_ms": 1888.9,
+            "startup_frame_ms": 1934.1,
+            "interactions": {
+              "off": {
+                "search_ms": 181.2,
+                "clear_ms": 247.8
+              }
+            }
+          },
+          {
+            "startup_ready_ms": 330,
+            "startup_frame_ms": 372.7,
+            "interactions": {
+              "off": {
+                "search_ms": 184.9,
+                "clear_ms": 232.2
+              }
+            }
+          },
+          {
+            "startup_ready_ms": 328.8,
+            "startup_frame_ms": 371.7,
+            "interactions": {
+              "off": {
+                "search_ms": 185.8,
+                "clear_ms": 233.3
+              }
+            }
+          }
+        ],
+        "median_build_seconds": 1.190485,
+        "median_startup_frame_ms": 372.7
+      },
+      "candidate": {
+        "html_bytes": 2704486,
+        "build_seconds": [
+          1.190746,
+          1.193623,
+          1.238853
+        ],
+        "browser": [
+          {
+            "startup_ready_ms": 346.5,
+            "startup_frame_ms": 392.1,
+            "interactions": {
+              "off": {
+                "search_ms": 180.8,
+                "clear_ms": 237.3
+              },
+              "on": {
+                "search_ms": 171,
+                "clear_ms": 230.8
+              },
+              "switched_off": {
+                "search_ms": 166.4,
+                "clear_ms": 244.9
+              }
+            }
+          },
+          {
+            "startup_ready_ms": 325.1,
+            "startup_frame_ms": 370.8,
+            "interactions": {
+              "off": {
+                "search_ms": 189.2,
+                "clear_ms": 240.8
+              },
+              "on": {
+                "search_ms": 174.4,
+                "clear_ms": 233.9
+              },
+              "switched_off": {
+                "search_ms": 168,
+                "clear_ms": 242.5
+              }
+            }
+          },
+          {
+            "startup_ready_ms": 335,
+            "startup_frame_ms": 379.8,
+            "interactions": {
+              "off": {
+                "search_ms": 188.4,
+                "clear_ms": 235.7
+              },
+              "on": {
+                "search_ms": 163.1,
+                "clear_ms": 234.6
+              },
+              "switched_off": {
+                "search_ms": 165.5,
+                "clear_ms": 245.3
+              }
+            }
+          }
+        ],
+        "median_build_seconds": 1.193623,
+        "median_startup_frame_ms": 379.8
+      }
+    },
+    "multilayer-demo": {
+      "inputs": [
+        {
+          "layer": "neighborhoods",
+          "file": "neighborhoods.geojson",
+          "bytes": 30508,
+          "sha256": "aa12e883f1cd7624e16098abd241e0fca3167df0aa7b56c68552f67d0743a236",
+          "features": 4
+        },
+        {
+          "layer": "bike_routes",
+          "file": "bike_routes.geojson",
+          "bytes": 56460,
+          "sha256": "26be1bfd38c1039bd2155b41a434fccf7e7257dfd7fffdf8d22b4302d84f9342",
+          "features": 36
+        },
+        {
+          "layer": "subway_stations",
+          "file": "subway_stations.geojson",
+          "bytes": 4241,
+          "sha256": "f7acab640a7e20579bae334751150aeb662e590c830052d0b1a5f4150b7bd9a8",
+          "features": 16
+        }
+      ],
+      "baseline": {
+        "html_bytes": 411824,
+        "build_seconds": [
+          0.98745,
+          1.049801,
+          1.13273
+        ],
+        "browser": [
+          {
+            "startup_ready_ms": 135,
+            "startup_frame_ms": 149.8,
+            "interactions": {
+              "off": {
+                "search_ms": 175.5,
+                "clear_ms": 175.7
+              }
+            }
+          },
+          {
+            "startup_ready_ms": 131.7,
+            "startup_frame_ms": 146,
+            "interactions": {
+              "off": {
+                "search_ms": 179.9,
+                "clear_ms": 177.8
+              }
+            }
+          },
+          {
+            "startup_ready_ms": 131,
+            "startup_frame_ms": 145.2,
+            "interactions": {
+              "off": {
+                "search_ms": 181.2,
+                "clear_ms": 177.7
+              }
+            }
+          }
+        ],
+        "median_build_seconds": 1.049801,
+        "median_startup_frame_ms": 146
+      },
+      "candidate": {
+        "html_bytes": 451957,
+        "build_seconds": [
+          1.061698,
+          1.305236,
+          1.039435
+        ],
+        "browser": [
+          {
+            "startup_ready_ms": 141.1,
+            "startup_frame_ms": 155.4,
+            "interactions": {
+              "off": {
+                "search_ms": 170,
+                "clear_ms": 161.8
+              },
+              "on": {
+                "search_ms": 171.4,
+                "clear_ms": 161.1
+              },
+              "switched_off": {
+                "search_ms": 169.4,
+                "clear_ms": 160.1
+              }
+            }
+          },
+          {
+            "startup_ready_ms": 137.9,
+            "startup_frame_ms": 153.6,
+            "interactions": {
+              "off": {
+                "search_ms": 174.5,
+                "clear_ms": 177.3
+              },
+              "on": {
+                "search_ms": 161.3,
+                "clear_ms": 178.1
+              },
+              "switched_off": {
+                "search_ms": 188.3,
+                "clear_ms": 177.3
+              }
+            }
+          },
+          {
+            "startup_ready_ms": 133.1,
+            "startup_frame_ms": 147.4,
+            "interactions": {
+              "off": {
+                "search_ms": 177.4,
+                "clear_ms": 160.8
+              },
+              "on": {
+                "search_ms": 173.7,
+                "clear_ms": 159.3
+              },
+              "switched_off": {
+                "search_ms": 170.4,
+                "clear_ms": 161.7
+              }
+            }
+          }
+        ],
+        "median_build_seconds": 1.061698,
+        "median_startup_frame_ms": 153.6
+      }
+    }
+  },
+  "chromium": "149.0.7827.55"
+}

@@ -1,0 +1,111 @@
+{
+  "format": "interactive-map-builder-review",
+  "version": 1,
+  "crs": "EPSG:4326",
+  "map_title": "Downtown Brooklyn Cycling and Transit",
+  "data_version": "99ec01fbe1e34bbfe12ef73459c565d1b1058e8592e4fa2a6635901e8089e2fd",
+  "records": [
+    {
+      "id": "17e1bfd3b202b4245d344284643a90d9",
+      "target": {
+        "type": "object",
+        "label": "Atlantic Av-Barclays Ctr",
+        "anchor": [
+          -73.977769,
+          40.684441
+        ],
+        "layer_id": "subway_stations",
+        "layer_version": "a5d72903a636652e6c113bd7f218a6950898fe233ceee6ff541cc6bdcfe92e10",
+        "feature_id": "station-617",
+        "stable_id": true
+      },
+      "note": "Workflow example: the station label can stay as shown.",
+      "status": "approved",
+      "geometry": null,
+      "data_version": "99ec01fbe1e34bbfe12ef73459c565d1b1058e8592e4fa2a6635901e8089e2fd",
+      "created_at": "2026-12-02T09:34:19.762Z",
+      "updated_at": "2026-12-02T09:34:19.762Z",
+      "attachments": []
+    },
+    {
+      "id": "8883107acbe595d5a5266cdaaf498558",
+      "target": {
+        "type": "layer",
+        "label": "Bicycle routes",
+        "anchor": [
+          -73.979987,
+          40.692848
+        ],
+        "layer_id": "bike_routes",
+        "layer_version": "dd5bce08487ae2a550dcdd78662340f78a1d01fc48b0ea17c556f327ada537a2"
+      },
+      "note": "Workflow example: compare this corridor with the published route attributes.",
+      "status": "needs_verification",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.991117,
+            40.701854
+          ],
+          [
+            -73.979187,
+            40.695347
+          ],
+          [
+            -73.971462,
+            40.69847
+          ]
+        ]
+      },
+      "data_version": "99ec01fbe1e34bbfe12ef73459c565d1b1058e8592e4fa2a6635901e8089e2fd",
+      "created_at": "2026-12-02T09:34:20.074Z",
+      "updated_at": "2026-12-02T09:34:20.074Z",
+      "attachments": []
+    },
+    {
+      "id": "87474e34f0280855c768b8dffe387535",
+      "target": {
+        "type": "area",
+        "label": "Area or location",
+        "anchor": [
+          -73.981547,
+          40.688806
+        ]
+      },
+      "note": "Workflow example: list the connections to check in the marked area.",
+      "status": "needs_change",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.991718,
+              40.695021
+            ],
+            [
+              -73.985882,
+              40.6822
+            ],
+            [
+              -73.971376,
+              40.684023
+            ],
+            [
+              -73.978415,
+              40.695412
+            ],
+            [
+              -73.991718,
+              40.695021
+            ]
+          ]
+        ]
+      },
+      "data_version": "99ec01fbe1e34bbfe12ef73459c565d1b1058e8592e4fa2a6635901e8089e2fd",
+      "created_at": "2026-12-02T09:34:20.374Z",
+      "updated_at": "2026-12-02T09:34:20.374Z",
+      "attachments": []
+    }
+  ]
+}

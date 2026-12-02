@@ -50,3 +50,5 @@ Use `verify --dist dist --browser --screenshots qa` for offline desktop and narr
 ## Deliver
 
 Return the local HTML and its delivery folder. Summarize counts, warnings and checks. Share a public URL only when explicitly asked to deploy and after confirming data-publication permission. View snapshots include hidden and filtered records. [Sharing views](references/view-state.md)
+
+Use [map review](references/review-workspace.md) for `review.json`.

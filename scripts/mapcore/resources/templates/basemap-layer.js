@@ -32,6 +32,16 @@
       if (code === 401 || code === 403 || errors >= 3) { failed("network"); }
       else { state("degraded", "network"); }
     }
+    function detach() {
+      if (layer && map.hasLayer(layer)) {
+        try { map.removeLayer(layer); } catch (_) {
+          if (gl) { try { gl.remove(); } catch (ignored) {} }
+          var node = layer.getContainer && layer.getContainer();
+          if (node && node.parentNode) { node.remove(); }
+        }
+      }
+      layer = null; gl = null;
+    }
     function attach() {
       if (disposed) { return; }
       var issue = policyIssue(config, location.protocol);
@@ -68,21 +78,18 @@
           layer.addTo(map);
           if (layer.bringToBack) { layer.bringToBack(); }
         }
-      } catch (_) { failed("renderer"); }
+      } catch (_) {
+        // A failed onAdd already registered Leaflet callbacks on the map.
+        detach();
+        failed("renderer");
+      }
     }
     // Leaflet may not have a center until business-layer bounds are fitted.
     map.whenReady(attach);
     return {
       remove: function () {
         disposed = true; clearTimer(); map.off("load", attach);
-        if (layer && map.hasLayer(layer)) {
-          try { map.removeLayer(layer); } catch (_) {
-            if (gl) { try { gl.remove(); } catch (ignored) {} }
-            var node = layer.getContainer && layer.getContainer();
-            if (node && node.parentNode) { node.remove(); }
-          }
-        }
-        layer = null; gl = null;
+        detach();
       },
       summary: function () {
         if (!gl || disposed) { return null; }

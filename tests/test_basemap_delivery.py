@@ -103,6 +103,12 @@ def test_vector_render_switch_share_and_reopen(tmp_path,browser,template):
  page.wait_for_function('window.__interactiveMapBuilderQA.basemapStatus === "ready"')
  assert page.locator('.maplibregl-canvas').count()==1
  assert page.evaluate('window.__interactiveMapBuilderQA.basemapSummary().rendered_features')>0
+ for enabled in (True, False):
+  page.get_by_role('button',name='地图设置').click()
+  page.locator('#imb-extension-review').click()
+  assert page.locator('#imb-review-panel').count()==int(enabled)
+  page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+  assert page.evaluate('window.__interactiveMapBuilderQA.errors')==[]
  for index in ['1','-1','0','1']:
   page.evaluate('(x)=>window.__interactiveMapBuilderQA.actions.setBasemap(x)',index)
  page.wait_for_function('window.__interactiveMapBuilderQA.basemapStatus === "ready"')

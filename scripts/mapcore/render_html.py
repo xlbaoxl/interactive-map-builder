@@ -10,7 +10,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import asdict, is_dataclass
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Union
+from typing import Any, Dict, Iterable, List, Optional, Union
 
 from jinja2 import DictLoader, Environment, StrictUndefined, select_autoescape
 
@@ -217,9 +217,12 @@ def _template_assets(template_name: str) -> Dict[str, str]:
     javascript = read_resource_text("templates", "shared.js")
     javascript += "\n" + read_resource_text("templates", "saved-views.js")
     javascript += "\n" + read_resource_text("templates", "view-state.js")
+    javascript += "\n" + read_resource_text("templates", "extensions.js")
+    javascript += "\n" + read_resource_text("templates", "review.js")
     css = read_resource_text("templates", "atlas-studio-light.css")
     css += "\n" + read_resource_text("templates", "saved-views.css")
     css += "\n" + read_resource_text("templates", "view-state.css")
+    css += "\n" + read_resource_text("templates", "review.css")
     if template_name == "multilayer":
         javascript += "\n" + read_resource_text(
             "templates", "multilayer-enhancements.js"
@@ -236,6 +239,8 @@ def render_html(
     out_path: PathLike,
     leaflet_js: PathLike,
     leaflet_css: PathLike,
+    *,
+    review_sources: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Render one of the bundled Leaflet templates to a single UTF-8 HTML file.
 
@@ -276,6 +281,7 @@ def render_html(
     # Serialize each feature collection once for both its measured size and its HTML payload.
     layer_json = []
     layer_sizes = {}
+    review_layers = {}
     for index, layer in enumerate(layers):
         try:
             collection = _compact_json(layer["feature_collection"])
@@ -284,6 +290,17 @@ def render_html(
             collection = _compact_json(_jsonable(layer["feature_collection"]))
         identifier = layer["spec"].get("id", f"layer-{index + 1}")
         layer_sizes[identifier] = len(collection.encode("utf-8"))
+        review_source = (review_sources or {}).get(identifier, {})
+        # Direct render callers without source provenance can only match identical data.
+        identity = [identifier, review_source.get("source"), review_source.get("crs"),
+                    review_source.get("id_field")] if review_source else [identifier, collection]
+        if review_source.get("generated_id_attribute"):
+            identity.append(review_source["generated_id_attribute"])
+        review_layers[identifier] = {
+            "version": hashlib.sha256(_compact_json(identity).encode("utf-8")).hexdigest(),
+            "preserves_source_ids": review_source.get("preserves_source_ids", False),
+            "generated_ids": review_source.get("generated_ids", []),
+        }
         encoded = {k: _compact_json(v) for k, v in layer.items() if k != "feature_collection"}
         encoded["feature_collection"] = collection
         layer_json.append(_encoded_object(encoded))
@@ -292,6 +309,9 @@ def render_html(
     body = _script_text(_encoded_object(fields))
     key = hashlib.sha256(body.encode("utf-8")).hexdigest()
     payload_json = body[:-1] + ',"view_state_key":' + _compact_json(key) + '}'
+    review_version = hashlib.sha256(_compact_json({
+        layer: info["version"] for layer, info in review_layers.items()
+    }).encode("utf-8")).hexdigest()
     assets = _template_assets(selected_template)
     vector = any(item.get("kind") == "vector" for item in spec.get("basemaps", []))
     basemap_js = read_resource_text("templates", "basemap-layer.js")
@@ -311,6 +331,7 @@ def render_html(
         catalog=catalog,
         page_title=str(spec.get("title") or "Interactive map"),
         payload_json=payload_json,
+        review_json=_safe_json_script({"data_version": review_version, "layers": review_layers}),
         leaflet_js=_safe_script_source(_read_inline_asset(leaflet_js, "Leaflet JavaScript")),
         leaflet_css=_safe_style_source(_read_inline_asset(leaflet_css, "Leaflet CSS")),
         shared_js=_safe_script_source(assets["javascript"]),

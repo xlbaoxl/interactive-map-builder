@@ -40,6 +40,7 @@ def test_locale_catalogs_define_distinct_complete_interface_copy() -> None:
     assert english["shared"].keys() == chinese["shared"].keys()
     assert english["map_list"].keys() == chinese["map_list"].keys()
     assert english["multilayer"].keys() == chinese["multilayer"].keys()
+    assert english["review"].keys() == chinese["review"].keys()
     assert english["shared"]["basemap"] == "Basemap"
     assert chinese["shared"]["basemap"] == "底图"
     assert english["shared"]["no_basemap"] == "No basemap"

@@ -87,6 +87,7 @@
     </div>
   </main>
   <script id="imb-data" type="application/json">{{ payload_json | safe }}</script>
+  <script id="imb-review-data" type="application/json">{{ review_json | safe }}</script>
   <script>{{ leaflet_js | safe }}</script>
   <script>{{ basemap_js | safe }}</script>
   <script>{{ shared_js | safe }}</script>
@@ -706,6 +707,19 @@
         setLayerEnabled: setLayerEnabled, clearSelection: clearSelection,
         select: function (identifier) { selectFeature(identifier, "map"); },
         refresh: function () { applySearch(); updateSummary(); }
+      });
+      IMB.mountExtensions(map, {{ catalog.review | tojson }}, function () {
+        return {
+          groups: runtimeLayers,
+          selection: function () {
+            var entries = globalRegistry.get(state.selectedId) || [];
+            var entry = entries.find(function (candidate) {
+              return candidate.runtime.id === state.activeLayerId;
+            }) || (entries.length === 1 ? entries[0] : null);
+            return entry && { id: entry.runtime.id, feature: entry.feature };
+          },
+          layer: function () { return state.activeLayerId; }
+        };
       });
       IMB.finish("multilayer", {
         recordCount: totalFeatures,

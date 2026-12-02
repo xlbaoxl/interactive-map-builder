@@ -13,11 +13,13 @@ ALLOWED_FILES = {
     ROOT / "MAPFORM_1.0.md",
     ROOT / "benchmarks" / "M0_BASELINE.md",
     ROOT / "benchmarks" / "M1A_AGENT_FAST_PATH.md",
+    ROOT / "docs" / "mapform" / "M1D_REVIEW_WORKSPACE.md",
     ROOT / "scripts" / "mapcore" / "resources" / "locales" / "zh-CN.json",
 }
 ALLOWED_DIRECTORIES = {
     ROOT / "assets" / "examples",
     ROOT / "benchmarks" / "results",
+    ROOT / "docs" / "mapform" / "results",
     ROOT / "evals",
     ROOT / "tests",
 }
