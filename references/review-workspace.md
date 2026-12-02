@@ -1,20 +1,27 @@
-# Map review
+# Opinion book
 
-In either map template, open **Map settings** and turn on **Map review**. Click a feature or choose the selected feature, a layer, or an area in the review panel. Enter an opinion, choose a status and save it. Point, line and polygon marks are optional for features and layers. Areas need a mark. Use the checklist to filter, locate, edit or delete reviews. Turn off Map review to resume ordinary browsing. On narrow screens, collapse the panel to see more of the map.
+Open **Map settings** and enable **Opinion book**. Write an observation or record audio, then save. The view at the time of saving follows the new opinion. Choose **Link features** to add features by clicking the map or feature list. You can also pick a layer or draw points, lines and areas. Links and marks are optional and remain part of the same opinion.
 
-Export reviews after changes and keep the downloaded `review.json` with the map. Browser storage is a convenience for the current browser and map, including on `file://`. It may disappear if you move the file or switch browsers. Share View retains its separate map-state and identity rules. It carries no review opinions.
+**Revisit** restores the saved view. The detail section shows linked features and the original status of imported older reviews. For data revisions, surviving stable IDs are review candidates, missing IDs keep their old positions, and a saved view can still restore its camera. Use search to find an opinion by text or linked feature. Edit or delete individual entries.
 
-## Reading a review file
+For **Record audio**, allow the browser to use the microphone. Keep using the map during recording. The view timeline captures the starting view and settled changes. Use **Mark current view** to add a point in the timeline. Stop recording to play back the file or save it as an opinion. An optional local audio import is available under **Handoff**. Review and export audio while the local map is still open if the browser reports a storage problem.
+
+Use **Handoff** to export a JSON backup for text opinions or a ZIP containing `review.json` and separate audio files. Copy the backup with the map and use the same menu to import into a fresh session or a revised map. Local storage and IndexedDB are browser conveniences. The exported files are the portable copies.
+
+**Overview map** is a separate setting. It shows a stable data extent with an outline of the main map's current view. It can be collapsed or switched off independently.
+
+## Reading an opinion file
 
 | Fields | Meaning |
 | --- | --- |
-| `format`, `version`, `data_version`, `crs` | Review format identifier, schema version 1, map data fingerprint, and EPSG:4326 |
-| `records[].id` | Persistent opinion ID |
-| `target.type`, `layer_id`, `feature_id`, `stable_id` | Scope and identity. Always resolve a feature ID within its layer. |
-| `target.label`, `anchor`, `layer_version` | Original label, representative position and layer fingerprint |
-| `note`, `status`, `geometry` | The user's original text and status, plus a GeoJSON Point, LineString, Polygon or null |
-| `data_version`, `created_at`, `updated_at`, `attachments` | Version reviewed, UTC timestamps and reserved attachment references |
+| `format`, `version`, `data_version`, `crs` | Opinion file identifier, schema version 2, map data fingerprint, and EPSG:4326 |
+| `records[].id`, `note`, `created_at`, `updated_at` | Persistent opinion ID, original text and UTC timestamps |
+| `references[]` | Optional features or layers. Resolve a feature ID within its layer. The original anchors, labels and layer fingerprints stay with the file. |
+| `annotations[]` | Independent GeoJSON points, lines or polygons, in longitude and latitude order |
+| `view` | Versioned map state plus a geographic viewport. Includes camera, visible layers, current focus, and recorded search and filter values. |
+| `attachments[]` | Audio package filename, MIME, byte size, optional duration, and timed view snapshots in seconds |
+| `legacy` | Imported version 1 target, status and attachment references |
 
-Both anchors and marks use longitude, latitude order. A review mark records an opinion's location. Obtain separate authorization before using its geometry to edit a data source.
+Version 1 opinions carry forward their original text, geometry, time and anchor. A missing view remains `null`. Title or style changes preserve the review data identity. Cross-version import asks whether both files belong to the same project and retains old coordinates. Repeated imports retain the local record for IDs with conflicting content.
 
-Title and presentation changes preserve the review fingerprint. When importing into a different data version, confirm that both files belong to the same project. For a changed layer, surviving stable IDs are candidates for recheck. Missing objects and uncertain identities stay in the checklist as unmatched. Unchanged layers retain their reviews. Area reviews need recheck when any layer's data changes. The original wording, status and location are available until a reviewer explicitly saves a new decision. Repeated imports keep the local copy of an opinion with the same ID and report conflicts.
+Map marks record discussion locations. Obtain separate authorization before using them to edit a data source. Share View remains a separate format for map state, with its own map identity checks.

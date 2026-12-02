@@ -59,6 +59,33 @@
 }
 .imb-review-drawing:focus-visible { outline: 3px dashed var(--imb-review-mark, #8e483a); outline-offset: -4px; }
 
+.imb-review-editor { margin: 0 0 9px; padding: 0 0 9px; border-top: 0; }
+.imb-review-editor h3 { font-size: .86rem; margin: 0 0 6px; }
+.imb-review-editor .imb-review-row, .imb-review-links, .imb-review-audio, .imb-review-handoff { margin-top: 7px; }
+.imb-review-panel input[type="search"] { width: 100%; border: 1px solid var(--imb-line-strong); border-radius: 7px; padding: 5px 7px; font: inherit; }
+.imb-review-panel summary { cursor: pointer; color: var(--imb-accent-dark); font-weight: 650; padding: 5px 0; }
+.imb-review-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.imb-review-links button { max-width: 100%; overflow-wrap: anywhere; }
+.imb-review-audio audio { width: 100%; height: 34px; margin-top: 4px; }
+.imb-review-audio ol { margin: 4px 0; padding-left: 22px; }
+.imb-review-audio li + li { margin-top: 4px; }
+.imb-review-recording { display: inline-block; margin: 7px 6px 0 0; font-weight: 700; color: var(--imb-review-mark); font-variant-numeric: tabular-nums; }
+.imb-review-original { color: var(--imb-ink); }
+
+.imb-overview-map {
+  position: absolute; z-index: 555; bottom: 32px; left: 10px;
+  width: min(210px, 38%); min-width: 116px;
+  overflow: hidden; border: 1px solid var(--imb-line-strong); border-radius: var(--imb-radius-lg);
+  background: var(--imb-panel-solid); color: var(--imb-ink);
+}
+.imb-overview-heading { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 4px 7px; font-size: .74rem; }
+.imb-overview-heading .imb-button { min-height: 26px; padding: 2px 5px; }
+.imb-overview-map canvas { display: block; width: 100%; height: 113px; border-top: 1px solid var(--imb-line); }
+@media (max-width: 700px) {
+  .imb-overview-map { top: 184px; bottom: auto; width: min(148px, 40%); }
+  .imb-overview-map canvas { height: 84px; }
+}
+
 @media (min-width: 1121px) {
   .imb-app.is-review-open .imb-workspace { grid-template-columns: minmax(245px, 300px) minmax(0,1fr) 0 minmax(262px,305px); }
   .imb-app.is-review-open.is-sidebar-collapsed .imb-workspace { grid-template-columns: 0 minmax(0,1fr) 0 minmax(262px,305px); }

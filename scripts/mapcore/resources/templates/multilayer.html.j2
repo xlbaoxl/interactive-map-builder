@@ -54,6 +54,7 @@
           <span id="imb-result-count"></span>
           <span id="imb-result-limit"></span>
         </div>
+        <button id="imb-locate-feature" class="imb-button imb-locate-feature" type="button" hidden>{{ catalog.multilayer.locate_feature }}</button>
         <div id="imb-list" class="imb-list" role="listbox" aria-label="{{ catalog.shared.search_results }}" hidden></div>
       </aside>
       <section class="imb-map-wrap" aria-label="{{ catalog.shared.interactive_multilayer_map }}">
@@ -164,6 +165,11 @@
         basemapControlPanel.hidden && layerControlPanel.hidden && legendPanel.hidden;
 
       var globalRegistry = new Map();
+      var pathEntries = new WeakMap();
+      function trackPaths(path, entry) {
+        if (path.eachLayer) { path.eachLayer(function (child) { trackPaths(child, entry); }); }
+        else { pathEntries.set(path, entry); }
+      }
       var runtimeLayers = [];
       var totalFeatures = 0;
 
@@ -229,7 +235,8 @@
               globalRegistry.set(identifier, []);
             }
             globalRegistry.get(identifier).push(entry);
-            IMB.attachFeatureContent(leafletLayer, feature, layerSpec);
+            trackPaths(leafletLayer, entry);
+            IMB.attachFeatureContent(leafletLayer, feature, layerSpec, { autoPan: false });
             leafletLayer.on("mouseover", function () {
               IMB.link_by_id.emit("highlight", identifier, {
                 source: "map",
@@ -245,7 +252,7 @@
             leafletLayer.on("click", function () {
               IMB.link_by_id.emit("select", identifier, {
                 source: "map",
-                layerId: layerIdentifier
+                entry: entry
               });
             });
           }
@@ -264,6 +271,43 @@
       }).map(function (runtime) {
         return runtime.group;
       }));
+      map.options.zoomSnap = .25;
+      // The top Canvas receives the DOM click even where it has no painted feature.
+      // Pick from Leaflet's existing pixel geometry and drawing order, then dispatch normally.
+      map.getContainer().addEventListener("click", function (event) {
+        if (event.target.tagName !== "CANVAS") { return; }
+        var renderers = [map._renderer].concat(Object.values(map._paneRenderers))
+          .filter(function (renderer) { return renderer instanceof L.Canvas; });
+        if (!renderers.some(function (renderer) { return renderer._container === event.target; })) { return; }
+        if (map._animatingZoom || map._draggableMoved(map)) {
+          event.stopPropagation();
+          return;
+        }
+        renderers.sort(function (a, b) {
+          return Number(b.getPane().style.zIndex || 400) - Number(a.getPane().style.zIndex || 400);
+        });
+        var point = map.mouseEventToLayerPoint(event);
+        var fallback;
+        for (var renderer of renderers) {
+          for (var order = renderer._drawLast; order; order = order.prev) {
+            var path = order.layer;
+            var entry = pathEntries.get(path);
+            if (!entry || !path.options.interactive || !path._containsPoint(point)) { continue; }
+            if (entry.runtime.id === state.activeLayerId) {
+              event.stopPropagation();
+              map._fireDOMEvent(event, "click", [path]);
+              return;
+            }
+            if (!fallback) { fallback = path; }
+            if (!state.activeLayerId) { break; }
+          }
+          if (fallback && !state.activeLayerId) { break; }
+        }
+        if (fallback) {
+          event.stopPropagation();
+          map._fireDOMEvent(event, "click", [fallback]);
+        }
+      }, true);
       var layerOptions = document.getElementById("imb-layer-options");
       runtimeLayers.forEach(function (runtime) {
         var wrapper = IMB.element("label", undefined, "imb-layer-option");
@@ -316,6 +360,7 @@
       var layerSelect = document.getElementById("imb-feature-type-select");
       var searchField = document.getElementById("imb-search-field");
       var overviewMessage = document.getElementById("imb-overview-message");
+      var locateButton = document.getElementById("imb-locate-feature");
       var searchableLayers = runtimeLayers.slice().sort(function (left, right) {
         return left.order - right.order;
       });
@@ -496,8 +541,10 @@
 
       function clearSelection() {
         state.selectedId = "";
+        state.selectedEntry = null;
         state.hoveredId = "";
         IMB.qa.selectedLinkId = "";
+        locateButton.hidden = true;
         if (map.closePopup) {
           map.closePopup();
         }
@@ -558,7 +605,7 @@
         );
       }
 
-      function selectFeature(identifier, source) {
+      function selectFeature(identifier, source, clickedEntry) {
         if (state.selectedId && state.selectedId !== identifier) {
           IMB.applyLinkedDomState(state.selectedId, false, false);
           Array.prototype.forEach.call(listNode.querySelectorAll("[aria-selected='true']"), function (node) {
@@ -580,9 +627,13 @@
           }
         }
         var entries = globalRegistry.get(identifier) || [];
-        var visibleEntry = entries.find(function (entry) {
+        var visibleEntry = clickedEntry || entries.find(function (entry) {
+          return entry.runtime.id === state.activeLayerId && entry.runtime.enabled && entry.matches;
+        }) || entries.find(function (entry) {
           return entry.runtime.enabled && entry.matches;
         }) || entries[0];
+        state.selectedEntry = visibleEntry;
+        locateButton.hidden = !visibleEntry;
         if (visibleEntry && source !== "map") {
           if (!visibleEntry.runtime.enabled) {
             var checkbox = Array.prototype.find.call(
@@ -594,16 +645,66 @@
             }
             setLayerEnabled(visibleEntry.runtime, true);
           }
-          if (visibleEntry.leaflet.getBounds && visibleEntry.leaflet.getBounds().isValid()) {
-            map.fitBounds(visibleEntry.leaflet.getBounds(), { padding: [40, 40], maxZoom: 16 });
-          } else if (visibleEntry.leaflet.getLatLng) {
-            map.panTo(visibleEntry.leaflet.getLatLng());
-          }
+          if (source === "qa") { locateSelected(); }
           if (visibleEntry.leaflet.openPopup) {
             visibleEntry.leaflet.openPopup();
           }
         }
       }
+
+      function locateSelected() {
+        if (!state.selectedEntry) { return; }
+        var path = state.selectedEntry.leaflet;
+        var bounds = path.getBounds?.();
+        var center = bounds?.isValid() ? bounds.getCenter() : path.getLatLng?.();
+        if (!center) { return; }
+        map.stop();
+        var rect = map.getContainer().getBoundingClientRect();
+        var usable = { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+        for (var id of ["imb-sidebar", "imb-review-panel"]) {
+          var overlay = document.getElementById(id);
+          if (!overlay || getComputedStyle(overlay).visibility === "hidden") { continue; }
+          var box = overlay.getBoundingClientRect();
+          if (box.left < rect.right - 2 && box.right > rect.left + 2 &&
+              box.top > rect.top + rect.height * .27 && box.top < usable.bottom && box.bottom > rect.bottom - 64) {
+            usable.bottom = box.top;
+          }
+        }
+        if (!mapControlsHost.hidden) {
+          var controls = mapControlsHost.getBoundingClientRect();
+          var freeWidth = controls.left - usable.left - 8;
+          var freeHeight = usable.bottom - controls.bottom - 8;
+          var baseWidth = usable.right - usable.left;
+          var baseHeight = usable.bottom - usable.top;
+          if (controls.bottom > usable.top + baseHeight * .3 && controls.left < usable.right) {
+            if (freeWidth >= baseWidth * .32 && freeWidth * baseHeight >= baseWidth * freeHeight) {
+              usable.right = controls.left - 8;
+            } else if (freeHeight >= baseHeight * .32) {
+              usable.top = controls.bottom + 8;
+            }
+          }
+        }
+        var width = usable.right - usable.left;
+        var height = usable.bottom - usable.top;
+        var offset = L.point((usable.left + usable.right - rect.left - rect.right) / 2,
+                             (usable.top + usable.bottom - rect.top - rect.bottom) / 2);
+        var provider = basemapController.basemaps[basemapController.getActiveIndex()];
+        var cap = Math.min(provider?.max_zoom || (bounds ? 23 : 19), map.getMaxZoom());
+        var zoom = cap;
+        if (bounds?.isValid() && !bounds.getSouthWest().equals(bounds.getNorthEast())) {
+          zoom = Math.min(cap, map.getBoundsZoom(bounds, false,
+            L.point(rect.width - width * .55, rect.height - height * .55)));
+        }
+        var shifted = map.unproject(map.project(center, zoom).subtract(offset), zoom);
+        map.setView(shifted, zoom, { animate: false });
+      }
+      locateButton.addEventListener("click", locateSelected);
+      listNode.addEventListener("dblclick", function (event) {
+        if (event.target.closest("[data-feature-id]")) {
+          event.preventDefault();
+          locateSelected();
+        }
+      });
 
       IMB.link_by_id.on("highlight", function (event) {
         if (
@@ -627,7 +728,7 @@
         refreshVisualStates();
       });
       IMB.link_by_id.on("select", function (event) {
-        selectFeature(event.id, event.source);
+        selectFeature(event.id, event.source, event.entry);
       });
 
       search.addEventListener("input", IMB.debounceSearch(applySearch));
@@ -712,10 +813,7 @@
         return {
           groups: runtimeLayers,
           selection: function () {
-            var entries = globalRegistry.get(state.selectedId) || [];
-            var entry = entries.find(function (candidate) {
-              return candidate.runtime.id === state.activeLayerId;
-            }) || (entries.length === 1 ? entries[0] : null);
+            var entry = state.selectedEntry;
             return entry && { id: entry.runtime.id, feature: entry.feature };
           },
           layer: function () { return state.activeLayerId; }

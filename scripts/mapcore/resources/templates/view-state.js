@@ -236,6 +236,23 @@
       return true;
     }
 
+    map.imbOpinionView = {
+      capture: function () {
+        var bounds = map.getBounds();
+        return { state: capture(), bounds: [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()] };
+      },
+      restore: function (snapshot, sameData) {
+        var state = snapshot.state;
+        if (sameData && restore(Object.assign({}, state, { map_key: payload.view_state_key }))) {
+          return "full";
+        }
+        var camera = state.map;
+        map.stop();
+        map.setView(camera.center, camera.zoom, { animate: false });
+        return "camera";
+      }
+    };
+
     function htmlSnapshot() {
       var value = parse(capture());
       var root = pristineRoot.cloneNode(true);

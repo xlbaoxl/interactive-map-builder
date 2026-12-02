@@ -1,0 +1,164 @@
+{
+  "format": "interactive-map-builder-review",
+  "version": 2,
+  "crs": "EPSG:4326",
+  "map_title": "Downtown Brooklyn Cycling and Transit",
+  "data_version": "99ec01fbe1e34bbfe12ef73459c565d1b1058e8592e4fa2a6635901e8089e2fd",
+  "records": [
+    {
+      "id": "b33c4eb1364742a82e128a1446636b45",
+      "note": "Example: check wayfinding in this area.",
+      "references": [],
+      "annotations": [],
+      "view": {
+        "state": {
+          "format": "interactive-map-builder-view",
+          "version": 1,
+          "map_key": "3f1e3c3e2e7f2be7d6499ddef86256602987a34e4823a87a4361232620a0c32b",
+          "template": "multilayer",
+          "map": {
+            "center": [
+              40.693199231174844,
+              -73.98000240325928
+            ],
+            "zoom": 14,
+            "basemap": -1
+          },
+          "panels": {
+            "sidebar": false,
+            "legend": false,
+            "controls": false,
+            "detail": false
+          },
+          "view": {
+            "search": "",
+            "selected_id": "",
+            "active_layer": "",
+            "layers": [
+              {
+                "id": "neighborhoods",
+                "visible": true
+              },
+              {
+                "id": "bike_routes",
+                "visible": true
+              },
+              {
+                "id": "subway_stations",
+                "visible": true
+              }
+            ]
+          }
+        },
+        "bounds": [
+          -74.00673866271974,
+          40.66983219253461,
+          -73.95326614379884,
+          40.71655807771725
+        ]
+      },
+      "attachments": [],
+      "legacy": null,
+      "data_version": "99ec01fbe1e34bbfe12ef73459c565d1b1058e8592e4fa2a6635901e8089e2fd",
+      "created_at": "2026-12-02T15:22:28.706Z",
+      "updated_at": "2026-12-02T15:22:28.706Z"
+    },
+    {
+      "id": "9ad13f2ecedfef957d4d8c0f95459a71",
+      "note": "Example: compare the pedestrian connection between these stations.",
+      "references": [
+        {
+          "type": "object",
+          "label": "Atlantic Av-Barclays Ctr",
+          "anchor": [
+            -73.977769,
+            40.684441
+          ],
+          "layer_id": "subway_stations",
+          "layer_version": "a5d72903a636652e6c113bd7f218a6950898fe233ceee6ff541cc6bdcfe92e10",
+          "feature_id": "station-617",
+          "stable_id": true
+        },
+        {
+          "type": "object",
+          "label": "Bergen St",
+          "anchor": [
+            -73.990748,
+            40.686332
+          ],
+          "layer_id": "subway_stations",
+          "layer_version": "a5d72903a636652e6c113bd7f218a6950898fe233ceee6ff541cc6bdcfe92e10",
+          "feature_id": "station-236",
+          "stable_id": true
+        }
+      ],
+      "annotations": [
+        {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -73.990675,
+              40.686575
+            ],
+            [
+              -73.990482,
+              40.686433
+            ]
+          ]
+        }
+      ],
+      "view": {
+        "state": {
+          "format": "interactive-map-builder-view",
+          "version": 1,
+          "map_key": "3f1e3c3e2e7f2be7d6499ddef86256602987a34e4823a87a4361232620a0c32b",
+          "template": "multilayer",
+          "map": {
+            "center": [
+              40.686332167446345,
+              -73.99034872078266
+            ],
+            "zoom": 19,
+            "basemap": -1
+          },
+          "panels": {
+            "sidebar": false,
+            "legend": false,
+            "controls": false,
+            "detail": false
+          },
+          "view": {
+            "search": "",
+            "selected_id": "subway_stations::station-236",
+            "active_layer": "subway_stations",
+            "layers": [
+              {
+                "id": "neighborhoods",
+                "visible": true
+              },
+              {
+                "id": "bike_routes",
+                "visible": true
+              },
+              {
+                "id": "subway_stations",
+                "visible": true
+              }
+            ]
+          }
+        },
+        "bounds": [
+          -73.99118453264238,
+          40.68560299465866,
+          -73.9895135164261,
+          40.68706332904261
+        ]
+      },
+      "attachments": [],
+      "legacy": null,
+      "data_version": "99ec01fbe1e34bbfe12ef73459c565d1b1058e8592e4fa2a6635901e8089e2fd",
+      "created_at": "2026-12-02T15:22:29.156Z",
+      "updated_at": "2026-12-02T15:22:29.156Z"
+    }
+  ]
+}

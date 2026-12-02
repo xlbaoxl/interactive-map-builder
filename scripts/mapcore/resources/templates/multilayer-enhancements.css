@@ -143,13 +143,18 @@
   }
 
   .imb-controls-collapse {
-    top: 8px;
+    top: 126px;
     left: -32px;
     width: 32px;
     height: 38px;
   }
+  .multilayer-app.is-controls-collapsed .imb-controls-collapse { top: 8px; }
 
   .multilayer-app #imb-legend-groups {
     max-height: min(42vh, 310px);
   }
+}
+.imb-locate-feature {
+  align-self: start;
+  margin: 0 12px 6px;
 }

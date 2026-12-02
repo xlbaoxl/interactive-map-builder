@@ -499,7 +499,7 @@
     });
   }
 
-  function attachFeatureContent(leafletLayer, feature, spec) {
+  function attachFeatureContent(leafletLayer, feature, spec, popupOptions) {
     var props = feature && feature.properties ? feature.properties : {};
     var tooltip = contentFields(spec, "tooltip");
     var popup = contentFields(spec, "popup");
@@ -512,7 +512,7 @@
     if (popup.length && leafletLayer.bindPopup) {
       leafletLayer.bindPopup(
         buildDetailsNode(props, popup, "imb-tooltip"),
-        { minWidth: 260, maxWidth: 340 }
+        Object.assign({ minWidth: 260, maxWidth: 340 }, popupOptions)
       );
     }
   }

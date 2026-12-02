@@ -14,6 +14,7 @@ ALLOWED_FILES = {
     ROOT / "benchmarks" / "M0_BASELINE.md",
     ROOT / "benchmarks" / "M1A_AGENT_FAST_PATH.md",
     ROOT / "docs" / "mapform" / "M1D_REVIEW_WORKSPACE.md",
+    ROOT / "docs" / "mapform" / "M2B_OPINION_BOOK_AND_OVERVIEW.md",
     ROOT / "scripts" / "mapcore" / "resources" / "locales" / "zh-CN.json",
 }
 ALLOWED_DIRECTORIES = {

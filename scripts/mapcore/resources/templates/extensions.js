@@ -49,11 +49,15 @@
           stop = module.enable(map, strings, getContext(), session);
           show(false, false);
         } else if (!toggle.checked && stop) {
-          stop();
+          if (stop() === false) {
+            toggle.checked = true;
+            show(false, false);
+            return;
+          }
           stop = null;
           show(false, true);
         }
-        gear.classList.toggle("is-extension-active", Boolean(stop));
+        gear.classList.toggle("is-extension-active", Boolean(popover.querySelector("input:checked")));
       });
     });
 

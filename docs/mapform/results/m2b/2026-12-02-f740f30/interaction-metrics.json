@@ -1,0 +1,103 @@
+{
+  "desktop_paired_buildings": {
+    "original_hit": 0,
+    "eligible": 15,
+    "hit": 15,
+    "baseline": 15
+  },
+  "desktop_and_narrow": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "touch": false,
+      "clicked_by_phase": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "fits": [
+        {
+          "fraction": 0.4818941504178273,
+          "centerError": 0,
+          "zoom": 22.25
+        },
+        {
+          "fraction": 0.4654895666131621,
+          "centerError": 0.5,
+          "zoom": 18.25
+        }
+      ],
+      "features": 159
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "clicked_by_phase": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "fits": [
+        {
+          "fraction": 0.508683267481393,
+          "centerError": 0.453125,
+          "zoom": 21.25
+        },
+        {
+          "fraction": 0.5481283422459893,
+          "centerError": 0.674775715052787,
+          "zoom": 17.75
+        }
+      ],
+      "features": 159
+    }
+  ],
+  "recording_test_device": {
+    "short": {
+      "seconds": 20.09,
+      "audio_bytes": 162789,
+      "mime": "audio/webm;codecs=opus",
+      "timeline_seconds": [
+        0,
+        1.42,
+        7.83,
+        14.44,
+        15.5,
+        16
+      ],
+      "region_changes": 3,
+      "layer_changed": true,
+      "zip_valid": true,
+      "new_context_playback": true
+    },
+    "continuous": {
+      "seconds": 310.08,
+      "audio_bytes": 2516896,
+      "mime": "audio/webm;codecs=opus",
+      "timeline_seconds": [
+        0,
+        13.04,
+        112.23,
+        214.53,
+        215.55,
+        216.05
+      ],
+      "region_changes": 3,
+      "layer_changed": true,
+      "zip_valid": true,
+      "new_context_playback": true
+    },
+    "seek": {
+      "expected_seconds": 214.53,
+      "playing_position_seconds": 214.639272,
+      "native_duration_seconds": null
+    }
+  }
+}
